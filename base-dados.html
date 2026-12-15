@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Base de dados do LIAA: origem, produtos e estrutura das avaliações da Amazon e do Mercado Livre.">
+  <title>Base de dados — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/base-dados.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html" class="ativa" aria-current="page">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Base de dados</span>
+        </nav>
+        <span class="kicker">Módulo · Dados</span>
+        <h1>Base de dados</h1>
+        <p class="lead">De onde vêm as avaliações, quais produtos foram estudados e como os registros são estruturados antes de qualquer análise.</p>
+      </header>
+
+      <h2>Para que serve este módulo</h2>
+      <p>Antes de interpretar sentimentos ou recomendar produtos, é preciso saber exatamente o que foi coletado: quais lojas, quais anúncios, quais campos existem em cada avaliação e o que foi preservado desde a coleta. O explorador abaixo consulta as avaliações tratadas reais da base, com pesquisa textual, filtros combináveis e paginação — sem carregar a base inteira no navegador.</p>
+
+      <form class="explorador-filtros" id="filtros-form" aria-label="Filtros de pesquisa de avaliações">
+        <div class="campo campo-busca">
+          <label for="busca-input">Pesquisar nos comentários</label>
+          <div class="busca-linha">
+            <input type="search" id="busca-input" placeholder="Ex.: bateria, câmera, entrega…" autocomplete="off">
+            <button type="button" class="btn btn-discreto" id="btn-limpar-busca">Limpar pesquisa</button>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="filtro-produto">Produto</label>
+          <select id="filtro-produto"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="filtro-plataforma">Plataforma</label>
+          <select id="filtro-plataforma">
+            <option value="">Todas</option>
+            <option value="amazon">Amazon</option>
+            <option value="mercadolivre">Mercado Livre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-nota">Nota</label>
+          <select id="filtro-nota">
+            <option value="">Todas</option>
+            <option value="1">1 ★</option>
+            <option value="2">2 ★</option>
+            <option value="3">3 ★</option>
+            <option value="4">4 ★</option>
+            <option value="5">5 ★</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-sentimento">Sentimento geral</label>
+          <select id="filtro-sentimento">
+            <option value="">Todos</option>
+            <option value="positivo">Positivo</option>
+            <option value="negativo">Negativo</option>
+            <option value="neutro">Neutro</option>
+            <option value="indeterminado">Indeterminado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-validade">Validade</label>
+          <select id="filtro-validade">
+            <option value="">Todas</option>
+            <option value="texto_valido">Texto válido</option>
+            <option value="texto_potencialmente_util">Potencialmente útil</option>
+            <option value="texto_muito_curto">Texto muito curto</option>
+            <option value="texto_vazio">Texto vazio</option>
+            <option value="somente_emojis">Somente emojis</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-idioma">Idioma</label>
+          <select id="filtro-idioma">
+            <option value="">Todos</option>
+            <option value="pt">Português</option>
+            <option value="es">Espanhol</option>
+            <option value="nao_identificado">Não identificado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-apto">Apta para análise</label>
+          <select id="filtro-apto">
+            <option value="">Todas</option>
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="filtro-por-pagina">Por página</label>
+          <select id="filtro-por-pagina">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <div class="campo campo-acao">
+          <button type="button" class="btn btn-discreto" id="btn-limpar-filtros">Limpar filtros</button>
+        </div>
+      </form>
+
+      <div class="alerta" id="explorador-erro" role="alert" hidden>
+        <p><strong>Erro ao carregar.</strong> <span id="explorador-erro-msg"></span></p>
+      </div>
+
+      <p class="resultados-info" id="resultados-info" aria-live="polite">Carregando avaliações…</p>
+
+      <div class="tabela-responsiva">
+        <table class="tabela" id="tabela-avaliacoes">
+          <thead>
+            <tr>
+              <th scope="col">ID interno</th>
+              <th scope="col">Produto</th>
+              <th scope="col">Plataforma</th>
+              <th scope="col">Nota</th>
+              <th scope="col">Comentário tratado</th>
+              <th scope="col">Validade</th>
+              <th scope="col">Idioma</th>
+              <th scope="col">Sentimento</th>
+              <th scope="col">Aspectos</th>
+              <th scope="col">Detalhe</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela"></tbody>
+        </table>
+      </div>
+
+      <nav class="paginacao" aria-label="Paginação de resultados">
+        <button type="button" class="btn btn-discreto" id="btn-anterior">← Anterior</button>
+        <span id="pagina-info" aria-live="polite"></span>
+        <button type="button" class="btn btn-discreto" id="btn-proxima">Próxima →</button>
+      </nav>
+
+      <section class="detalhe-avaliacao card" id="detalhe-avaliacao" aria-labelledby="detalhe-titulo" hidden>
+        <h2 id="detalhe-titulo" tabindex="-1">Detalhe da avaliação</h2>
+        <dl class="detalhe-lista">
+          <dt>ID interno</dt><dd id="det-id">—</dd>
+          <dt>Produto</dt><dd id="det-produto">—</dd>
+          <dt>Plataforma</dt><dd id="det-plataforma">—</dd>
+          <dt>Nota</dt><dd id="det-nota">—</dd>
+          <dt>Validade</dt><dd id="det-validade">—</dd>
+          <dt>Idioma</dt><dd id="det-idioma">—</dd>
+          <dt>Apta para análise</dt><dd id="det-apto">—</dd>
+          <dt>Sentimento geral</dt><dd id="det-sentimento">—</dd>
+          <dt>Aspectos identificados</dt><dd id="det-aspectos">—</dd>
+        </dl>
+        <h3>Comentário tratado</h3>
+        <p class="detalhe-comentario" id="det-comentario">—</p>
+        <p class="grafico-nota">O comentário exibido é o texto tratado (Etapa 2), preservado com seu ID interno. Campos originais e URLs de origem não são expostos pela API.</p>
+      </section>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="index.html">Voltar à visão geral</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Documentação técnica do LIAA: tecnologias, ferramentas de IA, estrutura, instalação, API local, testes e limitações.">
+  <title>Documentação — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/documentacao.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html" class="ativa" aria-current="page">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Documentação</span>
+        </nav>
+        <span class="kicker">Manual técnico</span>
+        <h1>Documentação</h1>
+        <p class="lead">Tecnologias efetivamente utilizadas, ferramentas de IA do desenvolvimento, estrutura do projeto, instalação, API local, testes e reprodução — somente comandos e recursos conferidos no repositório.</p>
+      </header>
+
+      <nav class="sumario" aria-label="Sumário desta página">
+        <a href="#visao">Visão geral</a>
+        <a href="#tecnologias">Tecnologias</a>
+        <a href="#ferramentas-ia">Ferramentas de IA</a>
+        <a href="#estrutura">Estrutura</a>
+        <a href="#instalacao">Instalação e execução</a>
+        <a href="#dados-relatorios">Dados e relatórios</a>
+        <a href="#api-local">API local</a>
+        <a href="#testes-reproducao">Testes e reprodução</a>
+        <a href="#limitacoes-futuro">Limitações e futuro</a>
+      </nav>
+
+      <section class="secao-doc" id="visao">
+        <h2>Visão geral do projeto</h2>
+        <p>O LIAA (Laboratório de Inteligência para Análise de Avaliações) é uma plataforma de pesquisa que coleta avaliações reais da Amazon e do Mercado Livre, preserva e integra esses dados, limpa e classifica textos, identifica sentimentos e opiniões por aspecto do produto e produz recomendações personalizadas e explicáveis. A arquitetura separa três planos: <strong>coleta</strong> (coletores Selenium/JS executados manualmente, fora da plataforma), <strong>processamento</strong> (Etapas 0–5 em Python, sobre arquivos JSON) e <strong>apresentação</strong> (este site, servido por `servidor.py` com API de leitura). Nenhum plano depende de serviço externo em tempo de execução para as análises das Etapas 0–5.</p>
+      </section>
+
+      <section class="secao-doc" id="tecnologias">
+        <h2>Tecnologias utilizadas</h2>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Camada</th><th scope="col">Tecnologia efetivamente presente</th><th scope="col">Onde</th></tr></thead>
+            <tbody>
+              <tr><td>Linguagens</td><td>Python (3.14.7 no ambiente de desenvolvimento), HTML/CSS/JavaScript</td><td>Código das etapas, páginas e scripts em <code>assets/js/</code></td></tr>
+              <tr><td>Processamento (Etapas 0–5)</td><td>Biblioteca padrão do Python; <code>scikit-learn</code> apenas nas métricas da Etapa 3 (import tardio)</td><td><code>processamento/</code>, <code>recomendador/</code></td></tr>
+              <tr><td>Recomendação</td><td><code>numpy</code>, <code>pandas</code> e <code>scikit-learn</code> somente via módulo legado de cosseno, carregado preguiçosamente</td><td><code>multidimensional-ecom-ai/src/recommender.py</code> reutilizado por <code>recomendador/recomendacao.py</code></td></tr>
+              <tr><td>Servidor web</td><td>Somente biblioteca padrão (<code>http.server</code>): arquivos estáticos por allowlist + API JSON GET</td><td><code>servidor.py</code> (loopback 127.0.0.1:8000)</td></tr>
+              <tr><td>Frontend</td><td>HTML/CSS/JS nativos, SVG gerado em tempo de execução; fontes Google Fonts (Bricolage Grotesque, Newsreader)</td><td>Páginas na raiz e <code>assets/</code>; sem framework e sem CDN de bibliotecas</td></tr>
+              <tr><td>Coleta (offline)</td><td>Selenium + BeautifulSoup + pandas; scripts JS de console (<code>amazon.js</code>, <code>mercadolivre.js</code>)</td><td><code>avaliacoes/</code> — executados manualmente, não fazem parte do servidor</td></tr>
+              <tr><td>Testes</td><td><code>unittest</code> da biblioteca padrão (sem pytest)</td><td><code>testes/</code> — executáveis com descoberta automática</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="grafico-nota">O <code>requirements.txt</code> da raiz lista também pacotes do projeto legado anterior (datasets/Hugging Face, torch, transformers, matplotlib etc.), que <strong>não</strong> são necessários às Etapas 0–5 nem ao servidor: o pipeline usa a biblioteca padrão, e apenas as funções citadas acima importam numpy/pandas/scikit-learn tardiamente. Versões não são fixadas no arquivo — por isso esta documentação não declara versões de bibliotecas.</p>
+      </section>
+
+      <section class="secao-doc" id="ferramentas-ia">
+        <h2>Ferramentas de IA utilizadas durante o desenvolvimento</h2>
+        <p>As ferramentas abaixo auxiliaram o <strong>desenvolvimento</strong> do LIAA. Nenhuma delas é dependência de execução dos algoritmos de sentimento, ABSA ou recomendação, que são lexicais/determinísticos e escritos em Python puro (com o cosseno legado como único cálculo numérico auxiliar). Não são registradas versões porque o projeto não as documentou.</p>
+
+        <h3>1. Ambientes e ferramentas de desenvolvimento</h3>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Ferramenta</th><th scope="col">Finalidade declarada no projeto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Antigravity</strong></td><td>Ambiente de desenvolvimento utilizado no projeto.</td></tr>
+              <tr><td><strong>OpenCode</strong></td><td>Ambiente de execução e orquestração das tarefas de desenvolvimento assistido.</td></tr>
+              <tr><td><strong>Encode</strong></td><td>Utilizado dentro do OpenCode no fluxo de desenvolvimento.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Modelos de IA utilizados como assistentes</h3>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Ferramenta</th><th scope="col">Finalidade declarada no projeto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DeepSeek</strong></td><td>Modelo de IA gratuito utilizado como assistente durante o desenvolvimento.</td></tr>
+              <tr><td><strong>Musi</strong></td><td>Modelo de IA gratuito também utilizado como assistente durante o desenvolvimento.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Geração de conteúdo audiovisual</h3>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Ferramenta</th><th scope="col">Finalidade declarada no projeto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>NotebookLM</strong></td><td>Utilizado para a geração dos vídeos explicativos com Inteligência Artificial apresentados no projeto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4. Apoio intelectual e metodológico</h3>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Ferramenta</th><th scope="col">Finalidade declarada no projeto</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ChatGPT</strong></td><td>Utilizado para orientações, planejamento, arquitetura, documentação, análise e revisão técnica do projeto.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alerta">
+          <p><strong>Distinção obrigatória:</strong> ferramentas de desenvolvimento e assistentes de IA atuaram <em>sobre</em> o processo de construção (código, planejamento, revisão, mídia). Os algoritmos que o LIAA executa — limpeza com regras, classificador lexical de sentimentos, ABSA lexical e recomendação por polaridades — não chamam nenhum desses serviços quando rodam.</p>
+        </div>
+      </section>
+
+      <section class="secao-doc" id="estrutura">
+        <h2>Estrutura de diretórios</h2>
+        <pre class="bloco-codigo">project-ecommerce/
+  index.html                 Visão geral (dashboard + fluxograma) e páginas de módulo na raiz
+  *.html                     base-dados, integracao, qualidade, sentimentos,
+                             absa, recomendacao, metodologia, documentacao
+  servidor.py                Servidor local (estático por allowlist + API GET)
+  assets/
+    css/                     index.css (estilos do index), plataforma.css (design system)
+    js/                      index.js, plataforma.js, graficos.js e um script por página
+    video/                   Vídeos de apresentação do projeto
+  processamento/             Etapas 0–5 (seguranca, integracao, limpeza,
+                             analise_sentimentos, extracao_aspectos)
+  recomendador/              recomendacao.py (Etapa 5; reutiliza o cosseno legado)
+  multidimensional-ecom-ai/  Módulo legado preservado (src/recommender.py)
+  avaliacoes/                Coletores Selenium (uso manual/offline) e produtos.txt
+  amazon.js, mercadolivre.js Coletores de console (origem dos JSONs coletados)
+  dados/
+    avaliacoes/              8 JSONs originais coletados (somente leitura)
+    _backup_originais/       Backup byte a byte (Etapa 0)
+    manifesto_originais.json Hashes SHA-256 dos originais
+    produtos.json            Catálogo de produtos lógicos
+    dados_tratados/          Bases e relatórios das Etapas 1–5
+  testes/                    Suíte unittest (sem pytest)
+  main.py                    Demo legada anterior ao pipeline (não é o ponto de entrada)
+  requirements.txt           Dependências declaradas (sem versões fixadas)</pre>
+
+      <section class="secao-doc" id="instalacao">
+        <h2>Instalação e execução</h2>
+        <p><strong>Pré-requisitos:</strong> Python 3.14.7 foi a versão efetivamente identificada no ambiente de desenvolvimento (o código usa anotações modernas com <code>from __future__ import annotations</code>); Git apenas se você for clonar o repositório. As Etapas 0–5 e o servidor web rodam majoritariamente com a biblioteca padrão; numpy/pandas/scikit-learn são necessários somente para as métricas da Etapa 3 e para o cosseno do recomendador. Para preparar o ambiente completo declarado:</p>
+        <pre class="bloco-codigo">python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt</pre>
+        <p><strong>Servidor da plataforma</strong> (páginas + API local, somente biblioteca padrão):</p>
+        <pre class="bloco-codigo">python -X utf8 servidor.py</pre>
+        <p>Acesse <code>http://127.0.0.1:8000/index.html</code>, <code>http://127.0.0.1:8000/base-dados.html</code> ou <code>http://127.0.0.1:8000/recomendacao.html</code>. O servidor escuta apenas em loopback e serve somente as páginas e assets permitidos.</p>
+        <p><strong>Pipeline de processamento</strong> (na ordem das etapas; cada módulo lê a saída da etapa anterior — executar um módulo regenera suas saídas):</p>
+        <pre class="bloco-codigo">python -X utf8 processamento/seguranca_dados.py --verificar
+python -X utf8 processamento/integracao.py
+python -X utf8 processamento/limpeza.py
+python -X utf8 processamento/analise_sentimentos.py
+python -X utf8 processamento/extracao_aspectos.py
+python -X utf8 recomendador/recomendacao.py --perfil camera=0.6,bateria=0.4 --json</pre>
+        <p class="grafico-nota">Atenção: <code>extracao_aspectos.py</code> não aceita flags de caminho (exceto <code>--verificar</code> para apenas conferir); executá-lo sem argumentos roda a Etapa 4 e regrava suas saídas. O recomendador grava o relatório padrão salvo se você passar <code>--sem-relatorio</code>.</p>
+        <p><strong>Coleta (manual, fora da plataforma):</strong> os coletores em <code>avaliacoes/</code> exigem login manual no navegador e suas dependências próprias (<code>avaliacoes/requirements.txt</code>); não são executados pelo servidor web.</p>
+      </section>
+
+      <section class="secao-doc" id="dados-relatorios">
+        <h2>Dados e relatórios</h2>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Etapa</th><th scope="col">Base produzida</th><th scope="col">Relatório</th></tr></thead>
+            <tbody>
+              <tr><td>0 — Segurança</td><td>backup em <code>_backup_originais/</code> + manifesto</td><td>verificações no manifesto</td></tr>
+              <tr><td>1 — Integração</td><td><code>base_bruta_unificada.json</code></td><td><code>relatorio_integracao.json</code></td></tr>
+              <tr><td>2 — Qualidade</td><td><code>base_avaliacoes.json</code></td><td><code>relatorio_qualidade.json</code></td></tr>
+              <tr><td>3 — Sentimentos</td><td><code>base_sentimentos.json</code></td><td><code>relatorio_sentimentos.json</code></td></tr>
+              <tr><td>4 — ABSA</td><td><code>base_absa.json</code></td><td><code>relatorio_absa.json</code></td></tr>
+              <tr><td>5 — Recomendação</td><td>— (consome a base ABSA)</td><td><code>relatorio_recomendacao.json</code> (perfil do exemplo de CLI)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>O servidor <strong>não</strong> disponibiliza essas bases brutas integralmente: expõe projeções controladas (relatórios com caminhos internos removidos, avaliações e menções paginadas com campos selecionados, catálogo sem URLs). É essa projeção — não o arquivo — que as páginas consomem.</p>
+      </section>
+
+      <section class="secao-doc" id="api-local">
+        <h2>API local (somente leitura)</h2>
+        <p>Todos os endpoints são <strong>GET</strong> em <code>http://127.0.0.1:8000</code>; outros métodos recebem 405. Parâmetros desconhecidos, duplicados ou vazios recebem 400; rotas inexistentes, 404 JSON. Nenhuma rota escreve arquivos, executa comandos ou aceita caminhos do usuário.</p>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Rota</th><th scope="col">Parâmetros</th><th scope="col">Resposta (resumo)</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /api/resumo</code></td><td>nenhum</td><td>Totais, plataformas, produtos, notas e resumos das etapas</td></tr>
+              <tr><td><code>GET /api/produtos</code></td><td>nenhum</td><td>Catálogo projetado (4 produtos, anúncios sem URLs)</td></tr>
+              <tr><td><code>GET /api/relatorio/integracao|qualidade|sentimentos|absa</code></td><td>nenhum</td><td>Relatório da etapa (chaves de caminho removidas)</td></tr>
+              <tr><td><code>GET /api/avaliacoes</code></td><td><code>pagina</code>, <code>por_pagina</code> (1–50), <code>produto</code>, <code>plataforma</code>, <code>nota</code>, <code>validade</code>, <code>idioma</code>, <code>sentimento</code>, <code>apto</code>, <code>busca</code></td><td><code>{pagina, por_pagina, total, total_paginas, itens[]}</code> — projeção tratada, sem campos originais</td></tr>
+              <tr><td><code>GET /api/mencoes-absa</code></td><td><code>pagina</code>, <code>por_pagina</code> (1–50), <code>produto</code>, <code>plataforma</code>, <code>aspecto</code>, <code>sentimento</code>, <code>tipo_mencao</code>, <code>busca</code></td><td>Menções ABSA paginadas com trecho, termos e identificadores</td></tr>
+              <tr><td><code>GET /api/recomendador</code></td><td><code>perfil</code> obrigatório (ex.: <code>camera=0.6,bateria=0.4</code>), ≤500 caracteres e ≤20 aspectos</td><td>Ranking/fichas por categoria com evidências validadas; pesos inválidos → 400</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="grafico-nota">Arquivos internos (bases brutas, backup, manifesto, módulos, testes) não são endpoints: qualquer tentativa de acessá-los diretamente recebe 404 pela allowlist do servidor.</p>
+      </section>
+
+      <section class="secao-doc" id="testes-reproducao">
+        <h2>Testes e reprodução</h2>
+        <pre class="bloco-codigo">python -X utf8 -m unittest discover -s testes -v
+python -X utf8 testes/test_servidor.py
+python -X utf8 testes/test_recomendacao.py
+python -X utf8 processamento/seguranca_dados.py --verificar</pre>
+        <p>A suíte usa <code>unittest</code> e depende dos JSONs já gerados em <code>dados/dados_tratados/</code> para os testes de integração — ela lê as bases, não as regrava. Para conferir resultados sem executar o pipeline inteiro, verifique a integridade (comando acima) e inspecione os relatórios da seção anterior. Para testar o recomendador isoladamente, o comando da Etapa 5 na seção de instalação (com <code>--sem-relatorio</code> se não quiser regravar o relatório) ou a página <code>recomendacao.html</code> com o servidor em execução.</p>
+        <p><strong>Falhas comuns:</strong> porta 8000 ocupada (use <code>--porta</code>); páginas sem dados ao abrir por <code>file://</code> ou sem o servidor (a API exige HTTP local — suba o <code>servidor.py</code>); primeira recomendação mais lenta (aquecimento dos imports do cosseno legado em segundo plano); erros de codificação no console do Windows (use <code>-X utf8</code> como nos comandos acima).</p>
+      </section>
+
+      <section class="secao-doc" id="limitacoes-futuro">
+        <h2>Limitações conhecidas e trabalho futuro</h2>
+        <p><strong>Implementado:</strong> pipeline Etapas 0–5 com relatórios, plataforma web completa com dados reais (dashboard, exploradores, ABSA, recomendador interativo), servidor local com API de leitura e suíte automatizada. <strong>Limitações:</strong> validação apenas por concordância com estrelas (sem rótulos humanos); léxico PT-BR sem ironia/contexto; amostra restrita a 4 produtos e 2 lojas, sem datas/país; publicação estática (GitHub Pages) não executa a API nem o recomendador; dependências do legado pesadas apenas para o cosseno. <strong>Futuro (não implementado, não apresentar como resultado):</strong> conjunto anotado manualmente para validação semântica, modelos mais contextualizados, publicação com snapshots da API e coleta ampliada.</p>
+        <div class="alerta">
+          <p><strong>Referências bibliográficas:</strong> este repositório não contém bibliografia acadêmica formal associada às páginas. Fundamentação teórica adicional deve ser acrescentada a partir de fontes reais verificadas — nenhuma referência é inventada nesta documentação.</p>
+        </div>
+      </section>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="metodologia.html">Metodologia →</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

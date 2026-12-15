@@ -1,0 +1,55 @@
+{
+  "metodo": "amostragem_r11_1_v1",
+  "semente": 20261215,
+  "alvo_representativa": 300,
+  "alvo_complementar_maximo": 60,
+  "quantidade_disponivel": 1071,
+  "aptos_disponiveis": 927,
+  "selecionados": 342,
+  "por_estrato": {
+    "representativa": 300,
+    "complementar": 42
+  },
+  "por_plataforma": {
+    "amazon": 134,
+    "mercadolivre": 208
+  },
+  "por_produto": {
+    "acer-aspire-go-15": 10,
+    "galaxy-s25-256": 76,
+    "iphone17-256": 123,
+    "jbl-tune-730bt": 133
+  },
+  "por_nota": {
+    "1.0": 8,
+    "2.0": 9,
+    "3.0": 14,
+    "4.0": 29,
+    "5.0": 282
+  },
+  "sem_texto_na_base": 78,
+  "duplicatas_suspeitas_na_base": 37,
+  "duplicatas_suspeitas_na_amostra": 3,
+  "criterios": {
+    "elegibilidade_principal": "apto_para_analise na Etapa 2 (texto válido ou potencialmente útil)",
+    "alocacao_principal": "proporcional por produto × nota, maiores restos, embaralhamento com Random(semente)",
+    "estrato_complementar": "negativos/neutros automáticos, divergências nota×texto e mistos ABSA, teto por grupo, identificados à parte",
+    "texto_exibido": "comentario_limpo (tratado, Etapa 2); original preservado na base",
+    "excluidos_da_amostra": "não aptos (144), incluindo vazios/curtos/somente-emojis — contados no manifesto, nunca apagados da base"
+  },
+  "hashes_fontes": {
+    "base_absa.json": "4eb9a9084024deddc60e7aad3e162dd6333203f1710571778347efb9d93c78a3",
+    "produtos.json": "061f5e8c33f9edcb0d2ce89671e8d58eb6d21f83c7b5efbfa04aea0ddaad78e1"
+  },
+  "catalogo_produtos": [
+    "iphone17-256",
+    "galaxy-s25-256",
+    "jbl-tune-730bt",
+    "acer-aspire-go-15"
+  ],
+  "limitacoes": [
+    "Amostra principal é proporcional a produto×nota sobre os aptos; notas raras têm poucos casos por construção.",
+    "Estrato complementar foi localizado com auxílio das previsões do sistema; seus rótulos humanos continuam independentes e cegos às previsões.",
+    "Data e país estão ausentes na base e não entram na amostragem."
+  ]
+}

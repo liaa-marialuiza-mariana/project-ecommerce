@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Qualidade dos dados no LIAA: limpeza de textos, validade das avaliações e detecção de duplicatas.">
+  <title>Qualidade dos dados — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/graficos.js"></script>
+  <script defer src="assets/js/qualidade.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html" class="ativa" aria-current="page">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Qualidade dos dados</span>
+        </nav>
+        <span class="kicker">Etapa 2 · Dados</span>
+        <h1>Qualidade dos dados</h1>
+        <p class="lead">Por que avaliações são limpas e classificadas antes da análise — e por que nenhuma é simplesmente apagada.</p>
+      </header>
+
+      <h2>Para que serve esta etapa</h2>
+      <p>Textos vazios, muito curtos, com artefatos de interface ou repetidos podem distorcer qualquer análise posterior. Esta etapa normaliza os textos, classifica a validade de cada comentário e sinaliza possíveis duplicatas, preservando sempre o registro original e a decisão tomada sobre ele. Nenhum critério aqui garante ausência de erros — são heurísticas determinísticas cujos resultados você confere abaixo, diretamente do relatório da Etapa 2.</p>
+
+      <div class="alerta" id="qualidade-erro" role="alert" hidden>
+        <p><strong>Erro ao carregar.</strong> <span id="qualidade-erro-msg"></span></p>
+      </div>
+
+      <div class="grade-kpis" aria-live="polite">
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Processadas</div>
+          <div class="kpi-valor" id="q-total">—</div>
+          <div class="kpi-fonte">Registros preservados na base tratada</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Com texto</div>
+          <div class="kpi-valor" id="q-com-texto">—</div>
+          <div class="kpi-fonte">Vazias: <span id="q-vazios">—</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Muito curtas</div>
+          <div class="kpi-valor" id="q-curtos">—</div>
+          <div class="kpi-fonte">Critério: <span id="q-limiar-curto">—</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Aptas à análise</div>
+          <div class="kpi-valor" id="q-aptos">—</div>
+          <div class="kpi-fonte">
+            Válidas: <span id="q-validos">—</span> · Potencialmente úteis: <span id="q-potencialmente-uteis">—</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Com emojis</div>
+          <div class="kpi-valor" id="q-com-emoji">—</div>
+          <div class="kpi-fonte">
+            Ocorrências: <span id="q-ocorrencias-emoji">—</span> · Só emojis: <span id="q-somente-emojis">—</span>
+          </div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Artefatos removidos</div>
+          <div class="kpi-valor" id="q-artefatos">—</div>
+          <div class="kpi-fonte">Registros com artefato de interface tratado</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Grupos de duplicatas</div>
+          <div class="kpi-valor" id="q-grupos-dup">—</div>
+          <div class="kpi-fonte">
+            Registros envolvidos: <span id="q-registros-dup">—</span> ·
+            Excedentes sinalizados: <span id="q-excedentes-dup">—</span> (não excluídos)
+          </div>
+        </article>
+      </div>
+
+      <div class="painel-grid">
+        <article class="card painel-card">
+          <h3>Avaliações por idioma</h3>
+          <div class="grafico" id="grafico-qual-idiomas" role="img"
+               aria-label="Gráfico de barras: avaliações por idioma identificado">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: o idioma é uma heurística de marcadores
+            exclusivos. “Não identificado” reúne textos curtos ou genéricos sem marcas suficientes —
+            não significa idioma estrangeiro. Espanhol identificado: <span id="q-idioma-es">—</span> registro(s).</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Com texto × sem texto</h3>
+          <div class="grafico" id="grafico-qual-texto" role="img"
+               aria-label="Barra de proporção: avaliações com e sem conteúdo textual">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: avaliações sem texto continuam preservadas na base
+            (só com nota), mas não alimentam as análises de linguagem das etapas seguintes.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Condições de qualidade identificadas</h3>
+          <div class="grafico" id="grafico-qual-validade" role="img"
+               aria-label="Gráfico de barras: distribuição da validade dos comentários">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: validade é a classificação do texto após a limpeza.
+            “Potencialmente útil” exige <span id="q-limiar-util">—</span>; o que fica abaixo disso e
+            acima do corte de “muito curto” é “texto válido”.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Aptas à análise por plataforma</h3>
+          <div class="grafico" id="grafico-qual-plataforma" role="img"
+               aria-label="Gráfico de barras: avaliações aptas por plataforma">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: aptas = validade “texto válido” ou
+            “potencialmente útil”. A diferença entre lojas reflete sobretudo os vazios do Mercado Livre.</p>
+        </article>
+      </div>
+
+      <h2>Qualidade por plataforma</h2>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Plataforma</th><th scope="col">Total</th><th scope="col">Com texto</th>
+              <th scope="col">Vazios</th><th scope="col">Muito curtos</th><th scope="col">Aptos</th>
+              <th scope="col">Com emoji</th><th scope="col">Dup. suspeitas</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-qual-plataforma"></tbody>
+        </table>
+      </div>
+
+      <h2>Problemas encontrados — e o que foi feito com cada um</h2>
+      <div class="problemas-grid">
+        <article class="card problema-card">
+          <h3>1. Avaliações vazias (<span id="q-p-vazios">—</span>)</h3>
+          <p><strong>Identificação:</strong> comentário limpo sem nenhum caractere de texto.</p>
+          <p><strong>Tratamento:</strong> nenhum texto é inventado; o registro permanece na base apenas com sua nota.</p>
+          <p><strong>Decisão:</strong> preservar o registro (ele é evidência de compra/nota) e marcá-lo como não apto às análises de linguagem.</p>
+          <p><strong>Impacto:</strong> avaliações vazias não geram sentimento nem aspectos — se fossem removidas silenciosamente, os totais por plataforma ficariam errados.</p>
+        </article>
+        <article class="card problema-card">
+          <h3>2. Textos muito curtos (<span id="q-p-curtos">—</span>)</h3>
+          <p><strong>Identificação:</strong> abaixo de <span id="q-limiar-curto-2">—</span>.</p>
+          <p><strong>Tratamento:</strong> classificados como “texto_muito_curto” e fora do conjunto apto, ainda que contenham uma palavra de opinião (“Ótimo”, “Excelente”).</p>
+          <p><strong>Decisão:</strong> curta demais para sustentar classificação confiável; o registro segue preservado.</p>
+          <p><strong>Impacto:</strong> reduz ruído nas Etapas 3–4 sem apagar a opinião de quem só escreveu uma palavra.</p>
+        </article>
+        <article class="card problema-card">
+          <h3>3. Somente emojis (<span id="q-p-somente">—</span>)</h3>
+          <p><strong>Identificação:</strong> há emojis, mas nenhuma letra (e nenhum dígito).</p>
+          <p><strong>Tratamento:</strong> validade própria (“somente_emojis”); fora do conjunto apto.</p>
+          <p><strong>Decisão:</strong> emoji isolado não é convertido em sentimento por esta etapa — quem faz isso, com cautela, é a Etapa 3 sobre textos aptos.</p>
+          <p><strong>Impacto:</strong> evita atribuir polaridade a um símbolo ambíguo fora de contexto.</p>
+        </article>
+        <article class="card problema-card">
+          <h3>4. Emojis presentes (<span id="q-p-emoji">—</span> avaliações)</h3>
+          <p><strong>Identificação:</strong> contagem de emojis por avaliação; preservados no texto limpo.</p>
+          <p><strong>Tratamento:</strong> sinalizados, nunca removidos do comentário.</p>
+          <p><strong>Decisão:</strong> emoji é evidência complementar, avaliada com peso próprio na Etapa 3 apenas quando faz parte de um texto apto.</p>
+          <p><strong>Impacto:</strong> nas Etapas 3–4, emojis ambíguos recebem peso zero — não decidem sozinhos.</p>
+        </article>
+        <article class="card problema-card">
+          <h3>5. Artefatos de interface (<span id="q-p-artefatos">—</span>)</h3>
+          <p><strong>Identificação:</strong> linhas inteiras geradas pela página (“Avaliação X de 5”, “Denunciar”, bloco de player de vídeo).</p>
+          <p><strong>Tratamento:</strong> somente essas linhas inteiras são removidas do texto limpo; palavras iguais dentro de comentários reais são mantidas.</p>
+          <p><strong>Decisão:</strong> remover estrutura da plataforma, nunca conteúdo do autor.</p>
+          <p><strong>Impacto:</strong> sem isso, “Video Player is loading…” poderia contaminar sentimentos e aspectos.</p>
+        </article>
+        <article class="card problema-card">
+          <h3>6. Possíveis duplicatas (sinalizadas, não excluídas)</h3>
+          <p><strong>Identificação:</strong> mesmo produto, mesma nota e mesmo texto normalizado (critério: <span id="q-criterio-dup">—</span>).</p>
+          <p><strong>Tratamento:</strong> grupo e registro principal marcados; <strong>nenhum registro é excluído</strong>.</p>
+          <p><strong>Decisão:</strong> a sinalização não afirma que vieram do mesmo usuário — textos curtos repetidos (“Excelente”) são naturalmente coincidentes.</p>
+          <p><strong>Impacto:</strong> contagens futuras devem ser lidas sabendo que curtíssimos repetidos podem inflar levemente frequências de elogios genéricos.</p>
+        </article>
+        <article class="card problema-card">
+          <h3>7. Idioma não identificado ou diferente do português</h3>
+          <p><strong>Identificação:</strong> heurística determinística de marcadores exclusivos (acentos e palavras típicas) das Etapas de limpeza; empate/sem marcas → “não identificado”.</p>
+          <p><strong>Tratamento:</strong> registrado por avaliação; textos em espanhol identificado seguem indeterminados na Etapa 3 (léxico PT-BR).</p>
+          <p><strong>Decisão:</strong> não inventar idioma quando a evidência é insuficiente.</p>
+          <p><strong>Impacto:</strong> a qualidade linguística limita o que as etapas seguintes conseguem classificar — limitação explicitada, não corrigida por suposição.</p>
+        </article>
+      </div>
+      <p class="grafico-nota">Emojis mais frequentes (ocorrências):</p>
+      <div class="tabela-responsiva tabela-estreita">
+        <table class="tabela">
+          <thead><tr><th scope="col">Emoji</th><th scope="col">Ocorrências</th></tr></thead>
+          <tbody id="corpo-top-emojis"></tbody>
+        </table>
+      </div>
+
+      <h2>Exemplos reais filtráveis</h2>
+      <p>Busque registros reais por produto, plataforma e condição de qualidade. Os textos abaixo são os comentários tratados servidos pela API e renderizados como texto puro.</p>
+      <form class="explorador-filtros" aria-label="Filtros dos exemplos de qualidade">
+        <div class="campo">
+          <label for="ex-produto">Produto</label>
+          <select id="ex-produto"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="ex-plataforma">Plataforma</label>
+          <select id="ex-plataforma">
+            <option value="">Todas</option>
+            <option value="amazon">Amazon</option>
+            <option value="mercadolivre">Mercado Livre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ex-validade">Validade</label>
+          <select id="ex-validade">
+            <option value="">Todas</option>
+            <option value="texto_valido">Texto válido</option>
+            <option value="texto_potencialmente_util">Potencialmente útil</option>
+            <option value="texto_muito_curto">Texto muito curto</option>
+            <option value="texto_vazio">Texto vazio</option>
+            <option value="somente_emojis">Somente emojis</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ex-idioma">Idioma</label>
+          <select id="ex-idioma">
+            <option value="">Todos</option>
+            <option value="pt">Português</option>
+            <option value="es">Espanhol</option>
+            <option value="nao_identificado">Não identificado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ex-apto">Apta para análise</label>
+          <select id="ex-apto">
+            <option value="">Todas</option>
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+          </select>
+        </div>
+      </form>
+      <p class="resultados-info" id="exemplos-info" aria-live="polite"></p>
+      <div class="exemplos-grid" id="exemplos-lista" aria-live="polite">Carregando exemplos…</div>
+      <nav class="paginacao" aria-label="Paginação de exemplos">
+        <button type="button" class="btn btn-discreto" id="ex-anterior">← Anterior</button>
+        <button type="button" class="btn btn-discreto" id="ex-proxima">Próxima →</button>
+      </nav>
+
+      <h2>Impacto no pipeline</h2>
+      <div class="impacto-cadeia" aria-label="Fluxo de impacto da qualidade nas etapas seguintes">
+        <span class="chip">Etapa 2 · Qualidade (esta página)</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 3 · Sentimentos</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 4 · ABSA</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 5 · Recomendação</span>
+      </div>
+      <p><strong>Dados coletados × tratados × aptos × sinalizados.</strong> Coletados são os arquivos das lojas; tratados são os registros após normalização (total preservado); aptos são o subconjunto com texto suficiente para as análises de linguagem; sinalizados são os que carregam um alerta (vazio, curto, duplicata suspeita, idioma incerto) sem terem sido removidos. É essa separação que impede que um texto vazio “vote” contra um produto ou que um elogio de uma palavra infle uma contagem de sentimento.</p>
+      <p><strong>Etapa 3 (sentimentos):</strong> texto ausente ou insuficiente vira “indeterminado”, não “negativo”; emojis em textos aptos contribuem com polaridade própria, ambíguos com zero.</p>
+      <p><strong>Etapa 4 (ABSA):</strong> sem texto apto não há menção de aspecto a atribuir — a cobertura do ABSA (avaliações com aspectos) é sempre lida sobre o total preservado, nunca apresentada como acurácia.</p>
+      <p><strong>Etapa 5 (recomendação):</strong> evidências de polaridade só nascem de menções ABSA; qualidade baixa reduz contagens e níveis de evidência, o que o recomendador trata com encolhimento e critérios de elegibilidade — ausência de evidência nunca vira sentimento negativo.</p>
+
+      <h2>Metodologia e limitações</h2>
+      <p>Limpeza é normalização (Unicode, invisíveis, artefatos de interface em linhas inteiras) preservando caixa, acentos, pontuação e emojis no comentário limpo; o original nunca é substituído. A validade usa dois limiares do relatório (muito curto e potencialmente útil). Duplicatas são sinalizadas por texto normalizado idêntico com mesma nota e mesmo produto — sem exclusão automática e sem afirmar mesma autoria. O idioma é heurística de marcadores: textos curtos ou genéricos ficam “não identificados” por falta de evidência, não por serem estrangeiros. Data e país estão ausentes em toda a base, portanto nenhuma análise temporal ou territorial é feita. Nenhum desses critérios garante ausência de erros: textos “válidos” podem conter ironia, e textos curtos podem conter opinião real que esta etapa, conservadoramente, não deixa passar.</p>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="index.html">Voltar à visão geral</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

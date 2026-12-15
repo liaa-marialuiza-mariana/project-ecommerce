@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Análise de sentimentos do LIAA: método lexical em português brasileiro, score, confiança e métricas.">
+  <title>Análise de sentimentos — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/graficos.js"></script>
+  <script defer src="assets/js/sentimentos.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html" class="ativa" aria-current="page">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Análise de sentimentos</span>
+        </nav>
+        <span class="kicker">Etapa 3 · Linguagem</span>
+        <h1>Análise de sentimentos</h1>
+        <p class="lead">Como cada avaliação inteira é classificada — positiva, negativa, neutra ou indeterminada — por um método lexical e determinístico em português brasileiro, sem modelo de linguagem treinado.</p>
+      </header>
+
+      <h2>Para que serve esta etapa</h2>
+      <p>A nota em estrelas resume uma impressão, mas não explica o texto. Esta etapa lê o comentário, reconhece termos de opinião, negações, intensificadores e emojis, e produz uma classificação com score e confiança heurística para cada avaliação. O método é <strong>lexical e determinístico</strong> — um léxico de padrões em português brasileiro com regras explícitas, sem redes neurais, sem LLMs e sem modelo treinado.</p>
+
+      <div class="alerta" id="sentimentos-erro" role="alert" hidden>
+        <p><strong>Erro ao carregar.</strong> <span id="sentimentos-erro-msg"></span></p>
+      </div>
+
+      <div class="grade-kpis" aria-live="polite">
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Avaliações analisadas</div>
+          <div class="kpi-valor" id="sent-total">—</div>
+          <div class="kpi-fonte">Positivas <span id="sent-positivo">—</span> · <span id="sent-positivo-pct">—</span></div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Negativas</div>
+          <div class="kpi-valor" id="sent-negativo">—</div>
+          <div class="kpi-fonte"><span id="sent-negativo-pct">—</span> do total</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Neutras</div>
+          <div class="kpi-valor" id="sent-neutro">—</div>
+          <div class="kpi-fonte"><span id="sent-neutro-pct">—</span> do total</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Indeterminadas</div>
+          <div class="kpi-valor" id="sent-indeterminado">—</div>
+          <div class="kpi-fonte"><span id="sent-indeterminado-pct">—</span> — sem evidência suficiente</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Concordância c/ notas*</div>
+          <div class="kpi-valor" id="sent-acuracia">—</div>
+          <div class="kpi-fonte">*Rótulos fracos (estrelas), <span id="sent-n-pares">—</span> pares comparáveis</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Macro-F1*</div>
+          <div class="kpi-valor" id="sent-macro-f1">—</div>
+          <div class="kpi-fonte">Balanced accuracy: <span id="sent-balanced">—</span> · Kappa: <span id="sent-kappa">—</span></div>
+        </article>
+      </div>
+      <p class="grafico-nota">* Todas as métricas desta página comparam o classificador com a
+        <strong>tendência das estrelas</strong> (≥4 positivo, 3 neutro, ≤2 negativo). São medidas de
+        <strong>concordância com rótulos fracos</strong>, não acurácia contra sentimentos humanos validados:
+        uma concordância de 93%+ <strong>não</strong> significa 93% de precisão na identificação do sentimento real.</p>
+
+      <div class="painel-grid">
+        <article class="card painel-card">
+          <h3>Distribuição geral dos sentimentos</h3>
+          <div class="grafico" id="grafico-sent-geral" role="img"
+               aria-label="Gráfico de barras: distribuição dos quatro sentimentos">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: contagem e percentual de cada classe no texto.
+            A base é fortemente desbalanceada (predominam avaliações 5 estrelas elogiosas) — a
+            distribuição descreve os dados, não a qualidade do classificador.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Sentimentos por produto (100%)</h3>
+          <div class="grafico" id="grafico-sent-produto" role="img"
+               aria-label="Gráfico proporcional: sentimentos por produto">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: cada barra soma 100% das avaliações daquele
+            produto. Atenção ao tamanho de cada produto: o notebook tem poucos registros, então
+            seus percentuais são os mais voláteis.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Sentimentos por plataforma (100%)</h3>
+          <div class="grafico" id="grafico-sent-plataforma" role="img"
+               aria-label="Gráfico proporcional: sentimentos por plataforma">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: o texto do Mercado Livre concentra os
+            indeterminados (inclusive os vazios) — artefato de coleta/qualidade, não de opinião.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Sentimento previsto × nota atribuída</h3>
+          <div class="grafico" id="grafico-sent-nota" role="img"
+               aria-label="Gráfico proporcional: sentimento previsto para cada nota">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: para cada nota, como o classificador leu o texto.
+            Avaliações de nota baixa com sentimento positivo (e vice-versa) são divergências reais
+            a inspecionar no explorador abaixo — não erros automaticamente.</p>
+        </article>
+      </div>
+
+      <h2>Matriz de confusão (contra as estrelas)</h2>
+      <p>Leitura: <strong>linhas = tendência das estrelas</strong> (referência fraca);
+        <strong>colunas = sentimento previsto</strong> pelo classificador. A diagonal (mesma cor
+        reforçada) concentra os acordos. Só entram pares comparáveis (classificação definida e
+        tendência existente) — indeterminados ficam fora da matriz.</p>
+      <div class="tabela-responsiva">
+        <table class="tabela matriz" aria-label="Matriz de confusão entre tendência das estrelas e sentimento previsto">
+          <thead id="matriz-cabeca"></thead>
+          <tbody id="corpo-matriz"></tbody>
+        </table>
+      </div>
+
+      <h2>Métricas por classe (vs. estrelas)</h2>
+      <p>Precisão = dos previstos como classe, quantos a referência confirma. Recall = das
+        referências da classe, quantos foram previstos. O desequilíbrio domina tudo: com a imensa
+        maioria positiva, a classe positiva parece excelente e as minoritárias sofrem — a neutra é a
+        mais difícil (precisão baixa: o classificador raramente acerta quando prevê “neutro”),
+        e a negativa tem recall alto à custa de muitos falsos positivos vindos de notas altas com
+        texto crítico pontual.</p>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Classe</th><th scope="col">Precisão</th><th scope="col">Recall</th>
+              <th scope="col">F1</th><th scope="col">Suporte (referência)</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-metricas"></tbody>
+        </table>
+      </div>
+      <p class="grafico-nota"><span id="sent-observacao"></span></p>
+
+      <h2>Explorador de classificações</h2>
+      <p>Exemplos reais por classe prevista — incluindo divergências entre nota e texto. Filtre por
+        produto, plataforma, nota, sentimento previsto, idioma e aptidão, ou use os atalhos de classe.</p>
+      <div class="explorador-filtros" aria-label="Atalhos de classe">
+        <button type="button" class="btn btn-discreto" data-preset-sentimento="positivo">Positivas</button>
+        <button type="button" class="btn btn-discreto" data-preset-sentimento="negativo">Negativas</button>
+        <button type="button" class="btn btn-discreto" data-preset-sentimento="neutro">Neutras</button>
+        <button type="button" class="btn btn-discreto" data-preset-sentimento="indeterminado">Indeterminadas</button>
+        <button type="button" class="btn btn-discreto" data-preset-sentimento="negativo" data-preset-nota="5">Nota 5 × sentimento negativo</button>
+        <button type="button" class="btn btn-discreto" data-preset-sentimento="positivo" data-preset-nota="1">Nota 1 × sentimento positivo</button>
+      </div>
+      <form class="explorador-filtros" aria-label="Filtros de classificações">
+        <div class="campo campo-busca">
+          <label for="exs-busca">Pesquisar nos comentários</label>
+          <input type="search" id="exs-busca" placeholder="Ex.: bateria, entrega, propaganda…" autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="exs-produto">Produto</label>
+          <select id="exs-produto"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="exs-plataforma">Plataforma</label>
+          <select id="exs-plataforma">
+            <option value="">Todas</option>
+            <option value="amazon">Amazon</option>
+            <option value="mercadolivre">Mercado Livre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="exs-nota">Nota</label>
+          <select id="exs-nota">
+            <option value="">Todas</option>
+            <option value="1">1 ★</option><option value="2">2 ★</option>
+            <option value="3">3 ★</option><option value="4">4 ★</option>
+            <option value="5">5 ★</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="exs-sentimento">Sentimento previsto</label>
+          <select id="exs-sentimento">
+            <option value="">Todos</option>
+            <option value="positivo">Positivo</option>
+            <option value="negativo">Negativo</option>
+            <option value="neutro">Neutro</option>
+            <option value="indeterminado">Indeterminado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="exs-idioma">Idioma</label>
+          <select id="exs-idioma">
+            <option value="">Todos</option>
+            <option value="pt">Português</option>
+            <option value="es">Espanhol</option>
+            <option value="nao_identificado">Não identificado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="exs-apto">Apta para análise</label>
+          <select id="exs-apto">
+            <option value="">Todas</option>
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+          </select>
+        </div>
+      </form>
+      <p class="resultados-info" id="exemplos-sent-info" aria-live="polite"></p>
+      <div class="exemplos-grid" id="exemplos-sent-lista" aria-live="polite">Carregando classificações…</div>
+      <nav class="paginacao" aria-label="Paginação de classificações">
+        <button type="button" class="btn btn-discreto" id="exs-anterior">← Anterior</button>
+        <button type="button" class="btn btn-discreto" id="exs-proxima">Próxima →</button>
+      </nav>
+
+      <h2>Como o classificador funciona</h2>
+      <p>É um <strong>baseline lexical determinístico</strong> em português brasileiro: um léxico de
+        <span id="sent-total-lexico">—</span> padrões (termos e expressões como “vale a pena”,
+        “não funciona”, “top”) com pesos de polaridade, aplicados sobre o texto normalizado sem
+        acentos. Não há modelo treinado, rede neural ou LLM nesta etapa.</p>
+      <p><strong>Modificadores.</strong> Negação em janela de até <span id="sent-janela-negacao">—</span>
+        palavras antes do termo inverte atenuadamente a evidência (fator
+        <span id="sent-fator-negacao">—</span>); intensificadores (“muito”, “super”) amplificam e
+        atenuadores (“pouco”, “meio”) reduzem — alguns invertem. Registros com negação aplicada:
+        <span id="sent-ind-negacao">—</span>; com intensificador: <span id="sent-ind-intensificador">—</span>;
+        com atenuador: <span id="sent-ind-atenuador">—</span>.</p>
+      <p><strong>Conjunções adversativas &quot;mas&quot;.</strong> Evidências após “mas/porém” recebem
+        peso maior (a conclusão costuma vir depois da ressalva) e as anteriores, menor. Emojis têm
+        tabela própria de polaridade (ambíguos valem zero): <span id="sent-ind-emoji">—</span>
+        avaliações classificaram com emoji considerado. Ausência de recurso citado (“sem
+        cancelamento de ruído”, “não veio o cabo”) gera evidência negativa.</p>
+      <p><strong>Score e decisão.</strong> O score soma as evidências ponderadas e aplica
+        encolhimento — em |<span id="sent-limiar">—</span>| ou acima, há polaridade definida;
+        abaixo, neutro ou indeterminado conforme a massa de evidência. Confiança é heurística
+        (força × quantidade), não probabilidade calibrada. Sem evidência suficiente — comentários
+        vazios, só símbolos ou em idioma não suportado — a classificação é
+        <strong>indeterminada</strong>, nunca uma suposição.</p>
+
+      <h2>Conexão com as demais etapas</h2>
+      <div class="impacto-cadeia" aria-label="Fluxo entre etapas">
+        <span class="chip">Etapa 2 · Qualidade</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 3 · Sentimentos (esta página)</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 4 · ABSA</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 5 · Recomendação</span>
+      </div>
+      <p>A Etapa 3 fornece o léxico, os modificadores e o vocabulário reutilizados pelo ABSA
+        (Etapa 4) para atribuir polaridade por aspecto — e é do ABSA, não do sentimento geral, que o
+        recomendador (Etapa 5) extrai suas evidências. Texto indeterminado aqui tende a não gerar
+        evidência de aspecto lá adiante: ausência de classificação não é sentimento negativo.</p>
+
+      <h2>Limitações e validade científica</h2>
+      <p><strong>Desequilíbrio:</strong> a imensa maioria das notas é máxima e elogiosa; acurácia alta
+        pode ser obtida quase só acertando a classe majoritária — por isso macro-F1, balanced
+        accuracy e kappa importam mais que o número isolado. <strong>Rótulos fracos:</strong> estrelas
+        são a autoavaliação comprimida do consumidor, que mistura produto, entrega e humor do dia —
+        concordar com elas não prova compreender o sentimento humano. <strong>Sem referência manual:</strong>
+        não há conjunto anotado por juízes para validar semanticamente o classificador. <strong>Texto:</strong>
+        ironia, sarcasmo, comparações e contexto cultural escapam a um léxico; o léxico cobre português
+        brasileiro (espanhol fica indeterminado). Concordância com nota e acurácia semântica são
+        perguntas diferentes — esta página responde apenas a primeira, com os limites declarados.</p>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="index.html">Voltar à visão geral</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

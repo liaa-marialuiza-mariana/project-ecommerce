@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Sistema de recomendação do LIAA: perfis personalizados, ranking por categoria e justificativas rastreáveis.">
+  <title>Recomendador — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/recomendacao.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html" class="ativa" aria-current="page">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Recomendador</span>
+        </nav>
+        <span class="kicker">Etapa 5 · Decisão</span>
+        <h1>Sistema de recomendação</h1>
+        <p class="lead">Produtos da mesma categoria comparados pelas opiniões reais dos consumidores sobre os aspectos que você declara como prioridades.</p>
+      </header>
+
+      <h2>Para que serve este módulo</h2>
+      <p>O recomendador transforma o perfil de preferências do usuário — pesos por aspecto como câmera, bateria ou desempenho — em um ranking explicável: cada recomendação mostra o score do método, a cobertura dos aspectos aplicáveis, a quantidade de evidências e os trechos literais das avaliações que sustentam a conclusão. Todo o cálculo é feito pelo módulo Python existente (`recomendador/recomendacao.py`), via API local — esta página apenas configura o perfil e apresenta os resultados.</p>
+
+      <h2>Configure o seu perfil</h2>
+      <p>Ative os aspectos importantes para você e ajuste os pesos com os controles deslizantes ou os campos numéricos. Aspectos não aplicáveis a uma categoria (ex.: câmera em um fone) não penalizam os produtos dela. O servidor normaliza os pesos (soma 1) e rejeita valores inválidos.</p>
+
+      <div class="perfil-controles">
+        <div class="campo">
+          <label for="rec-categoria">Categoria</label>
+          <select id="rec-categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-discreto" id="btn-restaurar">Restaurar padrão</button>
+        <button type="button" class="btn btn-primario" id="btn-executar">Executar recomendação</button>
+      </div>
+      <p class="grafico-nota" id="perfil-aviso" aria-live="polite"></p>
+      <div class="perfil-lista" id="perfil-aspectos" aria-label="Aspectos do perfil">
+        <p>Carregando aspectos disponíveis…</p>
+      </div>
+
+      <div class="alerta" id="recomendacao-erro" role="alert" hidden>
+        <p><strong>Não foi possível concluir.</strong> <span id="recomendacao-erro-msg"></span></p>
+      </div>
+      <p class="resultados-info" id="perfil-aplicado" aria-live="polite"></p>
+
+      <div class="alerta" id="nenhum-elegivel" role="status" hidden>
+        <p><strong>Nenhum produto elegível para este perfil.</strong>
+          Isso não é uma recomendação negativa: com estes pesos e critérios, não há evidência
+          suficiente para recomendar produto algum. Ajuste o perfil ou os aspectos e tente novamente.</p>
+      </div>
+      <div id="resultados-recomendacao" aria-live="polite"></div>
+
+      <h2>Como a recomendação é calculada</h2>
+      <p><strong>Polaridade por aspecto.</strong> Para cada produto e aspecto, contam-se menções
+        positivas e negativas do ABSA (menções sem opinião e indeterminadas nunca contam como
+        negativas). A polaridade bruta é <code>(positivos − negativos) / (positivos + negativos)</code>
+        e a ajustada aplica encolhimento: <code>(positivos − negativos) / (positivos + negativos + 5)</code>.
+        Sem menções positivas/negativas, a polaridade é <em>nula</em> — não se inventa sentimento.</p>
+      <p><strong>Score principal.</strong> Média ponderada das polaridades ajustadas dos aspectos
+        do seu perfil, com pesos = seu peso × confiabilidade da evidência
+        (<code>n / (n + 5)</code>, onde <em>n</em> é o total de menções com polaridade). O resultado
+        fica em [−1, 1] e é uma <strong>pontuação relativa do método — não uma probabilidade de
+        satisfação</strong> nem percentual de consumidores satisfeitos.</p>
+      <p><strong>Cobertura e elegibilidade.</strong> Um produto só é elegível se os aspectos
+        <em>aplicáveis</em> a ele cobrirem ao menos metade do peso do perfil e houver evidência
+        mínima (nível acima de “insuficiente”: mais de 2 menções com polaridade). Aspecto não
+        aplicável a um produto é excluído do denominador, sem penalidade; aspecto aplicável sem
+        evidência reduz a cobertura. Produtos inelegíveis são mostrados com o motivo — nunca
+        apresentados como “piores produtos”, e um produto com evidência insuficiente nunca é
+        declarado vencedor. Categorias com um único produto mostram apenas a ficha, sem ranking.</p>
+      <p><strong>Cosseno (apenas desempate).</strong> A similaridade por cosseno do módulo legado é
+        calculada sobre as dimensões comuns (aspectos aplicáveis com polaridade em todos os produtos
+        da categoria) e só desempata scores iguais. Com menos de 2 dimensões comuns ela não é
+        calculada (um único aspecto degeneraria para exatamente 1,0). Como o cosseno ignora a
+        magnitude das polaridades, valores próximos de 1 são comuns em vetores positivos e não
+        significam equivalência entre produtos.</p>
+      <p><strong>Evidências e justificativas.</strong> Cada aspecto favorável/desfavorável exibe até
+        duas evidências <em>validadas</em> (trecho literal da avaliação, com ID rastreável), mais a
+        contagem de evidências rejeitadas pela validação — rejeitadas nunca sustentam a justificativa.
+        A recomendação depende diretamente da disponibilidade e da qualidade das avaliações
+        coletadas: onde há poucas evidências, o sistema prefere não recomendar.</p>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="index.html">Voltar à visão geral</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

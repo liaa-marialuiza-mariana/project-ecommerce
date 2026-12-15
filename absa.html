@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Análise de sentimentos baseada em aspectos (ABSA) do LIAA: aspectos, evidências e polaridade por característica.">
+  <title>Análise ABSA — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/graficos.js"></script>
+  <script defer src="assets/js/absa.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html" class="ativa" aria-current="page">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Análise ABSA</span>
+        </nav>
+        <span class="kicker">Etapa 4 · Linguagem</span>
+        <h1>Análise de aspectos (ABSA)</h1>
+        <p class="lead">Em vez de um sentimento único para a avaliação inteira, a opinião sobre cada característica — câmera, bateria, tela, som — é identificada com o trecho que a sustenta.</p>
+      </header>
+
+      <h2>Para que serve esta etapa</h2>
+      <p>Uma mesma avaliação pode elogiar a câmera e criticar a bateria. A análise baseada em aspectos (ABSA) separa essas opiniões: cada menção a uma característica do produto é localizada no texto, evidências de opinião são atribuídas a <strong>no máximo um aspecto por evidência</strong>, e comentários sobre entrega, vendedor, embalagem ou pagamento não viram aspecto do produto. O sentimento geral da avaliação nunca é copiado para os aspectos.</p>
+
+      <div class="alerta" id="absa-erro" role="alert" hidden>
+        <p><strong>Erro ao carregar.</strong> <span id="absa-erro-msg"></span></p>
+      </div>
+
+      <div class="grade-kpis" aria-live="polite">
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Avaliações consideradas</div>
+          <div class="kpi-valor" id="absa-total">—</div>
+          <div class="kpi-fonte">Base completa preservada</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Com pelo menos um aspecto</div>
+          <div class="kpi-valor" id="absa-com-aspectos">—</div>
+          <div class="kpi-fonte">Cobertura: <span id="absa-cobertura">—</span> (presença de menções, não acurácia)</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Menções identificadas</div>
+          <div class="kpi-valor" id="absa-mencoes">—</div>
+          <div class="kpi-fonte">Entradas aspecto × avaliação (≠ avaliações)</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Aspectos distintos</div>
+          <div class="kpi-valor" id="absa-distintos">—</div>
+          <div class="kpi-fonte">Categorias canônicas observadas na base</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Sentimentos mistos</div>
+          <div class="kpi-valor" id="absa-mistos">—</div>
+          <div class="kpi-fonte">Entradas com evidências positivas e negativas no mesmo aspecto</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Sem opinião explícita</div>
+          <div class="kpi-valor" id="absa-sem-opiniao">—</div>
+          <div class="kpi-fonte">Menções sem evidência de opinião — neutras ou indeterminadas (nunca negativas)</div>
+        </article>
+      </div>
+
+      <div class="painel-grid">
+        <article class="card painel-card">
+          <h3>Distribuição geral das menções</h3>
+          <div class="grafico" id="grafico-absa-distribuicao" role="img"
+               aria-label="Gráfico de barras: sentimentos das menções de aspectos">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: contagem de <strong>menções</strong> (não de
+            avaliações) por sentimento atribuído ao aspecto — Positivo: <span id="absa-pos">—</span> ·
+            Negativo: <span id="absa-neg">—</span> · Neutro: <span id="absa-neu">—</span> ·
+            Indeterminado: <span id="absa-indet">—</span>.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Frequência dos aspectos</h3>
+          <div class="grafico" id="grafico-absa-frequencia" role="img"
+               aria-label="Gráfico de barras: aspectos mais mencionados">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: quantas menções cada aspecto recebeu. Frequência
+            alta significa “muito comentado”, não necessariamente “bem avaliado”.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Polaridade por aspecto (top 8 em menções)</h3>
+          <div class="grafico" id="grafico-absa-polaridade" role="img"
+               aria-label="Gráfico de barras proporcionais: distribuição de sentimentos por aspecto">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: cada barra soma 100% das menções daquele aspecto.
+            Neutro inclui menções com evidência equilibrada/insuficiente e sem opinião — por isso
+            “neutro” aqui não significa satisfação morna.</p>
+        </article>
+      </div>
+
+      <h2>Todos os aspectos identificados</h2>
+      <p>Menções (entradas aspecto × avaliação) e participação sobre o total de menções. Uma mesma
+        avaliação pode aparecer em vários aspectos — por isso esta tabela não soma avaliações.</p>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Aspecto</th><th scope="col">Menções</th><th scope="col">Participação</th>
+              <th scope="col">Positivas</th><th scope="col">Negativas</th><th scope="col">Neutras</th>
+              <th scope="col">Indeterminadas</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-aspectos-geral"></tbody>
+        </table>
+      </div>
+
+      <h2>Comparação entre produtos</h2>
+      <p>Selecione um produto para ver seus aspectos mais mencionados e como os sentimentos se
+        distribuem. Esta é uma leitura descritiva por produto — não um ranking de satisfação.</p>
+      <div class="campo campo-compare">
+        <label for="comparar-produto">Produto</label>
+        <select id="comparar-produto"></select>
+      </div>
+      <h3 id="absa-produto-nome">—</h3>
+      <p class="grafico-nota" id="absa-produto-resumo"></p>
+      <article class="card painel-card">
+        <h3>Menções por aspecto neste produto</h3>
+        <div class="grafico" id="grafico-absa-produto" role="img"
+             aria-label="Gráfico de barras: menções por aspecto no produto selecionado">Carregando…</div>
+      </article>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Aspecto</th><th scope="col">Menções</th><th scope="col">Avaliações</th>
+              <th scope="col">Positivas</th><th scope="col">Negativas</th><th scope="col">Neutras</th>
+              <th scope="col">Indeterminadas</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-absa-produto"></tbody>
+        </table>
+      </div>
+      <p class="grafico-nota">Ocorrências implícitas: <span id="absa-impl-ocorrencias">—</span> no total
+        (<span id="absa-impl-entradas">—</span> entradas classificadas como implícitas). Concordância
+        entre sentimento dominante por aspecto e sentimento geral: <span id="absa-concordancia">—</span>
+        — comparação descritiva, não acurácia do ABSA.</p>
+
+      <h2>Explorador de evidências</h2>
+      <p>Cada cartão é uma menção real do ABSA, com o trecho literal que sustenta a polaridade atribuída
+        e o identificador da avaliação de origem. Use os filtros para isolar produto, plataforma,
+        aspecto, sentimento ou tipo de ocorrência.</p>
+      <form class="explorador-filtros" aria-label="Filtros de evidências ABSA">
+        <div class="campo">
+          <label for="ev-produto">Produto</label>
+          <select id="ev-produto"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="ev-plataforma">Plataforma</label>
+          <select id="ev-plataforma">
+            <option value="">Todas</option>
+            <option value="amazon">Amazon</option>
+            <option value="mercadolivre">Mercado Livre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ev-aspecto">Aspecto</label>
+          <select id="ev-aspecto"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="ev-sentimento">Sentimento</label>
+          <select id="ev-sentimento">
+            <option value="">Todos</option>
+            <option value="positivo">Positivo</option>
+            <option value="negativo">Negativo</option>
+            <option value="neutro">Neutro</option>
+            <option value="indeterminado">Indeterminado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ev-tipo">Tipo de ocorrência</label>
+          <select id="ev-tipo">
+            <option value="">Todas</option>
+            <option value="explicita">Explícita</option>
+            <option value="implicita">Implícita</option>
+          </select>
+        </div>
+      </form>
+      <p class="resultados-info" id="evidencias-info" aria-live="polite"></p>
+      <div class="exemplos-grid" id="evidencias-lista" aria-live="polite">Carregando evidências…</div>
+      <nav class="paginacao" aria-label="Paginação de evidências">
+        <button type="button" class="btn btn-discreto" id="ev-anterior">← Anterior</button>
+        <button type="button" class="btn btn-discreto" id="ev-proxima">Próxima →</button>
+      </nav>
+
+      <h2>Como o ABSA funciona</h2>
+      <p><strong>Aspecto</strong> é uma característica do produto (câmera, bateria, tela, som,
+        conforto…). Cada produto tem seu próprio conjunto de aspectos declarados, com sinônimos
+        (ex.: “foto”, “imagem”, “vídeo” contam como câmera; “dura”, “autonomia”, “carrega” contam como
+        bateria) reunidos em categorias canônicas. Menções são frases que citam o aspecto ou termo
+        sinônimo, explícita ou implicitamente (retomada por pronome/anáfora conservadora).</p>
+      <p><strong>Atribuição.</strong> Evidências de opinião (léxico da Etapa 3 e complementos por
+        aspecto) são ligadas à menção mais próxima na mesma cláusula/oracão; cada evidência vai para
+        no máximo um aspecto. Opiniões sobre entrega, vendedor, embalagem e pagamento são excluídas —
+        elas falam do serviço, não do produto. Ausência de um recurso (“não tem ANC”) conta como
+        evidência negativa do aspecto correspondente; menção sem opinião explícita fica neutra sem
+        evidência e <strong>nunca</strong> é tratada como negativa; sentimento misto é registrado
+        quando evidências positivas e negativas coexistem no mesmo aspecto.</p>
+
+      <h2>Conexão com as demais etapas</h2>
+      <div class="impacto-cadeia" aria-label="Fluxo entre etapas">
+        <span class="chip">Etapa 2 · Qualidade</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 3 · Sentimentos gerais</span><span aria-hidden="true">→</span>
+        <span class="chip chip-selecionado">Etapa 4 · ABSA (esta página)</span><span aria-hidden="true">→</span>
+        <span class="chip">Etapa 5 · Recomendação</span>
+      </div>
+      <p>A Etapa 3 diz <em>como</em> a avaliação soa no todo; o ABSA diz <em>sobre o quê</em> cada
+        opinião fala. É esse detalhamento por característica — com evidências rastreáveis — que o
+        recomendador consome: sem ABSA, só restaria comparar médias gerais de estrelas.</p>
+
+      <h2>Limitações metodológicas</h2>
+      <ul class="lista-limitacoes" id="absa-limitacoes"></ul>
+      <p><span id="absa-aviso-concordancia"></span> Cobertura (61% das avaliações com ao menos um
+        aspecto) mede presença de menções identificáveis — não é precisão, recall ou satisfação.
+        Sarcasmo, comparações e opiniões distantes do aspecto podem dificultar a atribuição automática.</p>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="index.html">Voltar à visão geral</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

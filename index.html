@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0f1f">
+  <meta name="description"
+    content="Multidimensional Ecom AI: análise de avaliações da Amazon e do Mercado Livre com análise de sentimentos baseada em aspectos e recomendações personalizadas.">
+  <title>LIAA — Laboratório de Inteligência para Análise de Avaliações</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%237ea6ff'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
+    rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/index.css">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+</head>
+
+<body class="pagina-inicial">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html" class="ativa" aria-current="page">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="Multidimensional Ecom AI, início">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>multidimensional<small>.ai</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false"
+        aria-controls="nav"><span></span><span></span></button>
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#video">Vídeo</a>
+        <a href="#fluxo">Fluxograma</a>
+        <a href="#conceitos">Conceitos</a>
+        <a href="#rodar">Rodar o projeto</a>
+        <a class="nav-cta" href="https://github.com/Mariarocha0/Projeto-IA-ecommerce" target="_blank"
+          rel="noreferrer">Ver no GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="plat-nav" aria-label="Módulos da plataforma">
+    <div class="wrap">
+      <span class="plat-label" aria-hidden="true">Plataforma</span>
+      <a href="index.html" aria-current="page">Visão geral</a>
+      <a href="base-dados.html">Base de dados</a>
+      <a href="integracao.html">Integração</a>
+      <a href="qualidade.html">Qualidade dos dados</a>
+      <a href="sentimentos.html">Análise de sentimentos</a>
+      <a href="absa.html">Análise ABSA</a>
+      <a href="recomendacao.html">Recomendador</a>
+      <a href="metodologia.html">Metodologia</a>
+      <a href="documentacao.html">Documentação</a>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Inteligência artificial aplicada ao e-commerce</span>
+          <h1>A nota diz 4,3. <em>O texto diz onde a compra falhou.</em></h1>
+          <p>O Multidimensional Ecom AI junta avaliações da Amazon e do Mercado Livre e separa o que cada pessoa
+            escreveu sobre preço, desempenho, bateria e design. Troque o texto ao lado e veja a ideia funcionando.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#como-funciona">Ver como funciona</a>
+            <a class="btn btn-ghost" href="https://github.com/Mariarocha0/Projeto-IA-ecommerce" target="_blank"
+              rel="noreferrer">Código no GitHub</a>
+          </div>
+          <p class="fineprint"><b>Só nota, texto e data.</b> A coleta não guarda nome nem perfil de quem avaliou.</p>
+        </div>
+
+        <figure class="specimen" aria-labelledby="spec-title">
+          <div class="spec-bar">
+            <span class="spec-title" id="spec-title">Avaliação de exemplo</span>
+            <div class="samples" role="group" aria-label="Escolher exemplo" id="samples"></div>
+          </div>
+          <blockquote class="review run" id="review" aria-live="polite"></blockquote>
+          <div class="aspects" id="aspects"></div>
+          <p class="reading" id="reading"></p>
+          <div class="edit">
+            <label for="txt">Ou escreva uma avaliação sua</label>
+            <textarea id="txt" maxlength="500"
+              placeholder="Ex.: A tela é linda, mas a bateria descarrega rápido."></textarea>
+          </div>
+          <p class="note">Demonstração simplificada: reconhece palavras de um dicionário pequeno, direto no navegador,
+            sem enviar nada. O projeto real usa análise lexical por aspectos (ABSA, Etapa 4) em Python.</p>
+        </figure>
+      </div>
+    </section>
+
+
+    <!-- PAINEL GERAL (R3): indicadores reais via /api/resumo -->
+    <section class="sec" id="painel-geral" aria-labelledby="painel-titulo">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="section-kicker">Resultados reais</span>
+          <h2 id="painel-titulo">O projeto em números</h2>
+          <p>Indicadores calculados em tempo real a partir dos relatórios do processamento
+            (<code>/api/resumo</code>). Se o servidor local não estiver em execução, nenhum
+            valor é inventado — a área mostra apenas o aviso correspondente.</p>
+        </div>
+
+        <div class="alerta" id="dashboard-erro" role="alert" hidden>
+          <p><strong>Dados indisponíveis no momento.</strong> <span id="dashboard-erro-msg"></span></p>
+        </div>
+
+        <div class="grade-kpis" aria-live="polite">
+          <article class="kpi-card">
+            <div class="kpi-rotulo">Avaliações analisadas</div>
+            <div class="kpi-valor" id="kpi-total-avaliacoes">—</div>
+            <div class="kpi-fonte">Base integrada das duas plataformas</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-rotulo">Produtos / anúncios</div>
+            <div class="kpi-valor"><span id="kpi-produtos">—</span><span class="kpi-sep"> / </span><span id="kpi-anuncios">—</span></div>
+            <div class="kpi-fonte">Produtos lógicos e anúncios correspondentes</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-rotulo">Por plataforma</div>
+            <div class="kpi-valor kpi-texto" id="kpi-plataformas">—</div>
+            <div class="kpi-fonte">Amazon e Mercado Livre</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-rotulo">Avaliações aptas</div>
+            <div class="kpi-valor" id="kpi-aptos">—</div>
+            <div class="kpi-fonte">Aptas à análise após limpeza/qualidade</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-rotulo">Avaliações com aspectos</div>
+            <div class="kpi-valor" id="kpi-cobertura">—</div>
+            <div class="kpi-fonte">Cobertura da análise ABSA (não é acurácia)</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-rotulo">Menções ABSA</div>
+            <div class="kpi-valor" id="kpi-mencoes">—</div>
+            <div class="kpi-fonte">Menções a aspectos com polaridade associada</div>
+          </article>
+        </div>
+
+        <div class="painel-grid">
+          <article class="card painel-card">
+            <h3>Avaliações por plataforma</h3>
+            <div class="grafico" id="grafico-plataformas" role="img"
+                 aria-label="Gráfico de barras: total de avaliações da Amazon e do Mercado Livre">Carregando…</div>
+            <p class="grafico-nota">Como interpretar: cada barra mostra quantas avaliações de cada
+              loja entraram na base integrada. As lojas não foram amostradas em proporção igual —
+              o Mercado Livre contribui com a maior parte dos registros.</p>
+          </article>
+          <article class="card painel-card">
+            <h3>Distribuição das notas</h3>
+            <div class="grafico" id="grafico-notas" role="img"
+                 aria-label="Gráfico de colunas: quantidade de avaliações por nota de 1 a 5 estrelas">Carregando…</div>
+            <p class="grafico-nota">Como interpretar: a nota média alta é dominada pelas avaliações
+              de 5 estrelas. A nota, sozinha, não diz <em>o que</em> agradou ou falhou — é o texto
+              que as etapas seguintes decompõem.</p>
+          </article>
+          <article class="card painel-card">
+            <h3>Sentimentos das avaliações</h3>
+            <div class="grafico" id="grafico-sentimentos" role="img"
+                 aria-label="Gráfico de barras: classificação lexical das avaliações em positivo, negativo, neutro e indeterminado">Carregando…</div>
+            <p class="grafico-nota">Como interpretar: classificação do <strong>texto inteiro</strong> pelo
+              método lexical (Etapa 3). “Indeterminado” significa ausência de evidência suficiente —
+              nunca é tratado como avaliação negativa.</p>
+          </article>
+          <article class="card painel-card">
+            <h3>Cobertura da análise ABSA</h3>
+            <div class="grafico" id="grafico-cobertura-absa" role="img"
+                 aria-label="Barra de proporção: avaliações com e sem aspectos identificados">Carregando…</div>
+            <p class="grafico-nota">Como interpretar: fração das avaliações em que ao menos um aspecto
+              (câmera, bateria, tela…) foi identificado com evidência. Cobertura mede presença de
+              menções — <strong>não</strong> é acurácia nem percentual de satisfação.</p>
+          </article>
+        </div>
+
+        <div class="sintese-academica">
+          <h3>Em síntese: do texto bruto à evidência estruturada</h3>
+          <p>Uma nota isolada — mesmo uma média de 4,9 estrelas — esconde <em>onde</em> a experiência
+            falhou ou agradou: a mesma avaliação pode elogiar a câmera e criticar a bateria. O LIAA
+            ataca esse problema em camadas. Primeiro, preserva e integra as avaliações das duas lojas
+            sem apagar origens (Etapas 0–1); depois, limpa e classifica a qualidade dos textos sem
+            excluir registros (Etapa 2). Sobre essa base, um método lexical determinístico em
+            português brasileiro classifica o sentimento geral de cada comentário (Etapa 3) e, em
+            seguida, decompõe a opinião por característica do produto, atribuindo cada evidência a
+            no máximo um aspecto e com trecho rastreável (Etapa 4/ABSA). É esse conjunto de
+            evidências — não a nota — que alimenta o recomendador (Etapa 5), que compara apenas
+            produtos da mesma categoria, respeita aspectos não aplicáveis sem penalizar o produto
+            e se recusa a recomendar quando a evidência é insuficiente.</p>
+          <p>Os limites são parte do método: léxico não compreende ironia nem contexto implícito;
+            concordância com as estrelas é apenas uma referência fraca (não prova acurácia);
+            cobertura do ABSA não é precisão; e o score do recomendador é uma pontuação relativa
+            do método em [−1, 1] — <strong>não</strong> uma probabilidade de satisfação. Cada página
+            de módulo detalha critérios, métricas e limitações da sua etapa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="fluxo">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Arquitetura e fluxo de processamento do LIAA</h2>
+          <p>As avaliações da Amazon e do Mercado Livre convergem para um único fluxo numerado —
+            da preservação dos originais (Etapa 0) à recomendação personalizada (Etapa 5).
+            Clique ou navegue com o teclado em cada bloco para ver objetivo, entrada, processamento
+            e saída da etapa, com link para a página correspondente.</p>
+        </div>
+        <div class="fx-board">
+          <div class="fx-diagram-legend" aria-hidden="true">
+            <span><i class="source-key"></i>Fontes de avaliações</span>
+            <span><i class="stage-key"></i>Etapas de processamento</span>
+            <span><i class="result-key"></i>Resultado</span>
+          </div>
+          <div id="fx" role="group" aria-label="Fluxograma interativo do projeto">
+            <svg id="fxLines" aria-hidden="true"></svg>
+            <span class="fx-trk">Fluxo integrado: fontes → preservação → integração → limpeza → sentimentos → ABSA → recomendação</span>
+          </div>
+          <section class="fx-info" id="fxInfo" aria-live="polite"></section>
+        </div>
+
+        <div class="sec-head" style="margin-top:88px">
+          <h2>Mapa das fontes de dados</h2>
+          <p>De onde vêm os textos, e para qual etapa cada fonte segue.</p>
+        </div>
+        <div class="fx-map" id="fxMap"></div>
+
+      </div>
+    </section>
+
+
+    <!-- VÍDEO DE APRESENTAÇÃO -->
+    <section class="sec video-section" id="video">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="section-kicker">Conheça o projeto</span>
+          <h2>Multidimensional Ecom AI em vídeo</h2>
+          <p>Uma apresentação animada da proposta, da análise de avaliações e das recomendações personalizadas.</p>
+        </div>
+        <div class="video-shell">
+          <video controls preload="metadata" playsinline
+            aria-label="Vídeo de apresentação do projeto Multidimensional Ecom AI">
+            <source src="assets/video/Multidimensional_Ecom_AI%20(2).mp4" type="video/mp4">
+            Seu navegador não conseguiu reproduzir o vídeo. Verifique se o arquivo está em assets/video.
+          </video>
+          <div class="video-caption">
+            <strong>Multidimensional Ecom AI</strong>
+            <span>Vídeo de apresentação do projeto</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="sec" id="como-funciona">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Como o projeto funciona</h2>
+          <p>Seis etapas conectam as avaliações coletadas à análise de sentimentos por aspecto e às recomendações
+            personalizadas. Escolha uma etapa para ver os detalhes.</p>
+        </div>
+        <div class="flow">
+          <div class="steps" id="steps" role="tablist" aria-label="Etapas do pipeline" aria-orientation="vertical"><span
+              class="fill" id="stepFill"></span></div>
+          <div class="step-panel" id="stepPanel" role="tabpanel" tabindex="0"></div>
+        </div>
+        <div class="tracks">
+          <p class="tracks-intro">
+            As avaliações das duas plataformas são organizadas e analisadas por aspecto.
+            Os resultados da análise de sentimentos alimentam o recomendador, que considera
+            as preferências informadas pelo usuário.
+          </p>
+          <div class="track-grid">
+            <article class="track-card">
+              <span class="track-tag">Análise</span>
+              <h3>Sentimentos por aspecto (ABSA)</h3>
+              <p>
+                Identificação de opiniões positivas e negativas sobre características
+                como preço, desempenho, bateria e design, mantendo cada resultado associado
+                à avaliação e ao produto de origem.
+              </p>
+            </article>
+            <article class="track-card">
+              <span class="track-tag">Personalização</span>
+              <h3>Recomendação de produtos</h3>
+              <p>
+                Utilização dos aspectos identificados para comparar produtos
+                e ordenar as opções conforme aquilo que cada usuário valoriza.
+              </p>
+            </article>
+          </div>
+          <div class="flow-result">
+            <strong>Recomendações mais alinhadas às preferências</strong>
+            <span>
+              O objetivo é oferecer uma visão mais detalhada dos produtos do que
+              a nota média isolada, destacando os aspectos relevantes para cada pessoa.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ORGANIZAÇÃO DO PROJETO -->
+    <section class="sec" id="organizacao">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="section-kicker">Equipe e metodologia</span>
+          <h2>Organização do projeto</h2>
+          <p>Divisão de responsabilidades e decisões metodológicas relacionadas à coleta, à análise de sentimentos e à
+            recomendação.</p>
+        </div>
+        <div class="team-panel">
+          <div class="team-heading"><span class="section-kicker">Organização sugerida</span>
+            <h3>Divisão de trabalho para 2–3 pessoas</h3>
+          </div>
+          <div class="team-grid">
+            <article><b>Frente técnica</b>
+              <p>Correspondência dos produtos, integração do pipeline e execução das etapas E1–E3.</p>
+            </article>
+            <article><b>Frente de validação</b>
+              <p>Amostra anotada, conferência do ABSA, métricas e checagem dos resultados.</p>
+            </article>
+            <article><b>Frente de artigo</b>
+              <p>Metodologia, tabelas, gráficos, discussão e revisão. Com duas pessoas, dividir esta frente entre ambas.
+              </p>
+            </article>
+          </div>
+          <p class="team-note">A divisão é uma sugestão; ajustem os responsáveis conforme as habilidades e a
+            disponibilidade real de cada integrante.</p>
+        </div>
+        <div class="sec-head" style="margin-top:96px">
+          <h2>Pontos metodológicos e plano B</h2>
+          <p>O que ainda depende de escolha, e o que fazemos se algo não sair como planejado. Os resultados são
+            exploratórios, e a amostra é pequena de propósito.</p>
+        </div>
+        <div class="decisions">
+          <div class="dec">
+            <h3>Como validar a análise de sentimentos?</h3>
+            <p>A etapa ABSA identifica os aspectos preço, desempenho, bateria e design e o sentimento associado a cada
+              menção. A validação deve considerar uma amostra de avaliações anotada manualmente e registrar os erros e
+              as limitações observados.</p>
+          </div>
+          <div class="dec">
+            <h3>Consolidar por produto ou por categoria?</h3>
+            <p>Por produto exige casar o mesmo item entre as lojas, o que dá mais precisão e mais trabalho.
+              <b>Alternativa:</b> consolidar por categoria ou marca, que é mais robusto e menos exato.</p>
+          </div>
+          <div class="dec">
+            <h3>Coleta própria ou datasets públicos?</h3>
+            <p>Não achamos dataset público com o mesmo produto nas duas lojas, por isso coletamos. <b>Plano B:</b> usar
+              Olist e B2W-Reviews01 se houver bloqueio ou volume insuficiente.</p>
+          </div>
+          <div class="dec">
+            <h3>Qual evento-alvo e limite de páginas?</h3>
+            <p>Define o formato final do artigo, escrito no modelo SBC. Ainda aguarda orientação.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEITOS -->
+    <section class="sec" id="conceitos">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Conceitos e ferramentas</h2>
+          <p>Os termos que aparecem no projeto, explicados em poucas linhas. Busque por nome ou filtre por tipo.</p>
+        </div>
+        <div class="tools">
+          <div class="search"><input type="search" id="q" placeholder="Buscar: ABSA, NDCG, pandas…"
+              aria-label="Buscar termo"></div>
+          <div class="filters" id="gfilters" role="group" aria-label="Filtrar por tipo">
+            <button class="chip" data-g="all" aria-pressed="true">Tudo</button>
+            <button class="chip" data-g="c" aria-pressed="false">Conceitos</button>
+            <button class="chip" data-g="f" aria-pressed="false">Ferramentas</button>
+          </div>
+          <span class="count" id="gcount" aria-live="polite"></span>
+        </div>
+        <div class="gloss" id="gloss"></div>
+        <p class="empty" id="gempty" hidden>Nenhum termo encontrado. Tente outra palavra ou limpe o filtro.</p>
+      </div>
+    </section>
+
+    <!-- RODAR -->
+    <section class="sec" id="rodar">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Rodar o coletor</h2>
+          <p>Instruções de apoio à coleta e à preparação das avaliações. Cada comando tem um botão para copiar.</p>
+        </div>
+        <div class="run">
+          <div class="run-tabs" id="runTabs" role="tablist" aria-label="Passos" aria-orientation="vertical"></div>
+          <div class="run-panel" id="runPanel" role="tabpanel" tabindex="0"></div>
+        </div>
+        <div class="ethics">
+          <div>
+            <h3>Só o necessário</h3>
+            <p>Guardamos nota, texto e data. Nenhum nome, foto ou perfil.</p>
+          </div>
+          <div>
+            <h3>Ritmo lento</h3>
+            <p>Pausas aleatórias entre as páginas, para não sobrecarregar as lojas.</p>
+          </div>
+          <div>
+            <h3>Para no captcha</h3>
+            <p>Se a loja pedir verificação, o coletor para. Ele não tenta contornar bloqueios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <h2>Todo o código e os dados de apoio estão no GitHub.</h2>
+        <p>Acompanhe o andamento, veja o coletor e reproduza a coleta no seu computador.</p>
+        <a class="btn btn-primary" href="https://github.com/Mariarocha0/Projeto-IA-ecommerce" target="_blank"
+          rel="noreferrer">Abrir o repositório</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#inicio"><span class="brand-mark"
+          aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>multidimensional<small>.ai</small></span></a>
+      <span>Projeto acadêmico de IA Aplicada. Resultados exploratórios.</span>
+      <a href="#inicio">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/index.js"></script>
+  <script src="assets/js/graficos.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/plataforma.js"></script>
+</body>
+
+</html>

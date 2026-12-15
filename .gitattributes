@@ -1,0 +1,5 @@
+# Dados do LIAA: manter bytes exatos dos JSONs de avaliacoes.
+# O manifesto_originais.json guarda hashes SHA-256 desses arquivos; qualquer
+# conversao de fim de linha (CRLF) em um clone quebraria a verificacao.
+dados/*.json text eol=lf
+dados/**/*.json text eol=lf

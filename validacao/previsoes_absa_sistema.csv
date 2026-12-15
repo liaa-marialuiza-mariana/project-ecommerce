@@ -1,0 +1,666 @@
+id_humano,id_registro,aspecto_canonico,trecho_evidencia_sistema,sentimento_automatico,score_automatico,tipo_mencao_automatico,misto_automatico
+HUM-000002,AV1-465dc6ea65e48c4a,desempenho,trava,positivo,0.296,explicita,False
+HUM-000004,AV1-b682f063725cc13f,bateria,funcionando perfeitamente. Primeiro carregamento foi rápido,positivo,0.617,explicita,False
+HUM-000004,AV1-b682f063725cc13f,tela,"excelente resolução.
+Excelente",positivo,0.733,explicita,False
+HUM-000005,AV1-bcfa54828931e465,construcao,pela qualidade da carcaça. Facilitaria se,neutro,0.0,explicita,False
+HUM-000005,AV1-bcfa54828931e465,desempenho,"não vi uma velocidade surpreendente, está",neutro,0.0,explicita,False
+HUM-000005,AV1-bcfa54828931e465,tela,possui a mesma tela Full HD 1080,neutro,0.0,explicita,False
+HUM-000005,AV1-bcfa54828931e465,armazenamento,"HD 1080 (lamentável, podia ser melhor",neutro,0.254,explicita,False
+HUM-000005,AV1-bcfa54828931e465,teclado,teclas pode ser bastante chato,negativo,-0.46,explicita,False
+HUM-000008,AV1-d8df9c9f7f243f85,preco,cobram mais caro,negativo,-0.318,explicita,False
+HUM-000009,AV1-f1d8aab7045d1061,desempenho,"25s, roda liso todos os",neutro,0.0,explicita,False
+HUM-000011,AV1-01d5172e69b1a25f,design,Lindo,positivo,0.444,explicita,False
+HUM-000011,AV1-01d5172e69b1a25f,camera,câmera ruim,negativo,-0.483,explicita,False
+HUM-000012,AV1-02c04d02087ade11,design,"Maravilhoso em tecnologia e design, tamanho ideal",positivo,0.603,explicita,False
+HUM-000013,AV1-04809b5311789a90,camera,não recomendo. Achei que a câmera seria melhor,neutro,0.032,explicita,True
+HUM-000013,AV1-04809b5311789a90,tela,"melhor.
+Tela",neutro,0.254,explicita,False
+HUM-000013,AV1-04809b5311789a90,design,bonito,positivo,0.333,explicita,False
+HUM-000013,AV1-04809b5311789a90,construcao,uma película de vidro e isso fez,neutro,0.0,explicita,False
+HUM-000014,AV1-04bb70dc1a00698b,bateria,Bateria: saúde perfeita,neutro,0.0,explicita,False
+HUM-000014,AV1-04bb70dc1a00698b,tela,"perfeita.
+Tela",positivo,0.597,explicita,False
+HUM-000014,AV1-04bb70dc1a00698b,design,cores ótimas,positivo,0.412,explicita,False
+HUM-000014,AV1-04bb70dc1a00698b,desempenho,roda tudo perfeitamente,positivo,0.333,explicita,False
+HUM-000014,AV1-04bb70dc1a00698b,aquecimento,esquentando,negativo,-0.286,explicita,False
+HUM-000015,AV1-068e904f5736e206,camera,câmera e rapidez do telefone e por ambos valeu super a pena,neutro,-0.014,explicita,True
+HUM-000015,AV1-068e904f5736e206,bateria,bateria também nao deixa a desejar,positivo,0.359,explicita,False
+HUM-000017,AV1-0dcf273898da5b93,audio,muita baixa e não tem como aumentar o volume,negativo,-0.5,explicita,False
+HUM-000019,AV1-15d9c3128deaca2d,bateria,gostando.Achei a bateria nao tao duravel,neutro,0.071,explicita,False
+HUM-000020,AV1-1e590fc556035711,camera,se vê na foto e na sacola,neutro,0.0,explicita,False
+HUM-000021,AV1-1e5e264e319cf88f,camera,Câmera: maravilha.,neutro,0.0,explicita,False
+HUM-000021,AV1-1e5e264e319cf88f,bateria,"maravilha.
+Bateria: boa",positivo,0.543,explicita,False
+HUM-000022,AV1-2274de1989cd46d7,bateria,dura o dia,positivo,0.31,explicita,False
+HUM-000022,AV1-2274de1989cd46d7,sistema,sistema é muitoo rápido,positivo,0.286,explicita,False
+HUM-000022,AV1-2274de1989cd46d7,desempenho,desempenho leve,positivo,0.433,explicita,False
+HUM-000022,AV1-2274de1989cd46d7,aquecimento,esquenta,neutro,0.219,explicita,False
+HUM-000022,AV1-2274de1989cd46d7,camera,câmera top,positivo,0.519,explicita,False
+HUM-000024,AV1-2c406f1d7e24f1cd,desempenho,desempenho deste celular é incrível. Muito melhor,positivo,0.614,explicita,False
+HUM-000027,AV1-39463a9691ba5e7c,design,bonito,positivo,0.4,explicita,False
+HUM-000027,AV1-39463a9691ba5e7c,camera,": bonito.
+Câmera: não liguei",neutro,0.0,explicita,False
+HUM-000027,AV1-39463a9691ba5e7c,tela,dados achei a tela muito pequena.,neutro,0.0,explicita,False
+HUM-000029,AV1-3dc6547e2136e94c,camera,"zoom 3x), não travou",neutro,0.263,explicita,False
+HUM-000029,AV1-3dc6547e2136e94c,bateria,", apenas a bateria que poderia durar",neutro,0.0,explicita,False
+HUM-000029,AV1-3dc6547e2136e94c,conectividade,"youtube, no wi-fi)).",neutro,0.0,explicita,False
+HUM-000030,AV1-3f57b7fe635f3690,bateria,bateria tem uma durabilidade,positivo,0.483,explicita,False
+HUM-000030,AV1-3f57b7fe635f3690,design,lindo,positivo,0.51,explicita,False
+HUM-000030,AV1-3f57b7fe635f3690,camera,amei a câmera maravilhosa,positivo,0.758,explicita,False
+HUM-000030,AV1-3f57b7fe635f3690,desempenho,o celular não jogo mais uso as,neutro,0.0,explicita,False
+HUM-000031,AV1-3f76a7ae90ee3f11,bateria,"original de samsung para carga ultrarrápida de 25w, que suena muy lento",indeterminado,0.0,explicita,True
+HUM-000031,AV1-3f76a7ae90ee3f11,camera,", edición de fotos, asistente de",indeterminado,0.0,explicita,False
+HUM-000031,AV1-3f76a7ae90ee3f11,tela,pantalla (120hz adaptativa vs 60,indeterminado,0.0,explicita,False
+HUM-000032,AV1-41e845d176577bd3,camera,falta do meu zoom,negativo,-0.423,explicita,False
+HUM-000032,AV1-41e845d176577bd3,design,lindo,positivo,0.444,explicita,False
+HUM-000033,AV1-48a07facb0162b2f,tela,Tela: alta variedade,neutro,0.0,explicita,False
+HUM-000033,AV1-48a07facb0162b2f,design,"alta variedade de cores, 100%",neutro,0.0,explicita,False
+HUM-000033,AV1-48a07facb0162b2f,armazenamento,memória excelente,positivo,0.516,explicita,False
+HUM-000033,AV1-48a07facb0162b2f,camera,"zoom enorme, ótimas",positivo,0.593,explicita,False
+HUM-000033,AV1-48a07facb0162b2f,desempenho,Rápido processamento,positivo,0.488,explicita,False
+HUM-000034,AV1-4b59185384125d38,audio,Boa pegada. A qualidade de áudio nas chamadas é muito boa,positivo,0.492,explicita,False
+HUM-000034,AV1-4b59185384125d38,bateria,carregamento super rápido,positivo,0.512,explicita,False
+HUM-000034,AV1-4b59185384125d38,camera,fotos que tirei ficaram ótimas,positivo,0.558,explicita,False
+HUM-000035,AV1-4c76e335302e3a8a,bateria,Bateria: não cheguei,neutro,0.0,explicita,False
+HUM-000035,AV1-4c76e335302e3a8a,design,bonito,positivo,0.574,explicita,False
+HUM-000035,AV1-4c76e335302e3a8a,construcao,confortável e excelente materiais e acabamento,positivo,0.721,explicita,False
+HUM-000036,AV1-4e0ed3ddf37054d0,camera,perfeita: agora meus vídeos,positivo,0.476,explicita,False
+HUM-000036,AV1-4e0ed3ddf37054d0,design,lindos,positivo,0.444,explicita,False
+HUM-000037,AV1-4f4b5a24cfc440f1,bateria,"devido à pouca duração da bateria,",neutro,0.0,explicita,False
+HUM-000037,AV1-4f4b5a24cfc440f1,tela,brilho são excelentes,positivo,0.5,explicita,False
+HUM-000037,AV1-4f4b5a24cfc440f1,aquecimento,esquenta,negativo,-0.419,explicita,False
+HUM-000037,AV1-4f4b5a24cfc440f1,camera,vídeo em geral é muito bom,positivo,0.69,explicita,False
+HUM-000038,AV1-55118c358cf276d5,bateria,autonomia,neutro,0.2,explicita,False
+HUM-000038,AV1-55118c358cf276d5,tela,"é b.
+Tela: tela muito",neutro,0.0,explicita,False
+HUM-000038,AV1-55118c358cf276d5,design,linda e muito fluida,positivo,0.844,explicita,False
+HUM-000038,AV1-55118c358cf276d5,camera,rápido e tem uma ótima câmera,positivo,0.799,explicita,False
+HUM-000038,AV1-55118c358cf276d5,preco,custo-benefício,positivo,0.355,explicita,False
+HUM-000038,AV1-55118c358cf276d5,desempenho,travamentos,positivo,0.362,explicita,False
+HUM-000038,AV1-55118c358cf276d5,sistema,rápido. Os aplicativos,positivo,0.443,explicita,False
+HUM-000039,AV1-652e3fc0022da819,preco,ótimo custo,positivo,0.483,explicita,False
+HUM-000040,AV1-665b0e8172b7a1d7,bateria,", exceto pela bateria. Então,",neutro,0.0,explicita,False
+HUM-000041,AV1-6a8ce6bb02a20512,tela,bom. Não tem a tela grande,neutro,-0.101,explicita,True
+HUM-000041,AV1-6a8ce6bb02a20512,camera,Qualidade excelente de imagem,positivo,0.4,explicita,False
+HUM-000041,AV1-6a8ce6bb02a20512,desempenho,de imagem e velocidade de usabilidade.,neutro,0.0,explicita,False
+HUM-000042,AV1-6e67c84766c0b938,design,incrível e lindo,positivo,0.643,explicita,False
+HUM-000043,AV1-6faad56afd50da88,camera,Câmera: boa.,neutro,0.0,explicita,False
+HUM-000043,AV1-6faad56afd50da88,design,"boa.
+Design: muito bom",positivo,0.657,explicita,False
+HUM-000044,AV1-770926c3850a9828,design,lindo,positivo,0.612,explicita,False
+HUM-000044,AV1-770926c3850a9828,camera,vídeos também são incríveis,positivo,0.634,explicita,False
+HUM-000044,AV1-770926c3850a9828,bateria,esquentou bastante e a bateria acabava rápido,positivo,0.389,explicita,False
+HUM-000044,AV1-770926c3850a9828,preco,. É o preço que se paga,neutro,0.0,explicita,False
+HUM-000044,AV1-770926c3850a9828,construcao,material é excelente,positivo,0.59,explicita,False
+HUM-000045,AV1-7b1f3191ed79e531,bateria,melhor,neutro,-0.021,explicita,True
+HUM-000045,AV1-7b1f3191ed79e531,tela,"6""7 polegadas, mas isso",neutro,0.0,explicita,False
+HUM-000045,AV1-7b1f3191ed79e531,preco,"gosto da comodidade do celular menor, além do preço",positivo,0.433,explicita,False
+HUM-000046,AV1-811be331fe7c05b1,desempenho,Excelente relação de desempenho,positivo,0.516,explicita,False
+HUM-000047,AV1-833c3b92cd934944,design,Otimo design,positivo,0.483,explicita,False
+HUM-000048,AV1-851ad1f31459b3ea,design,lindo,positivo,0.51,explicita,False
+HUM-000049,AV1-89d72e9debf0dde2,conectividade,chip sem problemas,positivo,0.339,explicita,False
+HUM-000050,AV1-8da2510f71384f1a,preco,preço muito bom,positivo,0.497,explicita,False
+HUM-000050,AV1-8da2510f71384f1a,camera,câmera SENSACIONAL,positivo,0.263,explicita,False
+HUM-000050,AV1-8da2510f71384f1a,tela,32 e a tela dele é maior,neutro,0.0,explicita,False
+HUM-000050,AV1-8da2510f71384f1a,design,lindo,positivo,0.375,explicita,False
+HUM-000050,AV1-8da2510f71384f1a,construcao,"uma embalagem de plástico lacrado, dentro",neutro,0.0,explicita,False
+HUM-000053,AV1-91b396d365299c11,camera,"rápida.
+Câmera incrível",positivo,0.614,explicita,False
+HUM-000053,AV1-91b396d365299c11,design,Cor mais top que a original,positivo,0.531,explicita,False
+HUM-000055,AV1-96c17378d315dd89,sistema,android). Melhor,neutro,0.254,explicita,False
+HUM-000055,AV1-96c17378d315dd89,preco,", pois pelo preço, tem aparelhos",neutro,0.0,explicita,False
+HUM-000056,AV1-96e36453b6a68889,camera,amou o celular e tá elogiando principalmente a câmera,positivo,0.412,explicita,False
+HUM-000056,AV1-96e36453b6a68889,tela,"a câmera, tela e fluidez,",neutro,0.0,explicita,False
+HUM-000056,AV1-96e36453b6a68889,desempenho,", tela e fluidez, acredito que",neutro,0.0,explicita,False
+HUM-000056,AV1-96e36453b6a68889,preco,mesma faixa de preço do iphone 15,neutro,0.0,explicita,False
+HUM-000056,AV1-96e36453b6a68889,armazenamento,"15 base de 128gb, sinceramente,",neutro,0.0,explicita,False
+HUM-000057,AV1-994d463d2a25672e,design,atende perfeitamente todas as minhas necessidades atuais. Achei o design muito leve,positivo,0.778,explicita,False
+HUM-000059,AV1-a4d805220bab08db,armazenamento,valeu a pena comprar o s25. Tem bastante memória,positivo,0.356,explicita,False
+HUM-000059,AV1-a4d805220bab08db,desempenho,nunca vi ele travar. Muito poderoso,neutro,0.0,explicita,False
+HUM-000059,AV1-a4d805220bab08db,bateria,recomendado deixar a bateria,negativo,-0.457,explicita,False
+HUM-000059,AV1-a4d805220bab08db,aquecimento,corre risco de superaquecer e até de,neutro,0.0,explicita,False
+HUM-000059,AV1-a4d805220bab08db,design,"perfeito, além de ter uma estética simples (não dá pra dizer que é um celular top",positivo,0.697,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,tela,tela pequena,neutro,-0.259,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,sistema,melhor celular android,positivo,0.286,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,camera,"polegadas, as fotos e vídeos na",neutro,0.0,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,bateria,"16, a duração da bateria está",neutro,0.0,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,desempenho,desempenho de padrão para leve,positivo,0.609,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,aquecimento,temperatura 🌡,negativo,-0.348,explicita,False
+HUM-000063,AV1-acd5e0d66c849f7f,preco,bom demais 🙂 e na faixa de 4000 pode comprar que tá barato 👍,positivo,0.639,explicita,False
+HUM-000064,AV1-adb289630c0f94de,bateria,Não me arrependo! bateria dura,positivo,0.567,explicita,False
+HUM-000064,AV1-adb289630c0f94de,design,bonito (azul). Rápido,positivo,0.585,explicita,False
+HUM-000064,AV1-adb289630c0f94de,construcao,material resistente e leve,positivo,0.444,explicita,False
+HUM-000064,AV1-adb289630c0f94de,conectividade,chip exynos. Tive um leve,neutro,0.277,explicita,False
+HUM-000064,AV1-adb289630c0f94de,aquecimento,"ligado num dia quente na rua,",neutro,0.0,explicita,False
+HUM-000064,AV1-adb289630c0f94de,sistema,máximo morno usando aplicativos em primeiro e,neutro,0.0,explicita,False
+HUM-000064,AV1-adb289630c0f94de,camera,câmeras são muito boas,positivo,0.496,explicita,False
+HUM-000064,AV1-adb289630c0f94de,desempenho,", e com jogos (efootball,",neutro,0.0,explicita,False
+HUM-000064,AV1-adb289630c0f94de,tela,o tamanho da tela não há muita,neutro,0.0,explicita,False
+HUM-000065,AV1-b0e0fd563216c7fb,design,"Lindo aparelho, leve",positivo,0.496,explicita,False
+HUM-000065,AV1-b0e0fd563216c7fb,bateria,confortável de carregar,positivo,0.355,explicita,False
+HUM-000065,AV1-b0e0fd563216c7fb,camera,Câmeras excelentes,positivo,0.444,explicita,False
+HUM-000066,AV1-b6a9d72f27465278,camera,câmera muito boa,positivo,0.369,explicita,False
+HUM-000067,AV1-c2c2b2500686dab1,tela,tela excelente,positivo,0.516,explicita,False
+HUM-000067,AV1-c2c2b2500686dab1,desempenho,bom processamento,positivo,0.4,explicita,False
+HUM-000067,AV1-c2c2b2500686dab1,bateria,bom processamento e bateria.,neutro,0.0,explicita,False
+HUM-000068,AV1-c51da7b749aae3ae,design,elegante. O tamanho não me parece incômodo,positivo,0.68,explicita,False
+HUM-000070,AV1-c70ce154f585bca9,aquecimento,esquentando,negativo,-0.286,explicita,False
+HUM-000070,AV1-c70ce154f585bca9,camera,"câmera é PERFEITA, acho que nunca tive uma tão boa",positivo,0.21,explicita,False
+HUM-000070,AV1-c70ce154f585bca9,bateria,carrega bem rapidinho,positivo,0.453,explicita,False
+HUM-000071,AV1-c848519f9b17e0bd,bateria,não dura muito,negativo,-0.519,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,sistema,Android são excelentes e atendem,positivo,0.665,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,preco,Custo-benefício,positivo,0.355,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,desempenho,desempenho tanto do Galaxy S25 quanto do meu antigo iPhone atende,positivo,0.31,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,camera,câmeras são excelentes,positivo,0.444,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,aquecimento,"apresentam tons mais quentes, algo que",neutro,0.0,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,tela,telas excelentes,positivo,0.444,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,construcao,uso diário.AcabamentoTanto o Galaxy,neutro,0.0,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,design,bonitos,positivo,0.333,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,bateria,rápido e com ótima autonomia,positivo,0.72,explicita,False
+HUM-000073,AV1-cb1e9bb4f1df8d19,armazenamento,% e o armazenamento praticamente no limite,neutro,0.0,explicita,False
+HUM-000074,AV1-cd303fbd7e9f645f,preco,"Excelente produto, com um ótimo custo benefício",positivo,0.72,explicita,False
+HUM-000077,AV1-d2c47e8c49d3874a,desempenho,bom desempenho,positivo,0.464,explicita,False
+HUM-000077,AV1-d2c47e8c49d3874a,camera,bela qualidade de imagem.,neutro,0.0,explicita,False
+HUM-000078,AV1-d5234068ea0d78e3,bateria,Gostei muito. A única coisa ruim é a bateria,negativo,-0.287,explicita,True
+HUM-000079,AV1-df9cd1fe91a44027,camera,e ela tira fotos melhores do que,neutro,0.0,explicita,False
+HUM-000080,AV1-e2c9c57384bdb267,desempenho,"funciona muito bem, é fluído e rápido",positivo,0.542,explicita,False
+HUM-000080,AV1-e2c9c57384bdb267,tela,coisa na sua tela ou encontrar qualquer,neutro,0.0,explicita,False
+HUM-000080,AV1-e2c9c57384bdb267,camera,"deu certo e foi rápido.
+A câmera é incrível",positivo,0.596,explicita,False
+HUM-000080,AV1-e2c9c57384bdb267,design,lindas,negativo,-0.353,explicita,False
+HUM-000080,AV1-e2c9c57384bdb267,bateria,"incomoda.
+Um pouco as pessoas é a duração",neutro,-0.254,explicita,False
+HUM-000080,AV1-e2c9c57384bdb267,preco,"Recomendo bastante, pra mim valeu o preço",positivo,0.479,explicita,False
+HUM-000082,AV1-f2ddb788138f1b9f,camera,"alguma coisa!Camera de qualidade,",neutro,0.0,explicita,False
+HUM-000082,AV1-f2ddb788138f1b9f,armazenamento,potente e muita memória,positivo,0.375,explicita,False
+HUM-000086,AV1-feefe2fc17bd0a71,design,bonito,positivo,0.539,explicita,False
+HUM-000086,AV1-feefe2fc17bd0a71,bateria,"carga é lenta, é importante conseguir cabo original",neutro,-0.077,explicita,True
+HUM-000086,AV1-feefe2fc17bd0a71,conectividade,"correspondente, ao conectá-lo com",neutro,0.0,explicita,False
+HUM-000086,AV1-feefe2fc17bd0a71,camera,câmeras são uma maravilha,positivo,0.519,explicita,False
+HUM-000089,AV1-043f68254e0241f6,tela,Tela: perfeita.,neutro,0.0,explicita,False
+HUM-000089,AV1-043f68254e0241f6,design,"perfeita.
+Design: maravilhoso",positivo,0.576,explicita,False
+HUM-000089,AV1-043f68254e0241f6,bateria,"bateria que esperava um pouco mais, porém é boa",positivo,0.408,explicita,False
+HUM-000090,AV1-048ea8ea91f095e9,design,Design: é confortável,positivo,0.384,explicita,False
+HUM-000090,AV1-048ea8ea91f095e9,bateria,"duração muito boa.
+Recomendado",positivo,0.593,explicita,False
+HUM-000091,AV1-087b5830113eaea2,design,Design: maravilhoso.,neutro,0.0,explicita,False
+HUM-000091,AV1-087b5830113eaea2,bateria,"maravilhoso.
+Bateria: ótimo",positivo,0.63,explicita,False
+HUM-000093,AV1-0b72d5f61d3b0f2d,tela,tela é bem nítida e de excelente,positivo,0.627,explicita,False
+HUM-000093,AV1-0b72d5f61d3b0f2d,camera,câmeras são maravilhosas,positivo,0.516,explicita,False
+HUM-000094,AV1-0d405a7a1f5e722d,construcao,"vindo enrolado em plástico bolha, e",neutro,0.0,explicita,False
+HUM-000095,AV1-1072105c5dd831a5,design,levinho,positivo,0.338,implicita,False
+HUM-000095,AV1-1072105c5dd831a5,camera,"fotos maravilhosas.
+Tudo funcionando perfeitamente",positivo,0.682,explicita,False
+HUM-000096,AV1-120c0e31d75dba34,design,Amazon sobre o formato de entrega do,neutro,0.0,explicita,False
+HUM-000096,AV1-120c0e31d75dba34,preco,caro,neutro,-0.281,explicita,False
+HUM-000097,AV1-130cf4fbb380db4a,sistema,Sai do android para meu primeiro,neutro,0.0,explicita,False
+HUM-000097,AV1-130cf4fbb380db4a,design,bonito,positivo,0.333,explicita,False
+HUM-000097,AV1-130cf4fbb380db4a,preco,"com relação ao valor, pois é",neutro,0.0,explicita,False
+HUM-000098,AV1-1577cd7487ff3324,bateria,"rápido, carrega muito rápido",positivo,0.209,explicita,True
+HUM-000099,AV1-16626939b20f6631,camera,"espetacular, as fotos são maravilhosas",positivo,0.664,explicita,False
+HUM-000099,AV1-16626939b20f6631,design,bonitos,positivo,0.589,explicita,False
+HUM-000102,AV1-1be0e6f705cb6617,bateria,ótima durabilidade da carga,positivo,0.583,explicita,False
+HUM-000102,AV1-1be0e6f705cb6617,design,lindo,positivo,0.444,explicita,False
+HUM-000102,AV1-1be0e6f705cb6617,tela,de funções (tela 120hz),neutro,0.0,explicita,False
+HUM-000102,AV1-1be0e6f705cb6617,camera,grava com a câmera traseira e a,neutro,0.0,explicita,False
+HUM-000102,AV1-1be0e6f705cb6617,armazenamento,armazenamento! é um show,positivo,0.505,explicita,False
+HUM-000105,AV1-1ebef2dc24cbe55c,bateria,bateria dura,positivo,0.4,explicita,False
+HUM-000105,AV1-1ebef2dc24cbe55c,design,Design: ótimo,positivo,0.442,explicita,False
+HUM-000106,AV1-2078002f8992a890,tela,quebrou a tela,negativo,-0.412,explicita,False
+HUM-000106,AV1-2078002f8992a890,camera,"em questão a câmeras, desempenho,",neutro,0.0,explicita,False
+HUM-000106,AV1-2078002f8992a890,desempenho,"a câmeras, desempenho, qualidade da",neutro,0.0,explicita,False
+HUM-000106,AV1-2078002f8992a890,construcao,"construção, mas no iphone faltam",neutro,-0.277,explicita,False
+HUM-000106,AV1-2078002f8992a890,sistema,"vc faria no android.
+Por outro",neutro,0.0,explicita,False
+HUM-000108,AV1-23a851512fd0f476,design,"leve, design",positivo,0.679,explicita,False
+HUM-000108,AV1-23a851512fd0f476,camera,câmera é Maravilhosa,positivo,0.59,explicita,False
+HUM-000108,AV1-23a851512fd0f476,bateria,empolgada e mexendo muito para arrumar as configurações e a bateria dura,positivo,0.705,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,camera,"câmeras não me convenceram, no geral gosto",positivo,0.298,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,design,"lindo e compacto, adoro",positivo,0.685,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,tela,Tela: gostei muito,positivo,0.356,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,armazenamento,"ótima e o antirreflexo é bom, mas pelo espaço",positivo,0.505,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,audio,"alto-falantes, excelentes",neutro,0.037,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,sistema,potentes. Ios,neutro,0.277,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,desempenho,fluido. Gostei muito,positivo,0.517,explicita,False
+HUM-000109,AV1-2bd3eede6058efc4,bateria,autonomia. Recomendo,positivo,0.741,explicita,False
+HUM-000112,AV1-3432a44cb5052e71,design,Design: bom.,neutro,0.0,explicita,False
+HUM-000112,AV1-3432a44cb5052e71,tela,"bom.
+Tela: bom",positivo,0.531,explicita,False
+HUM-000113,AV1-34df48b4c6063da4,design,linda,positivo,0.444,explicita,False
+HUM-000116,AV1-402293f427fa7d21,bateria,bateria dura,positivo,0.333,explicita,False
+HUM-000116,AV1-402293f427fa7d21,tela,tela e tempo de resposta muito bons,positivo,0.394,explicita,False
+HUM-000116,AV1-402293f427fa7d21,design,".
+Tela: cor e qualidade da",neutro,0.0,explicita,False
+HUM-000116,AV1-402293f427fa7d21,preco,caro,neutro,-0.153,explicita,False
+HUM-000116,AV1-402293f427fa7d21,sistema,vale a pena sistema funciona,positivo,0.664,explicita,False
+HUM-000116,AV1-402293f427fa7d21,desempenho,fluído,positivo,0.519,explicita,False
+HUM-000117,AV1-429ff38b0153d3a4,camera,de fazer um vídeo assim mas com,neutro,0.0,explicita,False
+HUM-000117,AV1-429ff38b0153d3a4,sistema,aplicativo tá com problema,negativo,-0.497,explicita,False
+HUM-000121,AV1-47ee6e352edbf39d,design,Design: leve,positivo,0.338,explicita,False
+HUM-000121,AV1-47ee6e352edbf39d,tela,tela ótimo,positivo,0.609,explicita,False
+HUM-000121,AV1-47ee6e352edbf39d,bateria,"levinho, bateria",positivo,0.338,explicita,False
+HUM-000123,AV1-4b34b3cf7282a02a,design,leve. Design,positivo,0.338,explicita,False
+HUM-000123,AV1-4b34b3cf7282a02a,tela,brilho: equilibrados,positivo,0.378,explicita,False
+HUM-000123,AV1-4b34b3cf7282a02a,camera,"tempo.
+A câmera é quente e",neutro,0.0,explicita,False
+HUM-000123,AV1-4b34b3cf7282a02a,aquecimento,A câmera é quente e a configuração,neutro,0.0,explicita,False
+HUM-000123,AV1-4b34b3cf7282a02a,desempenho,Redes sociais e jogos são bastante fluidos,neutro,0.0,explicita,False
+HUM-000124,AV1-4ded27cb008f24e7,tela,"bom, tela",positivo,0.424,explicita,False
+HUM-000124,AV1-4ded27cb008f24e7,preco,melhor custo benefício,positivo,0.559,explicita,False
+HUM-000125,AV1-51234471ceadc751,bateria,Bateria: não acho,neutro,0.0,explicita,False
+HUM-000125,AV1-51234471ceadc751,sistema,satisfeita. O sistema,positivo,0.469,explicita,False
+HUM-000125,AV1-51234471ceadc751,camera,Câmera: excelente,positivo,0.476,explicita,False
+HUM-000125,AV1-51234471ceadc751,design,lindo,positivo,0.444,explicita,False
+HUM-000127,AV1-55d431c097109507,design,lindo,positivo,0.444,explicita,False
+HUM-000128,AV1-59574bf6d8ba4fb4,bateria,Bateria: original,neutro,0.221,explicita,False
+HUM-000129,AV1-598cea74e6612669,tela,Não recomendo essa versão pq o tamanho da tela,negativo,-0.5,explicita,False
+HUM-000129,AV1-598cea74e6612669,preco,Nada de especial para ser tão caro,negativo,-0.513,explicita,False
+HUM-000130,AV1-5a007d736928e188,bateria,esperava mais da bateria,negativo,-0.664,explicita,False
+HUM-000131,AV1-5b07ed3a239b65e8,design,Surreal de lindo,positivo,0.615,explicita,False
+HUM-000131,AV1-5b07ed3a239b65e8,camera,câmera é muito boa,positivo,0.438,explicita,False
+HUM-000132,AV1-5bc868a1290ff95c,desempenho,"bom, bem mais fluido",positivo,0.574,explicita,False
+HUM-000132,AV1-5bc868a1290ff95c,design,linda,positivo,0.444,explicita,False
+HUM-000135,AV1-698d1b3c3d6a29b4,tela,excelente tela,positivo,0.615,explicita,False
+HUM-000135,AV1-698d1b3c3d6a29b4,camera,"120hz.
+Câmera: melhores fotos",neutro,0.0,explicita,False
+HUM-000138,AV1-6d559e1d3e26cec8,preco,bem! mais barato!.,neutro,0.0,explicita,False
+HUM-000139,AV1-6d6f31d4c460f96c,design,intacto fisicamente.O aparelho é lindo e veio sem danou ou defeito,positivo,0.239,explicita,True
+HUM-000140,AV1-6ecd27cbce155a65,design,Design: ótimo.,neutro,0.0,explicita,False
+HUM-000140,AV1-6ecd27cbce155a65,tela,"ótimo.
+Tela: excelente",positivo,0.63,explicita,False
+HUM-000141,AV1-6fdbb93bc822d83e,design,bonito visualmente e muito leve,positivo,0.622,explicita,False
+HUM-000141,AV1-6fdbb93bc822d83e,camera,"câmera top.
+Compre que vale muito a pena",positivo,0.606,explicita,False
+HUM-000141,AV1-6fdbb93bc822d83e,sistema,sistema operacional muito bom,positivo,0.464,explicita,False
+HUM-000143,AV1-742fd32412362d23,camera,Câmera: as fotos,neutro,0.0,explicita,False
+HUM-000143,AV1-742fd32412362d23,bateria,bateria tem boa durabilidade,positivo,0.516,explicita,False
+HUM-000143,AV1-742fd32412362d23,sistema,meus dados do android para o ios,neutro,0.0,explicita,False
+HUM-000143,AV1-742fd32412362d23,design,lindo,positivo,0.583,explicita,False
+HUM-000145,AV1-781d584660dbd271,design,"Lindo, ótimo",positivo,0.614,explicita,False
+HUM-000146,AV1-875c42aca4ec5446,camera,Câmera: ok.,neutro,0.0,explicita,False
+HUM-000146,AV1-875c42aca4ec5446,tela,Tela: ótima,positivo,0.442,explicita,False
+HUM-000147,AV1-87e3a002eba989c8,bateria,"fantástico, bateria",positivo,0.459,explicita,False
+HUM-000147,AV1-87e3a002eba989c8,design,bonito,positivo,0.464,explicita,False
+HUM-000147,AV1-87e3a002eba989c8,camera,câmera excelente,positivo,0.649,explicita,False
+HUM-000148,AV1-89a907ebb0697435,preco,":.
+- preço: ★★",neutro,0.0,explicita,False
+HUM-000148,AV1-89a907ebb0697435,desempenho,"certa.
+- desempenho: ★★",neutro,0.0,explicita,False
+HUM-000148,AV1-89a907ebb0697435,conectividade,fluída. O poder do chip,positivo,0.312,explicita,False
+HUM-000148,AV1-89a907ebb0697435,armazenamento,"usar.
+- armazenamento: ★★",neutro,0.0,explicita,False
+HUM-000148,AV1-89a907ebb0697435,camera,"tempo.
+- câmera: ★★",neutro,0.0,explicita,False
+HUM-000148,AV1-89a907ebb0697435,bateria,"vezes.
+- bateria: ★★",neutro,0.0,explicita,False
+HUM-000148,AV1-89a907ebb0697435,tela,"moderado.
+- tela: ★★",neutro,0.0,explicita,False
+HUM-000149,AV1-8abbc71c942c6f2d,bateria,bateria é ótima,positivo,0.483,explicita,False
+HUM-000149,AV1-8abbc71c942c6f2d,design,"bonito, não é pesado",positivo,0.475,explicita,False
+HUM-000150,AV1-8bfe1dd98f76479b,camera,Câmera: são ótimas,neutro,0.172,explicita,True
+HUM-000150,AV1-8bfe1dd98f76479b,design,bonito,positivo,0.541,explicita,False
+HUM-000151,AV1-8c846cddcb8990ca,bateria,Bateria: duração.,neutro,0.0,explicita,False
+HUM-000151,AV1-8c846cddcb8990ca,camera,vídeos excelentes,positivo,0.516,explicita,False
+HUM-000151,AV1-8c846cddcb8990ca,tela,"excelentes.
+A tela e o desempenho",neutro,0.0,explicita,False
+HUM-000151,AV1-8c846cddcb8990ca,desempenho,desempenho que ele tem é o que eu gosto,positivo,0.4,explicita,False
+HUM-000152,AV1-8cea3cd9fa2d2976,bateria,dura o dia todo,positivo,0.375,explicita,False
+HUM-000152,AV1-8cea3cd9fa2d2976,design,lindo,positivo,0.444,explicita,False
+HUM-000152,AV1-8cea3cd9fa2d2976,construcao,excelente de boa construção,positivo,0.625,explicita,False
+HUM-000152,AV1-8cea3cd9fa2d2976,camera,ótimas câmeras e de boa durabilidade. Recomendo,positivo,0.728,explicita,False
+HUM-000153,AV1-8dd7e7a32d8d7a02,design,Design: tudo ok,neutro,0.0,explicita,False
+HUM-000153,AV1-8dd7e7a32d8d7a02,tela,"tudo ok.
+Tela: normal.",neutro,0.0,explicita,False
+HUM-000156,AV1-991bb99312383fe8,design,Lindo maravilhoso,positivo,0.651,explicita,False
+HUM-000157,AV1-9c289edd5f7e22cf,camera,Câmera: sensacional.,neutro,0.0,explicita,False
+HUM-000157,AV1-9c289edd5f7e22cf,design,"sensacional.
+Design: moderno",positivo,0.555,explicita,False
+HUM-000158,AV1-9d5446c305feb114,camera,Câmera: excelente.,neutro,0.0,explicita,False
+HUM-000158,AV1-9d5446c305feb114,bateria,"carga rápida.
+Ótimo",positivo,0.691,explicita,False
+HUM-000159,AV1-9d858ca995a37055,bateria,"leve, dura",positivo,0.338,explicita,False
+HUM-000159,AV1-9d858ca995a37055,camera,Câmera: otima,positivo,0.442,explicita,False
+HUM-000160,AV1-a133c4aafb6a4e09,camera,Câmera: boa.,neutro,0.0,explicita,False
+HUM-000160,AV1-a133c4aafb6a4e09,design,"boa.
+Design",positivo,0.338,explicita,False
+HUM-000161,AV1-a17440a841af8a23,bateria,Bateria: dura 1,neutro,0.0,explicita,False
+HUM-000161,AV1-a17440a841af8a23,design,lindo,positivo,0.444,explicita,False
+HUM-000162,AV1-a1a5d7875dc67a36,design,lindo é um excelente,positivo,0.651,explicita,False
+HUM-000162,AV1-a1a5d7875dc67a36,camera,nada a reclamar. A câmera é maravilhosa,positivo,0.62,explicita,False
+HUM-000162,AV1-a1a5d7875dc67a36,bateria,maravilhosa. A bateria durou mais de,neutro,0.0,explicita,False
+HUM-000164,AV1-a821c56546614f2b,design,lindo,positivo,0.615,explicita,False
+HUM-000164,AV1-a821c56546614f2b,camera,"vídeos e muito mais.
+Eu estou adorando",positivo,0.459,explicita,False
+HUM-000166,AV1-adfddd39f6356208,camera,boa e vídeos de alta qualidade,positivo,0.591,explicita,False
+HUM-000166,AV1-adfddd39f6356208,tela,tela com excelente,positivo,0.516,explicita,False
+HUM-000166,AV1-adfddd39f6356208,design,".
+Tela: cores muito vivas,",neutro,0.0,explicita,False
+HUM-000167,AV1-afc2fa07f5d9296b,design,Amei 😻 lindo,positivo,0.712,explicita,False
+HUM-000168,AV1-b0cc24627d6f2571,design,bonito,positivo,0.4,explicita,False
+HUM-000168,AV1-b0cc24627d6f2571,camera,Câmera: boa,positivo,0.338,explicita,False
+HUM-000170,AV1-b396235b8a7b0ae2,tela,"mil reais, tela linda, duração",neutro,0.0,explicita,False
+HUM-000170,AV1-b396235b8a7b0ae2,design,linda,positivo,0.444,explicita,False
+HUM-000170,AV1-b396235b8a7b0ae2,bateria,bateria muito boa,positivo,0.438,explicita,False
+HUM-000170,AV1-b396235b8a7b0ae2,camera,"muito boa, câmera impressionam mesmo sendo",neutro,0.0,explicita,False
+HUM-000172,AV1-b647c94a4ca08600,design,linda e a entrega foi super rápida,positivo,0.705,explicita,False
+HUM-000174,AV1-bbc08a1eae2bea64,design,bonita,positivo,0.4,explicita,False
+HUM-000175,AV1-bc27d10f3f7ba2a0,camera,imagem boa e levinho 🤎,positivo,0.615,explicita,False
+HUM-000175,AV1-bc27d10f3f7ba2a0,tela,"bom.
+Tela",positivo,0.424,explicita,False
+HUM-000175,AV1-bc27d10f3f7ba2a0,design,"linda.
+Eu amei",positivo,0.623,explicita,False
+HUM-000175,AV1-bc27d10f3f7ba2a0,desempenho,fluído,positivo,0.348,explicita,False
+HUM-000176,AV1-bd266b40f34802a2,sistema,ios foi uma ótima,positivo,0.483,explicita,False
+HUM-000179,AV1-c2afaa3497816dfe,conectividade,cabo. Aceita chip físico.,neutro,0.0,explicita,False
+HUM-000182,AV1-c8cc250acf96fc5a,design,Design: belo.,neutro,0.0,explicita,False
+HUM-000184,AV1-d01fdc5b3cf41aac,camera,câmera excelente e processador muito potente,positivo,0.581,explicita,False
+HUM-000184,AV1-d01fdc5b3cf41aac,bateria,boa pra pouco mah,positivo,0.186,explicita,False
+HUM-000185,AV1-d14cec4db7cc34e6,camera,Câmera: perfito.,neutro,0.0,explicita,False
+HUM-000185,AV1-d14cec4db7cc34e6,bateria,Bateria: boa,positivo,0.338,explicita,False
+HUM-000186,AV1-d3025df75aef9939,camera,câmera ótima,positivo,0.483,explicita,False
+HUM-000186,AV1-d3025df75aef9939,design,"câmera ótima.
+Design: material ok",neutro,0.0,explicita,False
+HUM-000186,AV1-d3025df75aef9939,construcao,"material ok.
+Vale super a pena",negativo,-0.373,explicita,False
+HUM-000187,AV1-d463265301db29a6,camera,Câmera: perfeito.,neutro,0.0,explicita,False
+HUM-000187,AV1-d463265301db29a6,bateria,"perfeito.
+Bateria",positivo,0.476,explicita,False
+HUM-000187,AV1-d463265301db29a6,design,"perfeito.
+Lindo e maravilhoso",positivo,0.735,explicita,False
+HUM-000187,AV1-d463265301db29a6,preco,preço está o melhor do mercado. Comprem sem medo,positivo,0.511,explicita,False
+HUM-000189,AV1-d8fc167a94403104,bateria,Bateria: achei que,neutro,0.0,explicita,False
+HUM-000189,AV1-d8fc167a94403104,tela,"tela grande, bem iluminada",neutro,0.155,explicita,False
+HUM-000190,AV1-d9ada98ef5ecae96,tela,resolução,neutro,0.211,explicita,False
+HUM-000190,AV1-d9ada98ef5ecae96,camera,"vídeo muito boa.
+Vale a pena",positivo,0.729,explicita,False
+HUM-000192,AV1-dbdbc4a331ce3948,bateria,Bateria: bateria nova,neutro,0.0,explicita,False
+HUM-000192,AV1-dbdbc4a331ce3948,tela,brilho,neutro,0.211,explicita,False
+HUM-000193,AV1-dc4ddb7d3bc12fad,design,lindo,positivo,0.444,explicita,False
+HUM-000193,AV1-dc4ddb7d3bc12fad,camera,"câmera excelente, processador top",positivo,0.76,explicita,False
+HUM-000193,AV1-dc4ddb7d3bc12fad,desempenho,original tem um desempenho,neutro,0.25,explicita,False
+HUM-000193,AV1-dc4ddb7d3bc12fad,bateria,bateria boa,positivo,0.375,explicita,False
+HUM-000194,AV1-dda6617b483cd787,design,bonito,positivo,0.394,explicita,False
+HUM-000194,AV1-dda6617b483cd787,armazenamento,256gb que está funcionando,positivo,0.31,explicita,False
+HUM-000194,AV1-dda6617b483cd787,bateria,nunca troquei a bateria apesar de que,neutro,0.0,explicita,False
+HUM-000194,AV1-dda6617b483cd787,preco,"preço ser elevado para um celular, pra mim valeu muito a pena",positivo,0.499,explicita,False
+HUM-000196,AV1-e2a6ebbe931fb34b,design,lindo,positivo,0.608,explicita,False
+HUM-000196,AV1-e2a6ebbe931fb34b,bateria,bateria de ótima durabilidade,positivo,0.583,explicita,False
+HUM-000198,AV1-efc69b66457e0ead,tela,brilho maravilhoso,positivo,0.571,explicita,False
+HUM-000198,AV1-efc69b66457e0ead,design,Design: achei um pouco leve,neutro,-0.234,explicita,False
+HUM-000200,AV1-f299cd655dc83791,design,bonito,positivo,0.579,explicita,False
+HUM-000200,AV1-f299cd655dc83791,bateria,"macio e pequeno.
+Bateria",positivo,0.312,explicita,False
+HUM-000201,AV1-f4fa828444dbf3a6,bateria,Bateria: top.,neutro,0.0,explicita,False
+HUM-000201,AV1-f4fa828444dbf3a6,camera,"top.
+Câmera",positivo,0.405,explicita,False
+HUM-000202,AV1-f516d0e5bf48e492,conectividade,visto relatos na internet de pessoas que,neutro,0.0,explicita,False
+HUM-000202,AV1-f516d0e5bf48e492,design,bonita,positivo,0.464,explicita,False
+HUM-000203,AV1-f8451471bf54eb67,tela,Tela: excelente,positivo,0.476,explicita,False
+HUM-000203,AV1-f8451471bf54eb67,camera,"nitidez.
+Câmera: o melhor",positivo,0.459,explicita,False
+HUM-000203,AV1-f8451471bf54eb67,bateria,durar até o final do dia,positivo,0.375,explicita,False
+HUM-000204,AV1-f8a6db9e2cebbda6,camera,Câmera: ótima.,neutro,0.0,explicita,False
+HUM-000204,AV1-f8a6db9e2cebbda6,tela,"ótima.
+Tela: tamanho ótimo",positivo,0.613,explicita,False
+HUM-000205,AV1-fa9537e373f44ffc,design,"Alta qualidade,lindo,cumpre",positivo,0.638,explicita,False
+HUM-000207,AV1-fbdebe75df6bea46,design,bonito,positivo,0.333,explicita,False
+HUM-000207,AV1-fbdebe75df6bea46,tela,": bonito.
+Tela: muito bom",neutro,0.0,explicita,False
+HUM-000207,AV1-fbdebe75df6bea46,preco,"bom.
+Telefone caro. Mas acho que vale a pena",positivo,0.438,explicita,False
+HUM-000208,AV1-fca40157b924b372,tela,Tela: atendeu as,neutro,0.0,explicita,False
+HUM-000208,AV1-fca40157b924b372,design,"atendeu as expectativas.
+Design: atendeu as expectativas",positivo,0.576,explicita,False
+HUM-000208,AV1-fca40157b924b372,preco,Ótimo preço e ótima qualidade,positivo,0.615,explicita,False
+HUM-000209,AV1-ff3c4a4ad6c7402f,camera,Câmera: muito boa,neutro,0.0,explicita,False
+HUM-000209,AV1-ff3c4a4ad6c7402f,tela,"boa definição.
+Tela: bom",positivo,0.552,explicita,False
+HUM-000211,AV1-03d191f468d55b24,design,cor errada. Estou decepcionada,negativo,-0.681,explicita,False
+HUM-000212,AV1-058a02394e4e1035,qualidade_som,Som: execelente.,neutro,0.0,explicita,False
+HUM-000213,AV1-061c44f328fd9df8,design,bonito,positivo,0.394,explicita,False
+HUM-000213,AV1-061c44f328fd9df8,construcao,boa contrução,positivo,0.31,explicita,False
+HUM-000213,AV1-061c44f328fd9df8,qualidade_som,áudio é muito baixo,negativo,-0.654,explicita,False
+HUM-000214,AV1-07a1ef8802911371,preco,"amei mt, valeu demais pelo valor",positivo,0.389,explicita,False
+HUM-000214,AV1-07a1ef8802911371,microfone,não gostei mt do microfone,negativo,-0.556,explicita,False
+HUM-000215,AV1-096abe9a01cf40bf,qualidade_som,bom quanto pensei. Achei a qualidade do som bem ruim,negativo,-0.614,explicita,False
+HUM-000216,AV1-0c4789002b6049ba,qualidade_som,som de excelente,positivo,0.516,explicita,False
+HUM-000218,AV1-0f51034b7c8a7e57,construcao,placa solta que fica batendo na carcaça,negativo,-0.286,explicita,False
+HUM-000220,AV1-106bdad89fb3d37a,isolamento,mesmo desligado já abafa consideravelmente os sons,neutro,0.0,explicita,False
+HUM-000220,AV1-106bdad89fb3d37a,qualidade_som,externos. o volume é alto e,neutro,0.0,explicita,False
+HUM-000220,AV1-106bdad89fb3d37a,construcao,qualidade. o material de plástico parece,neutro,0.0,explicita,False
+HUM-000220,AV1-106bdad89fb3d37a,bateria,bom. ainda não testei a bateria,positivo,0.298,explicita,False
+HUM-000221,AV1-15fc247851000667,qualidade_som,Som: muito bom,positivo,0.424,explicita,False
+HUM-000221,AV1-15fc247851000667,construcao,".
+Materiais: plástico.
+Não há",neutro,0.0,explicita,False
+HUM-000222,AV1-1b1232b83703fc06,qualidade_som,volume é perfeito! é original eu amei,positivo,0.843,explicita,False
+HUM-000222,AV1-1b1232b83703fc06,isolamento,"ótimo.
+Ele abafa ruídos sim,",neutro,0.0,explicita,False
+HUM-000223,AV1-2250bf251455c4c7,qualidade_som,"excelente, qualidade de áudio",positivo,0.476,explicita,False
+HUM-000224,AV1-25a76d98d09d4697,conforto,"perfeitamente no ouvido, leve",positivo,0.781,explicita,False
+HUM-000224,AV1-25a76d98d09d4697,construcao,material resistente,positivo,0.318,explicita,False
+HUM-000224,AV1-25a76d98d09d4697,bateria,bateria dura,positivo,0.4,explicita,False
+HUM-000224,AV1-25a76d98d09d4697,qualidade_som,som limpo e claro,positivo,0.318,explicita,False
+HUM-000225,AV1-2703eb6866350489,conforto,"perfeitamente na orelha, amei",positivo,0.795,explicita,False
+HUM-000225,AV1-2703eb6866350489,qualidade_som,"ótimo.
+Som muito potente",positivo,0.611,explicita,False
+HUM-000226,AV1-286515c5df059469,construcao,plastico resistente,positivo,0.318,explicita,False
+HUM-000226,AV1-286515c5df059469,conforto,Conforto,positivo,0.348,explicita,False
+HUM-000226,AV1-286515c5df059469,isolamento,"bom, vedação",positivo,0.508,explicita,False
+HUM-000226,AV1-286515c5df059469,qualidade_som,de altura/som.,neutro,0.0,explicita,False
+HUM-000227,AV1-296c7adc58a7bf15,qualidade_som,funciona muito bem com 9 celular é tem um ótimo som,positivo,0.674,explicita,False
+HUM-000228,AV1-2b47f0291ef0698d,isolamento,não possui o ANC,negativo,-0.497,explicita,False
+HUM-000229,AV1-2fc98407f4bdf885,isolamento,"Ótimo fone, mas não tem cancelamento de ruído",neutro,-0.153,explicita,False
+HUM-000230,AV1-31c1c853c02548ff,isolamento,isolamento,positivo,0.32,explicita,False
+HUM-000230,AV1-31c1c853c02548ff,conforto,leve e confortável,positivo,0.574,explicita,False
+HUM-000230,AV1-31c1c853c02548ff,conectividade,bluetooth é muito boa,neutro,0.18,explicita,False
+HUM-000230,AV1-31c1c853c02548ff,qualidade_som,qualidade sonora é excelente,positivo,0.741,explicita,False
+HUM-000231,AV1-33358d40e7bbb4de,qualidade_som,"boa do som, melhor",positivo,0.655,explicita,False
+HUM-000231,AV1-33358d40e7bbb4de,conforto,confortável,positivo,0.579,explicita,False
+HUM-000231,AV1-33358d40e7bbb4de,bateria,bom som e bateria.,neutro,0.0,explicita,False
+HUM-000232,AV1-3416dc45031e9759,isolamento,não vem com cancelamento de ruído,negativo,-0.233,explicita,False
+HUM-000232,AV1-3416dc45031e9759,conforto,Conforto: mais é original e de alta qualidade,positivo,0.58,explicita,False
+HUM-000233,AV1-34bb8b2d8517ff4e,conforto,"confortável, não pesado",positivo,0.68,explicita,False
+HUM-000234,AV1-354c086760df97a2,conectividade,"com problemas na conexão via bluetooth,",neutro,0.0,explicita,False
+HUM-000235,AV1-383f917e97a4ebac,qualidade_som,Som: perfeito.,neutro,0.0,explicita,False
+HUM-000235,AV1-383f917e97a4ebac,isolamento,"perfeito.
+Isolamento: maravilhoso",positivo,0.675,explicita,False
+HUM-000238,AV1-405cd1f83a537d5d,qualidade_som,som bom,positivo,0.4,explicita,False
+HUM-000239,AV1-42cdceecbd85da72,qualidade_som,agudos top,positivo,0.615,explicita,False
+HUM-000239,AV1-42cdceecbd85da72,construcao,".
+Materiais: plástico e espuma.",neutro,0.0,explicita,False
+HUM-000239,AV1-42cdceecbd85da72,conforto,": plástico e espuma.
+Excelente.",neutro,0.0,explicita,False
+HUM-000239,AV1-42cdceecbd85da72,isolamento,Excelente. Isola,positivo,0.476,explicita,False
+HUM-000240,AV1-43cb2d2e868020e5,conforto,confortável,positivo,0.598,explicita,False
+HUM-000240,AV1-43cb2d2e868020e5,isolamento,Isolamento: muito bom,positivo,0.501,explicita,False
+HUM-000241,AV1-44451e910f09353d,conforto,Perfeito o encaixe,neutro,0.141,explicita,False
+HUM-000242,AV1-45a3b84613f8b881,isolamento,Isolamento: ótimo,positivo,0.515,explicita,False
+HUM-000243,AV1-45c7e581f2684b96,conforto,confortável,positivo,0.563,explicita,False
+HUM-000243,AV1-45c7e581f2684b96,conectividade,"Bluetooth desconecta do nada, decepcionado",negativo,-0.709,explicita,False
+HUM-000244,AV1-465d981491580470,bateria,Melhor fone.Bateria dura,positivo,0.457,explicita,False
+HUM-000244,AV1-465d981491580470,isolamento,problema.Realmente isola,positivo,0.371,explicita,False
+HUM-000245,AV1-47116685f6fb0b4b,isolamento,não ter anc,neutro,-0.088,explicita,False
+HUM-000245,AV1-47116685f6fb0b4b,qualidade_som,"qualidade sonora nota 10.
+Um ótimo",positivo,0.624,explicita,False
+HUM-000246,AV1-48d40dbc17f88048,qualidade_som,Som: ótimo,positivo,0.442,explicita,False
+HUM-000247,AV1-48fcad1ffab48e81,preco,"recomendo, preço bom",positivo,0.628,explicita,False
+HUM-000249,AV1-4a68eb9cd4e0602a,preco,"promoção e muito, mas muito bom",positivo,0.607,explicita,False
+HUM-000250,AV1-4bf085c255dc60a2,bateria,"Excelente fone, bateria dura",positivo,0.611,explicita,False
+HUM-000251,AV1-4cd68e6a10173e68,qualidade_som,som limpo impecável,positivo,0.5,explicita,False
+HUM-000251,AV1-4cd68e6a10173e68,isolamento,Isolamento: bom,positivo,0.455,explicita,False
+HUM-000252,AV1-4ef7c665185b06de,qualidade_som,som perfeito,positivo,0.516,explicita,False
+HUM-000252,AV1-4ef7c665185b06de,construcao,bom. O material é excelente,positivo,0.643,explicita,False
+HUM-000252,AV1-4ef7c665185b06de,conforto,confortável,positivo,0.588,explicita,False
+HUM-000254,AV1-55b8a01d0d0cf148,qualidade_som,chiado,negativo,-0.448,explicita,False
+HUM-000254,AV1-55b8a01d0d0cf148,conectividade,bluetooth e instalem. Fiz isso e ficou perfeito,positivo,0.55,explicita,False
+HUM-000255,AV1-56471f3f74f6f7d5,bateria,38% de bateria. Eu fiz,neutro,0.0,explicita,False
+HUM-000258,AV1-5e4647dd8c8c7cbe,preco,excelente custo benefício e qualidade. Recomendo,positivo,0.713,explicita,False
+HUM-000259,AV1-6173d11ec460708a,qualidade_som,áudio é surreal,neutro,0.043,explicita,True
+HUM-000259,AV1-6173d11ec460708a,conectividade,curto alcance,negativo,-0.31,explicita,False
+HUM-000259,AV1-6173d11ec460708a,preco,"ficava caindo quando usava deitado, pelo valor",neutro,-0.092,explicita,False
+HUM-000259,AV1-6173d11ec460708a,conforto,"falha, ele fica mais justo na cabeça, a única falha",neutro,-0.074,explicita,False
+HUM-000262,AV1-66c86fd01c4cf65f,qualidade_som,som excelente,positivo,0.516,explicita,False
+HUM-000262,AV1-66c86fd01c4cf65f,bateria,bateria inacreditável durou muito tempo recomendo,positivo,0.51,explicita,False
+HUM-000263,AV1-68d41e972154939f,conforto,Infelizmente uma experiência ruim.Folgado,negativo,-0.718,explicita,False
+HUM-000264,AV1-6aaf98ddfbf5fd1e,qualidade_som,som é excelente,positivo,0.444,explicita,False
+HUM-000264,AV1-6aaf98ddfbf5fd1e,microfone,uma pena pq fica muito ruim atender,negativo,-0.795,explicita,False
+HUM-000265,AV1-6d7442ed6f22f370,bateria,"Boa qualidade, a bateria",positivo,0.338,explicita,False
+HUM-000265,AV1-6d7442ed6f22f370,conectividade,não conectado fácil o bluetooth,negativo,-0.423,explicita,False
+HUM-000267,AV1-7261d20e9935fd45,qualidade_som,som boa,positivo,0.31,explicita,False
+HUM-000267,AV1-7261d20e9935fd45,conforto,desconfortável,negativo,-0.574,explicita,False
+HUM-000268,AV1-76c7511028aed45d,conforto,desconfortável,neutro,-0.134,explicita,True
+HUM-000268,AV1-76c7511028aed45d,isolamento,"ótimo.
+Isolamento: muito bom",positivo,0.574,explicita,False
+HUM-000268,AV1-76c7511028aed45d,qualidade_som,"era baixo o volume, mas não",neutro,0.0,explicita,False
+HUM-000269,AV1-76d132ba1591f40a,conforto,bom peso e confortável,positivo,0.659,explicita,False
+HUM-000269,AV1-76d132ba1591f40a,qualidade_som,Excelente produto ideal para quem quer ouvir música com mais clareza e graves,positivo,0.634,explicita,False
+HUM-000270,AV1-76efe2ba8b6a2ff1,conforto,"devolver, pois qualquer movimento de cabeça",negativo,-0.38,explicita,False
+HUM-000270,AV1-76efe2ba8b6a2ff1,isolamento,perde a vedação,neutro,-0.074,explicita,False
+HUM-000271,AV1-77950a004d3d175f,conforto,"bom.
+Conforto",positivo,0.559,explicita,False
+HUM-000272,AV1-7ae8f2cd07e01e54,design,"deixou a desejar porque comprei um produto na cor branca e veio um azul, fiquei muito chateada",negativo,-0.627,explicita,False
+HUM-000273,AV1-7c7123c144fbb546,isolamento,Isolamento,neutro,0.167,explicita,False
+HUM-000273,AV1-7c7123c144fbb546,qualidade_som,"ótimo som, ótima",positivo,0.804,explicita,False
+HUM-000273,AV1-7c7123c144fbb546,design,bonito,positivo,0.539,explicita,False
+HUM-000273,AV1-7c7123c144fbb546,conectividade,".
+Fácil para conectar aos aparelhos.",neutro,0.0,explicita,False
+HUM-000274,AV1-7cd6629d6b373025,conforto,confortável,positivo,0.598,explicita,False
+HUM-000276,AV1-7dde5b6b651409f5,conforto,confortável,positivo,0.355,explicita,False
+HUM-000276,AV1-7dde5b6b651409f5,conectividade,conecta rápido,positivo,0.286,explicita,False
+HUM-000276,AV1-7dde5b6b651409f5,qualidade_som,áudio ou quando passa rápido,positivo,0.419,explicita,False
+HUM-000277,AV1-7e3c95b005632dde,isolamento,excelente,positivo,0.587,implicita,False
+HUM-000277,AV1-7e3c95b005632dde,conforto,"leve e confortável.
+Gostei",positivo,0.779,explicita,False
+HUM-000278,AV1-7e597c50e043d8d3,design,cor azul. Infelizmente,neutro,-0.221,explicita,False
+HUM-000278,AV1-7e597c50e043d8d3,qualidade_som,áudio dele é muito bom,positivo,0.464,explicita,False
+HUM-000280,AV1-808e3e8b90c8bcd5,preco,custo x benefício para usar na academia e esse me atendeu perfeitamente,positivo,0.667,explicita,False
+HUM-000280,AV1-808e3e8b90c8bcd5,qualidade_som,som satisfatória,positivo,0.682,explicita,False
+HUM-000281,AV1-82556b170d6ded41,isolamento,isolamento acústico muito bom. Super recomendado,positivo,0.683,explicita,False
+HUM-000282,AV1-858f831916fca555,qualidade_som,grave muito bom,positivo,0.464,explicita,False
+HUM-000282,AV1-858f831916fca555,bateria,"dura bastante, satisfeito vale a pena",positivo,0.711,explicita,False
+HUM-000283,AV1-88969659686a74a9,conforto,confortável,positivo,0.598,explicita,False
+HUM-000283,AV1-88969659686a74a9,construcao,"excelente material.
+Top",positivo,0.636,explicita,False
+HUM-000284,AV1-895007872705c5c0,qualidade_som,"Som puro, alto",neutro,0.0,explicita,False
+HUM-000284,AV1-895007872705c5c0,isolamento,Excelente qualidade! Bom isolamento,positivo,0.648,explicita,False
+HUM-000284,AV1-895007872705c5c0,conforto,envolve bem as orelhas. Bateria com,neutro,0.0,explicita,False
+HUM-000284,AV1-895007872705c5c0,bateria,as orelhas. Bateria com longa duração,neutro,0.0,explicita,False
+HUM-000285,AV1-8a1f1b433bfa27ec,qualidade_som,som é muito bom,positivo,0.394,explicita,False
+HUM-000285,AV1-8a1f1b433bfa27ec,conforto,confortável,positivo,0.501,explicita,False
+HUM-000285,AV1-8a1f1b433bfa27ec,construcao,ótima qualidade deixando bem claro que é original e o material é muito bom muito resistente,positivo,0.805,explicita,False
+HUM-000286,AV1-8c36598cc97d3a05,qualidade_som,"Quanto ao som, ok,",neutro,0.0,explicita,False
+HUM-000286,AV1-8c36598cc97d3a05,conforto,confortável,neutro,0.031,explicita,True
+HUM-000287,AV1-8f7ca824147756a8,qualidade_som,"Som: médio,",neutro,0.0,explicita,False
+HUM-000287,AV1-8f7ca824147756a8,isolamento,Isolamento,neutro,0.211,explicita,False
+HUM-000287,AV1-8f7ca824147756a8,preco,acordo com o valor comercializado!.,neutro,0.0,explicita,False
+HUM-000288,AV1-9011fd9f05b143cb,qualidade_som,som é extraordinariamente superior,neutro,0.167,explicita,False
+HUM-000289,AV1-910e5bc6da5fffed,qualidade_som,"falhando o audio, picotando",negativo,-0.541,explicita,False
+HUM-000290,AV1-91548c9eab9c4c15,qualidade_som,pouco grave,negativo,-0.643,explicita,False
+HUM-000290,AV1-91548c9eab9c4c15,conforto,"ou levantar a cabeça, ele perder",neutro,0.0,explicita,False
+HUM-000290,AV1-91548c9eab9c4c15,bateria,bateria realmente cumpre,positivo,0.441,explicita,False
+HUM-000291,AV1-947e628184640206,preco,Ótimo custo-benefício,positivo,0.625,explicita,False
+HUM-000292,AV1-95387525d473f867,bateria,o cabo para carregar,neutro,0.0,explicita,False
+HUM-000293,AV1-99830a7bb9626e33,conforto,confortável,positivo,0.598,explicita,False
+HUM-000293,AV1-99830a7bb9626e33,qualidade_som,som top de mais gostei muito,positivo,0.625,explicita,False
+HUM-000293,AV1-99830a7bb9626e33,preco,vale muito a pena ainda mais na promoção,positivo,0.464,explicita,False
+HUM-000294,AV1-9aca7ad6e65bdfdd,conforto,Ótimo fone de ouvido,positivo,0.483,explicita,False
+HUM-000295,AV1-9b7fe720283eab77,isolamento,Isolamento,neutro,0.167,explicita,False
+HUM-000295,AV1-9b7fe720283eab77,conforto,"10/10.
+Conforto",positivo,0.839,explicita,False
+HUM-000295,AV1-9b7fe720283eab77,qualidade_som,som excelente,positivo,0.59,explicita,False
+HUM-000296,AV1-a57c62baf8796e01,microfone,excelente pode comprar sem medo a minha estrela foi para a transportadora chamada,positivo,0.516,explicita,False
+HUM-000296,AV1-a57c62baf8796e01,bateria,excelente. Bateria top,positivo,0.631,explicita,False
+HUM-000296,AV1-a57c62baf8796e01,qualidade_som,Som top,positivo,0.444,explicita,False
+HUM-000297,AV1-a6a84b805bd3c111,conforto,Conforto,positivo,0.348,explicita,False
+HUM-000297,AV1-a6a84b805bd3c111,qualidade_som,som é ótimo,positivo,0.6,explicita,False
+HUM-000297,AV1-a6a84b805bd3c111,bateria,bateria dura,positivo,0.4,explicita,False
+HUM-000297,AV1-a6a84b805bd3c111,preco,"mto.
+Pelo preço foi uma compra",neutro,0.0,explicita,False
+HUM-000299,AV1-b20f7bc37b614339,construcao,material resistente,neutro,0.259,explicita,False
+HUM-000299,AV1-b20f7bc37b614339,conforto,almofadas macias e confortáveis,positivo,0.487,explicita,False
+HUM-000300,AV1-b2c3905658e6b7ed,conforto,", mas as almofadas vedam muito bem",neutro,0.0,explicita,False
+HUM-000301,AV1-b635e182a783d311,conforto,cobre toda a orelha e com a,neutro,0.0,explicita,False
+HUM-000301,AV1-b635e182a783d311,qualidade_som,som espetacular. Recomendo,positivo,0.636,explicita,False
+HUM-000302,AV1-b6f26cadb2b86241,qualidade_som,Som: perfeito,neutro,0.066,explicita,True
+HUM-000302,AV1-b6f26cadb2b86241,isolamento,"perfeito.
+Ele abafa sons de fora",neutro,0.0,explicita,False
+HUM-000304,AV1-bb501c347351b270,construcao,"amassada, visto que não foi colocado nenhum plástico",neutro,-0.187,explicita,False
+HUM-000306,AV1-bf3ebd4b5149df9e,isolamento,"diz que tem Cancelamento de Ruído, mas o",neutro,0.0,explicita,False
+HUM-000307,AV1-c0a9bc85eca6a1b9,qualidade_som,"muito bommm, som e graves,",neutro,0.0,explicita,False
+HUM-000307,AV1-c0a9bc85eca6a1b9,bateria,"graves, a bateria também dura muito",neutro,0.0,explicita,False
+HUM-000307,AV1-c0a9bc85eca6a1b9,conforto,leve e veda mais do que as versões que não pegam a orelha,positivo,0.31,explicita,False
+HUM-000307,AV1-c0a9bc85eca6a1b9,microfone,"ruim, é que as vezes o microfone",negativo,-0.373,explicita,False
+HUM-000307,AV1-c0a9bc85eca6a1b9,isolamento,não chega a ter cancelamento de ruído,negativo,-0.268,explicita,False
+HUM-000309,AV1-c6bceba0bde7a2bd,qualidade_som,bom com um som,positivo,0.464,explicita,False
+HUM-000310,AV1-c81a520364991746,qualidade_som,"nenhuma avaria, som limpo, sem",neutro,0.0,explicita,False
+HUM-000310,AV1-c81a520364991746,isolamento,ruído externo recomendo,negativo,-0.359,explicita,False
+HUM-000311,AV1-c84ba0a222f5bfce,qualidade_som,som é top,positivo,0.653,explicita,False
+HUM-000312,AV1-c8f7b043224764f2,conforto,desconfortável,neutro,-0.125,explicita,True
+HUM-000312,AV1-c8f7b043224764f2,qualidade_som,"desconfortável, o som é OK.",neutro,0.0,explicita,False
+HUM-000313,AV1-c9c9ff33bf704513,qualidade_som,Som: ótimo,positivo,0.442,explicita,False
+HUM-000313,AV1-c9c9ff33bf704513,construcao,".
+Materiais: plástico, couro.",neutro,0.0,explicita,False
+HUM-000313,AV1-c9c9ff33bf704513,isolamento,"veda muito qualquer ruído externo, muito confortável",neutro,0.0,explicita,False
+HUM-000313,AV1-c9c9ff33bf704513,conforto,confortável,positivo,0.595,explicita,False
+HUM-000313,AV1-c9c9ff33bf704513,microfone,microfone de alta qualidade,positivo,0.4,explicita,False
+HUM-000314,AV1-cad656f5bdeb8c03,conforto,"confortável, cumpre oq promete ❤",positivo,0.747,explicita,False
+HUM-000314,AV1-cad656f5bdeb8c03,qualidade_som,", confortável.
+Som: limpos,",neutro,0.0,explicita,False
+HUM-000316,AV1-ce5afe2d1f35aa53,conforto,ouvido JBL Tune 730BT chegou dentro do prazo e em perfeito,positivo,0.643,explicita,False
+HUM-000316,AV1-ce5afe2d1f35aa53,design,satisfeito com a compra! O produto apresenta um design moderno,positivo,0.653,explicita,False
+HUM-000316,AV1-ce5afe2d1f35aa53,construcao,excelente qualidade de construção,positivo,0.516,explicita,False
+HUM-000316,AV1-ce5afe2d1f35aa53,qualidade_som,"áudio nítido, proporcionando uma ótima",positivo,0.678,explicita,False
+HUM-000316,AV1-ce5afe2d1f35aa53,conectividade,Bluetooth funciona,positivo,0.375,explicita,False
+HUM-000316,AV1-ce5afe2d1f35aa53,bateria,autonomia,neutro,0.25,explicita,False
+HUM-000317,AV1-cef71a373c18bec2,conforto,Conforto,positivo,0.444,explicita,False
+HUM-000317,AV1-cef71a373c18bec2,qualidade_som,som maravilhoso,positivo,0.603,explicita,False
+HUM-000317,AV1-cef71a373c18bec2,construcao,excelente acabamento,positivo,0.59,explicita,False
+HUM-000317,AV1-cef71a373c18bec2,preco,preço justo. Satisfeito,positivo,0.479,explicita,False
+HUM-000318,AV1-d1a3407a71350d7f,qualidade_som,Som: qualidade excelente,positivo,0.362,explicita,False
+HUM-000319,AV1-d2115c1a4c99d1b4,conforto,confortável,positivo,0.423,explicita,False
+HUM-000319,AV1-d2115c1a4c99d1b4,qualidade_som,som bom,positivo,0.4,explicita,False
+HUM-000319,AV1-d2115c1a4c99d1b4,bateria,bateria dura,positivo,0.4,explicita,False
+HUM-000320,AV1-d29580b4ac352e16,isolamento,perfeito pra abafar,positivo,0.571,explicita,False
+HUM-000320,AV1-d29580b4ac352e16,conforto,confortável,positivo,0.645,explicita,False
+HUM-000320,AV1-d29580b4ac352e16,preco,custo benefício ótimo,positivo,0.625,explicita,False
+HUM-000320,AV1-d29580b4ac352e16,bateria,bateria dura,positivo,0.4,explicita,False
+HUM-000321,AV1-d383201b724aeb36,qualidade_som,abaf demais o som externo. Pra,neutro,0.0,explicita,False
+HUM-000322,AV1-d3b13ee78fe89e44,qualidade_som,som baixo,negativo,-0.423,explicita,False
+HUM-000322,AV1-d3b13ee78fe89e44,preco,"valor, na verdade fiquei decepcionada",negativo,-0.459,explicita,False
+HUM-000324,AV1-daa3af2fd0f5358e,qualidade_som,audio bom,positivo,0.333,explicita,False
+HUM-000324,AV1-daa3af2fd0f5358e,isolamento,nao tem cancelamento de ruído,negativo,-0.497,explicita,False
+HUM-000326,AV1-e020e3f35cc94396,preco,Otimo custo-benefício,positivo,0.625,explicita,False
+HUM-000327,AV1-e1e7478d0247c910,qualidade_som,"bom, tem um equalizador top",positivo,0.758,explicita,False
+HUM-000327,AV1-e1e7478d0247c910,conforto,confortável,positivo,0.598,explicita,False
+HUM-000328,AV1-e8d5ed09fc141b91,preco,bom. Vale o valor,positivo,0.362,explicita,False
+HUM-000329,AV1-e98b0fb74394ad1a,qualidade_som,fica baixo o áudio e dps volta,neutro,0.0,explicita,False
+HUM-000330,AV1-eb532690c32c3e51,preco,"espetacular, mas pelo preço vale",neutro,0.111,explicita,False
+HUM-000331,AV1-eba9b39c4340a461,qualidade_som,graves perfeito,positivo,0.516,explicita,False
+HUM-000331,AV1-eba9b39c4340a461,construcao,material ótimo,positivo,0.483,explicita,False
+HUM-000332,AV1-ebdc2e134a633fb9,conforto,leve e confortável,positivo,0.583,explicita,False
+HUM-000332,AV1-ebdc2e134a633fb9,isolamento,cancelamento de ruído fraco,neutro,-0.152,explicita,False
+HUM-000332,AV1-ebdc2e134a633fb9,qualidade_som,"problema.
+Surreal a qualidade do som",positivo,0.625,explicita,False
+HUM-000333,AV1-f0eaeae9d1aa6e06,bateria,"dura bastante, eu recomendo",positivo,0.574,explicita,False
+HUM-000334,AV1-f138ad2ffcb03fbd,construcao,ótimo acabamento. Cancelamento de ruídos muito bom,positivo,0.732,explicita,False
+HUM-000335,AV1-f1a91d336fa30558,microfone,ruim é que quando está ouvindo música e recebe uma ligação,negativo,-0.483,explicita,False
+HUM-000336,AV1-f23e4ebc9f39d594,isolamento,bom isolamento,positivo,0.597,explicita,False
+HUM-000336,AV1-f23e4ebc9f39d594,qualidade_som,"bom isolamento de som externo.
+Materiais",neutro,0.0,explicita,False
+HUM-000336,AV1-f23e4ebc9f39d594,construcao,ótima qualidade de construção,positivo,0.4,explicita,False
+HUM-000337,AV1-f2f431571074d40e,qualidade_som,som é muito bom,positivo,0.464,explicita,False
+HUM-000337,AV1-f2f431571074d40e,conforto,Conforto: é bem leve,positivo,0.528,explicita,False
+HUM-000338,AV1-f78080da6bc83c95,construcao,plástico resistente,positivo,0.318,explicita,False
+HUM-000338,AV1-f78080da6bc83c95,qualidade_som,bons; o som é de boa,positivo,0.572,explicita,False
+HUM-000338,AV1-f78080da6bc83c95,bateria,dura bastante. Eu recomendo,positivo,0.574,explicita,False
+HUM-000339,AV1-f79340cc61b9d62f,qualidade_som,"pouco grave, não atendeu",negativo,-0.677,explicita,False
+HUM-000341,AV1-fd704cc4e7908285,isolamento,bom,positivo,0.429,implicita,False
+HUM-000341,AV1-fd704cc4e7908285,conforto,Conforto: peso leve,positivo,0.572,explicita,False
+HUM-000341,AV1-fd704cc4e7908285,qualidade_som,grave maravilhoso,positivo,0.524,explicita,False
+HUM-000342,AV1-fdcda6640e99445a,preco,Excelente custo-benefício,positivo,0.643,explicita,False
+HUM-000342,AV1-fdcda6640e99445a,qualidade_som,Graves pronunciados,positivo,0.5,explicita,False
+HUM-000342,AV1-fdcda6640e99445a,conforto,confortável. Recomendo,positivo,0.604,explicita,False

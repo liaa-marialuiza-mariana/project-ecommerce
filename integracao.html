@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Integração das avaliações da Amazon e do Mercado Livre no LIAA: catálogo, normalização e unificação.">
+  <title>Integração — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/graficos.js"></script>
+  <script defer src="assets/js/integracao.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html" class="ativa" aria-current="page">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Integração</span>
+        </nav>
+        <span class="kicker">Etapa 1 · Dados</span>
+        <h1>Integração dos dados</h1>
+        <p class="lead">Como avaliações de duas lojas, com estruturas diferentes, se tornam uma única base comparável — sem perder a origem de cada registro.</p>
+      </header>
+
+      <h2>Para que serve esta etapa</h2>
+      <p>Amazon e Mercado Livre organizam anúncios e avaliações de formas distintas: identificadores, títulos e estruturas de arquivo diferentes para o que, no catálogo, é o mesmo produto lógico. Integrar é criar uma correspondência única e rastreável entre essas origens — sem apagar nenhum registro e sem perder de onde cada avaliação veio.</p>
+
+      <div class="alerta" id="integracao-erro" role="alert" hidden>
+        <p><strong>Erro ao carregar.</strong> <span id="integracao-erro-msg"></span></p>
+      </div>
+
+      <div class="grade-kpis" aria-live="polite">
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Arquivos integrados</div>
+          <div class="kpi-valor" id="int-arquivos">—</div>
+          <div class="kpi-fonte">Arquivos JSON de origem lidos</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Avaliações integradas</div>
+          <div class="kpi-valor" id="int-avaliacoes">—</div>
+          <div class="kpi-fonte">Registros na base unificada</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Produtos do catálogo</div>
+          <div class="kpi-valor" id="int-produtos">—</div>
+          <div class="kpi-fonte">Produtos lógicos unificados</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Anúncios vinculados</div>
+          <div class="kpi-valor" id="int-anuncios">—</div>
+          <div class="kpi-fonte">Anúncios das duas lojas no catálogo</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-rotulo">Sem correspondência</div>
+          <div class="kpi-valor" id="int-sem-correspondencia">—</div>
+          <div class="kpi-fonte">Registros não associados a um produto</div>
+        </article>
+      </div>
+
+      <div class="painel-grid">
+        <article class="card painel-card">
+          <h3>Avaliações por plataforma</h3>
+          <div class="grafico" id="grafico-int-plataformas" role="img"
+               aria-label="Gráfico de barras: avaliações por plataforma">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: contagem de <strong>registros</strong> por loja de
+            origem. Plataforma é a origem do arquivo — não confundir com produto nem com anúncio.</p>
+        </article>
+        <article class="card painel-card">
+          <h3>Avaliações por produto lógico</h3>
+          <div class="grafico" id="grafico-int-produtos" role="img"
+               aria-label="Gráfico de barras: avaliações por produto lógico">Carregando…</div>
+          <p class="grafico-nota">Como interpretar: cada barra soma as avaliações dos anúncios das
+            duas lojas que o catálogo associou ao mesmo produto lógico.</p>
+        </article>
+      </div>
+
+      <h2>Arquivos de origem</h2>
+      <p>Cada arquivo corresponde a um anúncio em uma plataforma. A integração lê todos sem descartar
+        registros: a coluna “sem correspondência” mostra quantas avaliações daquele arquivo não puderam
+        ser associados a um produto do catálogo.</p>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Arquivo</th>
+              <th scope="col">Plataforma</th>
+              <th scope="col">Produto(s)</th>
+              <th scope="col">Registros lidos</th>
+              <th scope="col">Sem correspondência</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-arquivos"></tbody>
+        </table>
+      </div>
+
+      <h2>Catálogo unificado</h2>
+      <p>O catálogo é a ponte entre lojas: cada produto lógico reúne seus anúncios (Amazon e Mercado
+        Livre), variantes e identificadores. É a partir dele que uma avaliação de qualquer origem passa
+        a ser comparável com as demais do mesmo produto.</p>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Produto lógico</th>
+              <th scope="col">Referência interna</th>
+              <th scope="col">Categoria</th>
+              <th scope="col">Anúncios</th>
+              <th scope="col">Plataformas</th>
+              <th scope="col">Avaliações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-produtos"></tbody>
+        </table>
+      </div>
+
+      <h2>Como a correspondência é feita</h2>
+      <p>Cada registro é associado a um anúncio do catálogo usando, nesta ordem de preferência, sua
+        referência interna de produto, o identificador do anúncio na plataforma, o arquivo de origem e,
+        por fim, o título exato. Quando nenhuma dessas chaves casa, o registro é preservado na base
+        com a marca de ausência de correspondência — ele não é apagado nem inventado um produto para ele.
+        O conteúdo original de cada avaliação é mantido em campo próprio, e cada registro integrado
+        recebe um identificador interno determinístico derivado do seu conteúdo, o que torna cada
+        resultado posterior rastreável até a avaliação de origem.</p>
+
+      <h2>Registros sem correspondência</h2>
+      <p id="sem-correspondencia-lista" aria-live="polite">Carregando…</p>
+
+      <h2>Limitações da integração</h2>
+      <p>Os campos abaixo estavam ausentes em parte ou na totalidade dos registros de origem — por isso
+        não são usados como filtros ou evidências nas etapas seguintes. Em especial, data e país estão
+        vazios em todos os registros integrados.</p>
+      <div class="tabela-responsiva">
+        <table class="tabela">
+          <thead>
+            <tr><th scope="col">Campo</th><th scope="col">Registros sem o campo</th></tr>
+          </thead>
+          <tbody id="corpo-campos-ausentes"></tbody>
+        </table>
+      </div>
+      <p class="grafico-nota">Unidades distintas — não somar entre si: <strong>arquivos</strong> são os
+        arquivos de origem lidos; <strong>anúncios</strong> são as ofertas das lojas no catálogo;
+        <strong>produtos</strong> são os itens lógicos unificados; <strong>avaliações</strong> são os
+        registros individuais integrados.</p>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="index.html">Voltar à visão geral</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

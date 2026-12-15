@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060b18">
+  <meta name="description" content="Metodologia do LIAA: problema, arquitetura, etapas 0–5, caracterização da amostra, avaliação e limitações.">
+  <title>Metodologia — LIAA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' x='2' y='2' rx='3' fill='%2338bdf8'/%3E%3Crect width='14' height='14' x='18' y='2' rx='3' fill='%234fe0b5'/%3E%3Crect width='14' height='14' x='2' y='18' rx='3' fill='%23ffc857'/%3E%3Crect width='14' height='14' x='18' y='18' rx='3' fill='%23ff7a90'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/plataforma.css">
+  <noscript><style>@media (max-width: 860px) { .lista-menu { display: grid; } .menu-btn-plataforma { display: none; } }</style></noscript>
+  <script defer src="assets/js/plataforma.js"></script>
+  <script defer src="assets/js/documentacao.js"></script>
+  <script defer src="assets/js/documentacao.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <aside class="menu-lateral" aria-label="Navegação da plataforma">
+    <a class="marca" href="index.html" aria-label="LIAA — visão geral">
+      <span class="marca-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>LIAA<small>Multidimensional Ecom AI</small></span>
+    </a>
+    <button class="menu-btn-plataforma" type="button" aria-expanded="false" aria-controls="menu-plataforma">Abrir menu</button>
+    <nav id="menu-plataforma" aria-label="Módulos da plataforma">
+      <ul class="lista-menu">
+        <li><a href="index.html">Visão geral</a></li>
+        <li><a href="base-dados.html">Base de dados</a></li>
+        <li><a href="integracao.html">Integração</a></li>
+        <li><a href="qualidade.html">Qualidade dos dados</a></li>
+        <li><a href="sentimentos.html">Análise de sentimentos</a></li>
+        <li><a href="absa.html">Análise ABSA</a></li>
+        <li><a href="recomendacao.html">Recomendador</a></li>
+        <li><a href="metodologia.html" class="ativa" aria-current="page">Metodologia</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <p class="menu-rodape">Avaliações da Amazon e do Mercado Livre, analisadas por aspectos.</p>
+  </aside>
+
+  <main class="conteudo" id="conteudo">
+    <div class="conteudo-inner">
+      <header class="cabecalho-pagina">
+        <nav class="trilha" aria-label="Trilha de navegação">
+          <a href="index.html">Visão geral</a><span aria-hidden="true">›</span><span class="trilha-atual">Metodologia</span>
+        </nav>
+        <span class="kicker">Método · Arquitetura</span>
+        <h1>Metodologia e arquitetura</h1>
+        <p class="lead">Problema, objetivos, pipeline Etapas 0–5, caracterização da amostra e limitações — documentados a partir da implementação e dos relatórios reais, sem funcionalidades planejadas apresentadas como existentes.</p>
+      </header>
+
+      <nav class="sumario" aria-label="Sumário desta página">
+        <a href="#problema">Problema</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#etapa0">Etapa 0</a>
+        <a href="#etapa1">Etapa 1</a>
+        <a href="#etapa2">Etapa 2</a>
+        <a href="#etapa3">Etapa 3</a>
+        <a href="#etapa4">Etapa 4</a>
+        <a href="#etapa5">Etapa 5</a>
+        <a href="#amostra">Amostra</a>
+        <a href="#limitacoes">Limitações</a>
+      </nav>
+
+      <section class="secao-doc" id="problema">
+        <h2>Problema e motivação</h2>
+        <p>Plataformas de comércio eletrônico acumulam milhares de avaliações por produto. Esse volume é, ao mesmo tempo, a maior fonte de informação sobre a experiência real de uso e um problema de leitura: nenhum consumidor — e nenhum analista — consegue inspecionar todas as opiniões, e os resumos disponíveis (nota média, contagem de estrelas) comprimem opiniões contraditórias em um único número.</p>
+        <p>O problema central do LIAA é transformar esse volume de texto em evidências comparáveis: não basta saber que um produto tem nota média alta; é preciso saber <em>o que</em> os consumidores elogiaram ou criticaram (câmera? bateria? entrega?), com que intensidade, com quanta evidência, e com que limitações. Recomendar a partir disso exige três cuidados que notas isoladas não oferecem: (i) separar opinião sobre o produto de opinião sobre o serviço; (ii) declarar as prioridades de quem decide; (iii) recusar-se a recomendar quando a evidência é insuficiente, em vez de preencher a lacuna com uma suposição.</p>
+        <p>A motivação para usar avaliações reais de duas plataformas comerciais é que elas são o registro público mais próximo da experiência de uso em escala — com ruído, informalidade e viés próprios, que o método declara em vez de esconder. Cada etapa funcional da plataforma responde a um elo desse problema: preservar (0), unificar (1), qualificar (2), classificar (3), decompor por aspecto (4) e recomendar com explicabilidade (5).</p>
+      </section>
+
+      <section class="secao-doc" id="objetivos">
+        <h2>Objetivo geral e objetivos específicos</h2>
+        <p><strong>Objetivo geral:</strong> construir e demonstrar um sistema completo que colete, preserve, integre, qualifique e analise avaliações reais de comércio eletrônico, extraindo sentimentos por aspecto do produto e produzindo recomendações personalizadas, explicáveis e auditáveis.</p>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Objetivo específico</th><th scope="col">Etapa</th><th scope="col">Resultado demonstrável</th></tr></thead>
+            <tbody>
+              <tr><td>Preservar os dados originais com verificação de integridade</td><td>0</td><td>Backup + manifesto SHA-256; bases das etapas seguintes nunca sobrescrevem a entrada</td></tr>
+              <tr><td>Integrar Amazon e Mercado Livre em catálogo e base únicos</td><td>1</td><td>4 produtos lógicos, 8 anúncios, 1.071 registros rastreáveis</td></tr>
+              <tr><td>Limpar textos e classificar a qualidade/validade</td><td>2</td><td>Comentário limpo, validade, idioma, aptidão; duplicatas sinalizadas sem exclusão</td></tr>
+              <tr><td>Classificar o sentimento geral de cada avaliação</td><td>3</td><td>Positivo/negativo/neutro/indeterminado com score e confiança heurística</td></tr>
+              <tr><td>Decompor a opinião por característica do produto</td><td>4</td><td>Menções por aspecto com polaridade e trecho de evidência</td></tr>
+              <tr><td>Recomendar conforme prioridades declaradas, com explicação</td><td>5</td><td>Ranking por categoria, elegibilidade, evidências validadas e inelegíveis motivados</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="secao-doc" id="arquitetura">
+        <h2>Arquitetura geral</h2>
+        <p>O sistema tem dois planos distintos que não devem ser confundidos. O <strong>fluxo de processamento</strong> é uma cadeia de módulos Python sobre arquivos JSON: cada etapa lê a base da etapa anterior, acrescenta seus campos (nunca remove registros) e grava nova base + relatório, com verificações próprias de integridade. O <strong>fluxo de navegação</strong> é a plataforma web: páginas estáticas servidas por um servidor local de biblioteca padrão que, além dos arquivos públicos, expõe uma API de leitura sobre os mesmos relatórios e bases — sem duplicar algoritmos e sem escrita sobre os dados.</p>
+        <div class="impacto-cadeia" aria-label="Cadeia de processamento">
+          <span class="chip">Amazon + Mercado Livre</span><span aria-hidden="true">→</span>
+          <span class="chip">0 Segurança</span><span aria-hidden="true">→</span>
+          <span class="chip">1 Integração</span><span aria-hidden="true">→</span>
+          <span class="chip">2 Qualidade</span><span aria-hidden="true">→</span>
+          <span class="chip">3 Sentimentos</span><span aria-hidden="true">→</span>
+          <span class="chip">4 ABSA</span><span aria-hidden="true">→</span>
+          <span class="chip">5 Recomendação</span><span aria-hidden="true">→</span>
+          <span class="chip">Interface web (API de leitura)</span>
+        </div>
+        <p>O fluxograma interativo da Visão Geral representa exatamente esse fluxo, com links para a página de cada módulo. A interface nunca calcula sentimentos, aspectos ou scores: consome projeções autorizadas da API, que por sua vez lê bases e relatórios já produzidos pelas etapas. O único cálculo executado sob demanda pelo servidor é a recomendação, delegada ao módulo Python existente.</p>
+      </section>
+
+      <section class="secao-doc" id="etapa0">
+        <h2>Etapa 0 — Segurança e preservação</h2>
+        <p><strong>Entrada:</strong> os 8 arquivos JSON originais em <code>dados/avaliacoes/</code>. <strong>Processamento:</strong> cópia byte a byte para <code>dados/_backup_originais/</code> (sem sobrescrever existentes divergentes) e manifesto com nome, tamanho, SHA-256 e contagem de avaliações por arquivo (<code>dados/manifesto_originais.json</code>). <strong>Saída:</strong> backup verificado e manifesto; a verificação (`--verificar`) reconfere hashes e os totais de 8 arquivos e 1.071 avaliações. Os originais nunca são escritos, renomeados ou excluídos por nenhuma etapa — é a âncora de rastreabilidade de todo o projeto.</p>
+      </section>
+
+      <section class="secao-doc" id="etapa1">
+        <h2>Etapa 1 — Integração e catálogo</h2>
+        <p><strong>Fontes:</strong> JSONs das duas lojas (e CSVs opcionais dos coletores). <strong>Catálogo:</strong> <code>dados/produtos.json</code> define 4 produtos lógicos, seus 8 anúncios (identificador, plataforma, título, variante) e atributos. <strong>Associação:</strong> cada registro é ligado a um anúncio/produto por referência interna, identificador do anúncio, arquivo de origem ou título exato, nessa ordem; sem correspondência, o registro é preservado e marcado — nunca descartado. <strong>Padronização:</strong> aliases de campos de cada loja são mapeados para um esquema comum, preservando `comentario_original` e os campos de origem; cada registro recebe identificador interno determinístico. <strong>Saída:</strong> `base_bruta_unificada.json` e o relatório de integração (1071 registros, zero sem correspondência; data/país ausentes em todos — limitação herdada das fontes, declarada).</p>
+        <p><a href="integracao.html">Ver a página de Integração →</a></p>
+      </section>
+
+      <section class="secao-doc" id="etapa2">
+        <h2>Etapa 2 — Limpeza e qualidade</h2>
+        <p><strong>Texto:</strong> normalização Unicode, remoção de invisíveis e de artefatos de interface em linhas inteiras (o comentário limpo é derivado; o original nunca é substituído). <strong>Validade:</strong> classificação em texto válido, potencialmente útil, muito curto, vazio, somente emojis (ou com artefatos), por limiares de palavras/letras do relatório. <strong>Emojis:</strong> contados e preservados no texto. <strong>Duplicatas:</strong> mesmo produto, mesma nota e mesmo texto normalizado com pelo menos 5 caracteres — sinalizadas, <strong>nunca excluídas</strong>, e sem afirmação de mesma autoria. <strong>Idioma:</strong> heurística determinística de marcadores exclusivos (pt/es/não identificado) — textos curtos ficam sem idioma por falta de evidência. <strong>Aptidão:</strong> apenas “texto válido” e “potencialmente útil” alimentam as análises de linguagem; os demais registros permanecem na base com sua classificação. <strong>Saída:</strong> `base_avaliacoes.json` e o relatório de qualidade (927 aptas de 1.071).</p>
+        <p><a href="qualidade.html">Ver a página de Qualidade →</a></p>
+      </section>
+
+      <section class="secao-doc" id="etapa3">
+        <h2>Etapa 3 — Análise de sentimentos geral</h2>
+        <p><strong>Abordagem:</strong> baseline lexical determinístico em português brasileiro (sem modelo treinado): 218 padrões com pesos, negação em janela de 4 palavras (fator −0,7), intensificadores/atenuadores, peso maior para evidências após conjunções adversativas, emojis com polaridade explícita (ambíguos valem zero) e ausência de recurso como evidência negativa. O <em>score</em> ∈ [−1, 1] usa encolhimento; |score| ≥ 0,18 define polaridade; massa insuficiente vira <strong>indeterminado</strong> (vazio, só símbolos/emojis, idioma não suportado), nunca uma suposição. Classes: positivo, negativo, neutro, indeterminado, com confiança heurística não calibrada.</p>
+        <p><strong>Avaliação contra as estrelas:</strong> usando a tendência das notas como referência fraca (rótulos fracos, não verdade de terreno), o relatório registra concordância de 93,48%, macro-F1 de 61,48%, balanced accuracy de 74,58%, kappa de 47,75% e a matriz de confusão completa (982 pares comparáveis). Esses números medem concordância com as notas — não acurácia semântica humana. A classe neutra tem a menor precisão, e o desequilíbrio (predomínio de notas máximas) infla a acurácia global.</p>
+        <p><a href="sentimentos.html">Ver a página de Sentimentos →</a></p>
+      </section>
+
+      <section class="secao-doc" id="etapa4">
+        <h2>Etapa 4 — Análise por aspectos (ABSA)</h2>
+        <p><strong>Aspectos canônicos</strong> são definidos por produto (ex.: câmera, bateria, desempenho, tela…) com sinônimos reunidos por categoria. Menções explícitas citam o aspecto/termo; implícitas retomam um aspecto próximo por anáfora, com regra conservadora. <strong>Atribuição:</strong> evidências de opinião (léxico da Etapa 3 + complementos por aspecto) são ligadas à menção mais próxima na mesma cláusula/oracão — cada evidência vale para no máximo um aspecto; o sentimento geral nunca é copiado. Opiniões sobre entrega, vendedor, embalagem e pagamento são excluídas por serem do serviço, não do produto. Ausência de recurso (“não tem ANC”) é evidência negativa do aspecto; menção sem opinião explícita fica neutra sem evidência; coexistência de evidências opostas no mesmo aspecto é registrada como <strong>misto</strong>.</p>
+        <p><strong>Limitação central:</strong> não existem rótulos humanos por aspecto, portanto não se calculam precisão/recall/F1 do ABSA. A concordância de 83,88% com o sentimento geral dominante é apenas descritiva. Cobertura (61,62% das avaliações com algum aspecto) mede presença de menções identificáveis, não qualidade da classificação.</p>
+        <p><a href="absa.html">Ver a página ABSA →</a></p>
+      </section>
+
+      <section class="secao-doc" id="etapa5">
+        <h2>Etapa 5 — Recomendação</h2>
+        <p><strong>Perfil:</strong> pesos declarados pelo usuário por aspecto (nunca presumidos), validados e normalizados para soma 1. <strong>Polaridade:</strong> por produto/aspecto, bruta <code>(pos − neg)/(pos + neg)</code> e ajustada com encolhimento <code>(pos − neg)/(pos + neg + 5)</code>; sem menções positivas/negativas, polaridade nula. <strong>Score principal:</strong> média ponderada das polaridades ajustadas por peso × confiabilidade <code>n/(n+5)</code>, renormalizada sobre os aspectos aplicáveis com polaridade — pontuação relativa em [−1, 1], <strong>não é probabilidade de satisfação</strong>. <strong>Elegibilidade:</strong> cobertura aplicável ≥ 50% e evidência mínima acima do nível insuficiente; aspecto não aplicável não penaliza; categoria com um produto só exibe ficha, sem ranking.</p>
+        <p><strong>Cosseno:</strong> a similaridade do módulo legado é complementar e só desempata scores iguais, calculada sobre dimensões comuns (≥2; com 1 dimensão degeneraria para 1,0 e é retornada como nula). Por ignorar magnitude, valores próximos de 1 são frequentes e não indicam equivalência. <strong>Evidências:</strong> apenas trechos validados (≥3 tokens, não truncados, verificáveis no comentário, que mencionam o aspecto) sustentam justificativas; rejeitadas são contadas com motivo, nunca usadas como prova.</p>
+        <p><a href="recomendacao.html">Ver o Recomendador →</a></p>
+      </section>
+
+      <section class="secao-doc" id="amostra">
+        <h2>Dados e caracterização da amostra</h2>
+        <p>Os números abaixo são os dos relatórios das etapas (conferidos contra as bases) e distinguem unidades que não devem ser somadas entre si:</p>
+        <div class="tabela-responsiva">
+          <table class="tabela">
+            <thead><tr><th scope="col">Unidade</th><th scope="col">Quantidade</th><th scope="col">Detalhe</th></tr></thead>
+            <tbody>
+              <tr><td>Arquivos de origem</td><td>8</td><td>4 anúncios Amazon + 4 Mercado Livre</td></tr>
+              <tr><td>Avaliações (registros) ✓</td><td>1.071</td><td>Amazon 308 · Mercado Livre 763</td></tr>
+              <tr><td>Produtos lógicos</td><td>4</td><td>iPhone 17 256GB; Galaxy S25 256GB; JBL Tune 730BT; Acer Aspire Go 15</td></tr>
+              <tr><td>Aptas à análise de linguagem</td><td>927</td><td>Etapa 2 (válidas + potencialmente úteis)</td></tr>
+              <tr><td>Menções de aspectos</td><td>1.549</td><td>Entradas aspecto × avaliação; 660 avaliações com ao menos um aspecto</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Notas:</strong> 5★ 968 · 4★ 61 · 3★ 19 · 2★ 11 · 1★ 12 (nenhuma ausente ou fora da faixa). <strong>Sentimentos (Etapa 3):</strong> positivo 896 · negativo 41 · neutro 45 · indeterminado 89. A amostra é intencionalmente a dos produtos coletados, não uma amostra probabilística do mercado: qualquer generalização além desses quatro produtos e dessas duas lojas exige coleta adicional.</p>
+      </section>
+
+      <section class="secao-doc" id="limitacoes">
+        <h2>Avaliação e limitações metodológicas</h2>
+        <ul class="lista-limitacoes">
+          <li><strong>Desequilíbrio:</strong> predomínio de notas máximas e elogios curtos infla acurácia de concordância e deprima a precisão da classe neutra.</li>
+          <li><strong>Sem rótulos humanos de referência</strong> para sentimento geral nem por aspecto: não há acurácia semântica validada, apenas concordância com estrelas (Etapa 3) e descritiva com o geral (Etapa 4).</li>
+          <li><strong>Léxico:</strong> ironia, sarcasmo, comparações e contexto escapam a padrões fixos; português brasileiro é o escopo (espanhol fica indeterminado).</li>
+          <li><strong>Cobertura dependente da menção:</strong> quem não cita características não gera aspecto — ausência de menção não é ausência de opinião, e o ABSA não a inventa.</li>
+          <li><strong>Dados ausentes:</strong> data e país vazios em 100% dos registros; identificadores externos instáveis em parte dos anúncios; variantes de cor tratadas como mesmo produto lógico podem misturar experiências.</li>
+          <li><strong>Evidências limitadas:</strong> atribuição automática pode ligar a evidência ao aspecto errado quando a opinião está distante ou partilhada; por isso a Etapa 5/validação exige menção explícita do aspecto no trecho usado como justificativa.</li>
+        </ul>
+        <div class="alerta">
+          <p><strong>Leitura correta dos indicadores:</strong> resultados do LIAA são descritivos sobre esta amostra e este método. Percentuais de cobertura não são acurácia; concordância com estrelas não é validação humana; score de recomendação não é probabilidade de satisfação.</p>
+        </div>
+      </section>
+
+      <footer class="rodape-plataforma">
+        <span>LIAA — Laboratório de Inteligência para Análise de Avaliações</span>
+        <a href="documentacao.html">Manual técnico →</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

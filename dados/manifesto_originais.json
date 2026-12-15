@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "gerado_em": "2026-12-15T04:04:07-03:00",
+  "algoritmo": "sha256",
+  "diretorio_origem": "dados/avaliacoes",
+  "diretorio_backup": "dados/_backup_originais",
+  "total_arquivos": 8,
+  "total_avaliacoes": 1071,
+  "observacao": "Arquivos originais preservados e somente lidos. As copias em dados/_backup_originais sao byte a byte identicas.",
+  "arquivos": [
+    {
+      "nome": "amazon_apple-iphone-17-de-256-gb-preto_B0GQW2J4SK.json",
+      "caminho_original": "dados/avaliacoes/amazon_apple-iphone-17-de-256-gb-preto_B0GQW2J4SK.json",
+      "tamanho_bytes": 27173,
+      "sha256": "a0c1ac560affa8f9eab3902f71b23ecfc353ff85bbf87ca9c41ed4affee9464f",
+      "quantidade_avaliacoes": 100,
+      "copia_seguranca": "dados/_backup_originais/amazon_apple-iphone-17-de-256-gb-preto_B0GQW2J4SK.json",
+      "sha256_copia": "a0c1ac560affa8f9eab3902f71b23ecfc353ff85bbf87ca9c41ed4affee9464f"
+    },
+    {
+      "nome": "amazon_celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-d.json",
+      "caminho_original": "dados/avaliacoes/amazon_celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-d.json",
+      "tamanho_bytes": 37320,
+      "sha256": "5b5c38c4a3997889c468eefddffc20d5f23219fadeee7d556dc2c984f6267d43",
+      "quantidade_avaliacoes": 100,
+      "copia_seguranca": "dados/_backup_originais/amazon_celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-d.json",
+      "sha256_copia": "5b5c38c4a3997889c468eefddffc20d5f23219fadeee7d556dc2c984f6267d43"
+    },
+    {
+      "nome": "amazon_jbl-tune-730bt-fone-bluetooth-over-ear-sem-fio-preto-ate-76h.json",
+      "caminho_original": "dados/avaliacoes/amazon_jbl-tune-730bt-fone-bluetooth-over-ear-sem-fio-preto-ate-76h.json",
+      "tamanho_bytes": 42574,
+      "sha256": "466888fea949f17326bd0dfd29451c9780d1bf516174b9092a350cedb01b40ca",
+      "quantidade_avaliacoes": 100,
+      "copia_seguranca": "dados/_backup_originais/amazon_jbl-tune-730bt-fone-bluetooth-over-ear-sem-fio-preto-ate-76h.json",
+      "sha256_copia": "466888fea949f17326bd0dfd29451c9780d1bf516174b9092a350cedb01b40ca"
+    },
+    {
+      "nome": "amazon_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620.json",
+      "caminho_original": "dados/avaliacoes/amazon_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620.json",
+      "tamanho_bytes": 2993,
+      "sha256": "d9ea3e8c63341fd39c6f31d0f342fe5a0f39e187d3a42a4ce976a3f5bb2339d0",
+      "quantidade_avaliacoes": 8,
+      "copia_seguranca": "dados/_backup_originais/amazon_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620.json",
+      "sha256_copia": "d9ea3e8c63341fd39c6f31d0f342fe5a0f39e187d3a42a4ce976a3f5bb2339d0"
+    },
+    {
+      "nome": "mercadolivre_fone-de-ouvido-over-ear-jbl-tune-730bt-jbl-pure-bass-drivers_MLB65843888.json",
+      "caminho_original": "dados/avaliacoes/mercadolivre_fone-de-ouvido-over-ear-jbl-tune-730bt-jbl-pure-bass-drivers_MLB65843888.json",
+      "tamanho_bytes": 118868,
+      "sha256": "831b8f65d7baee7382df466cc8d5341909599894872a56d1cc43b10ce40e3547",
+      "quantidade_avaliacoes": 270,
+      "copia_seguranca": "dados/_backup_originais/mercadolivre_fone-de-ouvido-over-ear-jbl-tune-730bt-jbl-pure-bass-drivers_MLB65843888.json",
+      "sha256_copia": "831b8f65d7baee7382df466cc8d5341909599894872a56d1cc43b10ce40e3547"
+    },
+    {
+      "nome": "mercadolivre_iphone-17-256-gb-8-gb-preto-distribuidor-autorizado_MLB1055308917.json",
+      "caminho_original": "dados/avaliacoes/mercadolivre_iphone-17-256-gb-8-gb-preto-distribuidor-autorizado_MLB1055308917.json",
+      "tamanho_bytes": 103144,
+      "sha256": "33108c07f402833fce1129fe5143a0959e7a0176b7859a0b1eba388e2e8f9420",
+      "quantidade_avaliacoes": 315,
+      "copia_seguranca": "dados/_backup_originais/mercadolivre_iphone-17-256-gb-8-gb-preto-distribuidor-autorizado_MLB1055308917.json",
+      "sha256_copia": "33108c07f402833fce1129fe5143a0959e7a0176b7859a0b1eba388e2e8f9420"
+    },
+    {
+      "nome": "mercadolivre_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620_MLB80218755.json",
+      "caminho_original": "dados/avaliacoes/mercadolivre_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620_MLB80218755.json",
+      "tamanho_bytes": 9075,
+      "sha256": "b05464e9482d6e020ab54a21186ba5f79b2409dc842d1508d14424b070f10a2d",
+      "quantidade_avaliacoes": 28,
+      "copia_seguranca": "dados/_backup_originais/mercadolivre_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620_MLB80218755.json",
+      "sha256_copia": "b05464e9482d6e020ab54a21186ba5f79b2409dc842d1508d14424b070f10a2d"
+    },
+    {
+      "nome": "mercadolivre_samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-prata_MLB45520367.json",
+      "caminho_original": "dados/avaliacoes/mercadolivre_samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-prata_MLB45520367.json",
+      "tamanho_bytes": 67520,
+      "sha256": "39ec5f5b7706ed5fc6a333535a229cf4ca4c051d22e6454edd0e3f4bddf1297a",
+      "quantidade_avaliacoes": 150,
+      "copia_seguranca": "dados/_backup_originais/mercadolivre_samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-prata_MLB45520367.json",
+      "sha256_copia": "39ec5f5b7706ed5fc6a333535a229cf4ca4c051d22e6454edd0e3f4bddf1297a"
+    }
+  ]
+}
