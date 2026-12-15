@@ -1,3 +1,5 @@
-2026/12/08-02:02:02.024 14c4 Reusing MANIFEST C:\Users\maria\OneDrive\Área de Trabalho\Project_Ecommerce\project-ecommerce\avaliacoes\perfil_chrome\Default\Local Storage\leveldb/MANIFEST-000001
-2026/12/08-02:02:02.031 14c4 Recovering log #3
-2026/12/08-02:02:02.170 14c4 Reusing old log C:\Users\maria\OneDrive\Área de Trabalho\Project_Ecommerce\project-ecommerce\avaliacoes\perfil_chrome\Default\Local Storage\leveldb/000003.log 
+2026/12/15-02:24:05.966 33e4 Reusing MANIFEST C:\Users\maria\OneDrive\Área de Trabalho\Project_Ecommerce\project-ecommerce\avaliacoes\perfil_chrome\Default\Local Storage\leveldb/MANIFEST-000001
+2026/12/15-02:24:05.968 33e4 Recovering log #3
+2026/12/15-02:24:05.969 33e4 Level-0 table #3: started
+2026/12/15-02:24:05.982 33e4 Level-0 table #3: 24164 bytes OK
+2026/12/15-02:24:05.991 33e4 Delete type=0 #3

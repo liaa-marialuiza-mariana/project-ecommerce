@@ -1,8 +1,20 @@
-
-
 (async () => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const CARD = '[data-hook="review"]';
+
+  // ---- Identificação do produto (vai em cada avaliação e no nome do arquivo) ----
+  const PRODUTO_MANUAL = '';   // opcional: escreva o nome aqui se o automático falhar
+  const slug = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  const tentar = fn => { try { return fn(); } catch { return ''; } };
+
+  const nomeProduto = PRODUTO_MANUAL ||
+    document.querySelector('[data-hook="product-link"]')?.textContent.trim() ||
+    tentar(() => window.top.document.querySelector('[data-hook="product-link"]')?.textContent.trim()) ||
+    document.title.replace(/^Amazon\.com\.br:?\s*(Avaliações de clientes:)?\s*/i, '').trim();
+  const urlPagina = tentar(() => window.top.location.href) || location.href;
+  const idProduto = (urlPagina.match(/(?:dp|product-reviews)\/([A-Z0-9]{10})/) || [])[1] || '';
+  console.log(`🏷️ Produto: ${nomeProduto || '(não achei, preencha PRODUTO_MANUAL)'} | ${idProduto}`);
 
   if (!document.querySelector(CARD)) {
     return console.warn('⚠️ Nenhuma avaliação neste contexto. Abra a lista de avaliações (ou a modal) primeiro. Se for um iframe, selecione o contexto dele no seletor do topo do Console (onde aparece "top").');
@@ -27,7 +39,7 @@
     const ratingEl =
       card.querySelector('[data-hook="review-star-rating"], [data-hook="cmps-review-star-rating"]') || card;
 
-    // A) texto oculto "5,0 de 5 estrelas" (textContent funciona mesmo com o texto escondido)
+    // A) texto oculto "5,0 de 5 estrelas"
     const txt = (ratingEl.querySelector('.a-icon-alt')?.textContent || ratingEl.textContent || '')
       .replace(/\u00a0/g, ' ');
     const m = txt.match(/(\d+(?:[.,]\d+)?)\s*de\s*5/i);
@@ -75,6 +87,8 @@
     if (nota === null) semNota.push(i);
     reviews.push({
       fonte: 'Amazon',
+      produto: nomeProduto,
+      id_produto: idProduto,
       stars: nota,          // número, ou null se realmente não achou
       review_text: texto,
     });
@@ -86,9 +100,9 @@
     console.log('HTML do primeiro sem nota:', cards[semNota[0]].outerHTML);
   }
 
-  // 5) Download
+  // 5) Download (nome do arquivo inclui o produto)
   const a = document.createElement('a');
-  a.download = 'reviews_amazon.json';
+  a.download = ['amazon', slug(nomeProduto), idProduto].filter(Boolean).join('_') + '.json';
   a.href = URL.createObjectURL(new Blob([JSON.stringify(reviews, null, 2)], { type: 'application/json' }));
   a.click();
 })();

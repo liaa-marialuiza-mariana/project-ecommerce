@@ -2,6 +2,24 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const CARD = '.ui-review-capability-comments__comment';
 
+  // ---- Identificação do produto (vai em cada avaliação e no nome do arquivo) ----
+  const PRODUTO_MANUAL = '';   // opcional: escreva o nome aqui para não precisar digitar toda vez
+  const slug = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+  const tentar = fn => { try { return fn(); } catch { return ''; } };
+
+  let nomeProduto = PRODUTO_MANUAL ||
+    document.querySelector('h1.ui-pdp-title')?.textContent.trim() ||
+    tentar(() => window.top.document.querySelector('h1.ui-pdp-title')?.textContent.trim()) ||
+    document.querySelector('meta[property="og:title"]')?.content ||
+    document.title.replace(/\s*\|\s*Mercado Livre.*$/i, '').trim();
+  if (!nomeProduto) {
+    nomeProduto = (prompt('Não achei o nome do produto. Digite o nome (ex.: iPhone 17 256GB preto):') || '').trim();
+  }
+  const urlPagina = tentar(() => window.top.location.href) || location.href;
+  const idProduto = (urlPagina.match(/MLB-?\d+/i) || [''])[0].replace('-', '').toUpperCase();
+  console.log(`🏷️ Produto: ${nomeProduto || '(sem nome)'} | ${idProduto}`);
+
   if (!document.querySelector(CARD)) {
     return console.warn('⚠️ Nenhuma avaliação neste contexto. Se a modal for um iframe, selecione o contexto dele no seletor do topo do Console (onde aparece "top").');
   }
@@ -73,6 +91,8 @@
     if (nota === null) semNota.push(i);
     reviews.push({
       fonte: 'Mercado Livre',
+      produto: nomeProduto,
+      id_produto: idProduto,
       stars: nota,          // número, ou null se realmente não achou
       review_text: texto,
     });
@@ -84,9 +104,9 @@
     console.log('HTML do primeiro sem nota:', document.querySelectorAll(CARD)[semNota[0]].outerHTML);
   }
 
-  // 5) Download
+  // 5) Download (nome do arquivo inclui o produto)
   const a = document.createElement('a');
-  a.download = 'reviews_mercadolivre.json';
+  a.download = ['mercadolivre', slug(nomeProduto), idProduto].filter(Boolean).join('_') + '.json';
   a.href = URL.createObjectURL(new Blob([JSON.stringify(reviews, null, 2)], { type: 'application/json' }));
   a.click();
 })();
