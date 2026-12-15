@@ -1,0 +1,1259 @@
+{
+ "schema_version": "1.0",
+ "etapa": "4_absa",
+ "gerado_em": "2026-12-15T05:08:03-03:00",
+ "metodo": "absa_lexical_ptbr_v1",
+ "metodo_base": "lexical_ptbr_v1",
+ "base_origem": "dados/dados_tratados/base_sentimentos.json",
+ "hash_base_origem": "91bd4210b4b8c0b2736ea9bcf42bc006d93f2e67f9c0465a60a43d59a3cb47f7",
+ "total_registros": 1071,
+ "parametros": {
+  "limiar_polaridade": 0.18,
+  "min_evidencia": 0.6,
+  "encolhimento_score": 1.5,
+  "max_distancia_atribuicao_tokens": 10,
+  "fator_evidencia_oracao_vizinha": 0.85,
+  "janela_contexto_mencao_sem_opiniao": 3,
+  "max_caracteres_trecho": 240,
+  "total_aspectos_canonicos": 20,
+  "aspectos_por_produto": {
+   "iphone17-256": [
+    "camera",
+    "bateria",
+    "desempenho",
+    "tela",
+    "design",
+    "preco",
+    "armazenamento",
+    "sistema",
+    "audio",
+    "conectividade",
+    "aquecimento",
+    "construcao"
+   ],
+   "galaxy-s25-256": [
+    "camera",
+    "bateria",
+    "desempenho",
+    "tela",
+    "design",
+    "preco",
+    "armazenamento",
+    "sistema",
+    "audio",
+    "conectividade",
+    "aquecimento",
+    "construcao"
+   ],
+   "jbl-tune-730bt": [
+    "qualidade_som",
+    "bateria",
+    "conforto",
+    "conectividade",
+    "design",
+    "preco",
+    "microfone",
+    "isolamento",
+    "construcao"
+   ],
+   "acer-aspire-go-15": [
+    "desempenho",
+    "tela",
+    "bateria",
+    "teclado",
+    "touchpad",
+    "armazenamento",
+    "ram",
+    "construcao",
+    "temperatura",
+    "preco",
+    "conectividade"
+   ]
+  }
+ },
+ "distribuicao": {
+  "positivo": 1031,
+  "negativo": 67,
+  "neutro": 445,
+  "indeterminado": 6
+ },
+ "cobertura": {
+  "registros": 1071,
+  "registros_com_algum_aspecto": 660,
+  "registros_sem_aspecto": 411,
+  "taxa_cobertura": 0.6162,
+  "total_mencoes": 1549,
+  "aspectos_distintos": 17
+ },
+ "tipos_mencao": {
+  "explicita": 2588,
+  "implicita": 41
+ },
+ "entradas_por_tipo_mencao": {
+  "explicita": 1533,
+  "implicita": 16
+ },
+ "por_produto": {
+  "acer-aspire-go-15": {
+   "registros": 36,
+   "registros_com_aspectos": 9,
+   "cobertura": 0.25,
+   "total_mencoes": 15,
+   "mencoes_explicitas": 23,
+   "mencoes_implicitas": 0,
+   "distribuicao": {
+    "positivo": 6,
+    "negativo": 2,
+    "neutro": 7,
+    "indeterminado": 0
+   },
+   "aspectos": {
+    "desempenho": {
+     "rotulo": "desempenho",
+     "mencoes": 5,
+     "registros": 5,
+     "distribuicao": {
+      "positivo": 2,
+      "negativo": 0,
+      "neutro": 3,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2024,
+     "confianca_media": 0.468
+    },
+    "tela": {
+     "rotulo": "tela",
+     "mencoes": 2,
+     "registros": 2,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 0,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3665,
+     "confianca_media": 0.625
+    },
+    "bateria": {
+     "rotulo": "bateria",
+     "mencoes": 1,
+     "registros": 1,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 0,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": 0.617,
+     "confianca_media": 0.87
+    },
+    "teclado": {
+     "rotulo": "teclado",
+     "mencoes": 1,
+     "registros": 1,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 1,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": -0.46,
+     "confianca_media": 0.65
+    },
+    "touchpad": {
+     "rotulo": "touchpad",
+     "mencoes": 0,
+     "registros": 0,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 0,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": null,
+     "confianca_media": null
+    },
+    "armazenamento": {
+     "rotulo": "armazenamento",
+     "mencoes": 1,
+     "registros": 1,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 0,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.254,
+     "confianca_media": 0.35
+    },
+    "ram": {
+     "rotulo": "memória RAM",
+     "mencoes": 0,
+     "registros": 0,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 0,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": null,
+     "confianca_media": null
+    },
+    "construcao": {
+     "rotulo": "construção",
+     "mencoes": 2,
+     "registros": 2,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 0,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3215,
+     "confianca_media": 0.555
+    },
+    "temperatura": {
+     "rotulo": "temperatura",
+     "mencoes": 0,
+     "registros": 0,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 0,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": null,
+     "confianca_media": null
+    },
+    "preco": {
+     "rotulo": "preço",
+     "mencoes": 3,
+     "registros": 3,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 1,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.1047,
+     "confianca_media": 0.5033
+    },
+    "conectividade": {
+     "rotulo": "conectividade",
+     "mencoes": 0,
+     "registros": 0,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 0,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": null,
+     "confianca_media": null
+    }
+   }
+  },
+  "galaxy-s25-256": {
+   "registros": 250,
+   "registros_com_aspectos": 149,
+   "cobertura": 0.596,
+   "total_mencoes": 398,
+   "mencoes_explicitas": 732,
+   "mencoes_implicitas": 17,
+   "distribuicao": {
+    "positivo": 243,
+    "negativo": 21,
+    "neutro": 130,
+    "indeterminado": 4
+   },
+   "aspectos": {
+    "camera": {
+     "rotulo": "câmera",
+     "mencoes": 83,
+     "registros": 83,
+     "distribuicao": {
+      "positivo": 54,
+      "negativo": 2,
+      "neutro": 26,
+      "indeterminado": 1
+     },
+     "score_medio": 0.3263,
+     "confianca_media": 0.5773
+    },
+    "bateria": {
+     "rotulo": "bateria",
+     "mencoes": 77,
+     "registros": 77,
+     "distribuicao": {
+      "positivo": 41,
+      "negativo": 9,
+      "neutro": 26,
+      "indeterminado": 1
+     },
+     "score_medio": 0.187,
+     "confianca_media": 0.5549
+    },
+    "desempenho": {
+     "rotulo": "desempenho",
+     "mencoes": 39,
+     "registros": 39,
+     "distribuicao": {
+      "positivo": 27,
+      "negativo": 0,
+      "neutro": 12,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3179,
+     "confianca_media": 0.5638
+    },
+    "tela": {
+     "rotulo": "tela",
+     "mencoes": 41,
+     "registros": 41,
+     "distribuicao": {
+      "positivo": 18,
+      "negativo": 1,
+      "neutro": 21,
+      "indeterminado": 1
+     },
+     "score_medio": 0.2455,
+     "confianca_media": 0.5139
+    },
+    "design": {
+     "rotulo": "design",
+     "mencoes": 66,
+     "registros": 66,
+     "distribuicao": {
+      "positivo": 58,
+      "negativo": 1,
+      "neutro": 7,
+      "indeterminado": 0
+     },
+     "score_medio": 0.4722,
+     "confianca_media": 0.6967
+    },
+    "preco": {
+     "rotulo": "preço",
+     "mencoes": 28,
+     "registros": 28,
+     "distribuicao": {
+      "positivo": 20,
+      "negativo": 1,
+      "neutro": 7,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3692,
+     "confianca_media": 0.6111
+    },
+    "armazenamento": {
+     "rotulo": "armazenamento",
+     "mencoes": 10,
+     "registros": 10,
+     "distribuicao": {
+      "positivo": 5,
+      "negativo": 0,
+      "neutro": 5,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2227,
+     "confianca_media": 0.476
+    },
+    "sistema": {
+     "rotulo": "sistema operacional",
+     "mencoes": 14,
+     "registros": 14,
+     "distribuicao": {
+      "positivo": 9,
+      "negativo": 0,
+      "neutro": 4,
+      "indeterminado": 1
+     },
+     "score_medio": 0.2771,
+     "confianca_media": 0.5086
+    },
+    "audio": {
+     "rotulo": "áudio",
+     "mencoes": 5,
+     "registros": 5,
+     "distribuicao": {
+      "positivo": 3,
+      "negativo": 1,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.18,
+     "confianca_media": 0.612
+    },
+    "conectividade": {
+     "rotulo": "conectividade",
+     "mencoes": 8,
+     "registros": 8,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 0,
+      "neutro": 7,
+      "indeterminado": 0
+     },
+     "score_medio": 0.043,
+     "confianca_media": 0.3475
+    },
+    "aquecimento": {
+     "rotulo": "aquecimento",
+     "mencoes": 16,
+     "registros": 16,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 6,
+      "neutro": 9,
+      "indeterminado": 0
+     },
+     "score_medio": -0.0721,
+     "confianca_media": 0.4681
+    },
+    "construcao": {
+     "rotulo": "construção",
+     "mencoes": 11,
+     "registros": 11,
+     "distribuicao": {
+      "positivo": 6,
+      "negativo": 0,
+      "neutro": 5,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2926,
+     "confianca_media": 0.5282
+    }
+   }
+  },
+  "iphone17-256": {
+   "registros": 415,
+   "registros_com_aspectos": 235,
+   "cobertura": 0.5663,
+   "total_mencoes": 563,
+   "mencoes_explicitas": 903,
+   "mencoes_implicitas": 15,
+   "distribuicao": {
+    "positivo": 386,
+    "negativo": 11,
+    "neutro": 164,
+    "indeterminado": 2
+   },
+   "aspectos": {
+    "camera": {
+     "rotulo": "câmera",
+     "mencoes": 109,
+     "registros": 109,
+     "distribuicao": {
+      "positivo": 77,
+      "negativo": 0,
+      "neutro": 31,
+      "indeterminado": 1
+     },
+     "score_medio": 0.3945,
+     "confianca_media": 0.614
+    },
+    "bateria": {
+     "rotulo": "bateria",
+     "mencoes": 103,
+     "registros": 103,
+     "distribuicao": {
+      "positivo": 72,
+      "negativo": 2,
+      "neutro": 29,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3314,
+     "confianca_media": 0.5917
+    },
+    "desempenho": {
+     "rotulo": "desempenho",
+     "mencoes": 20,
+     "registros": 20,
+     "distribuicao": {
+      "positivo": 13,
+      "negativo": 0,
+      "neutro": 7,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3168,
+     "confianca_media": 0.5455
+    },
+    "tela": {
+     "rotulo": "tela",
+     "mencoes": 102,
+     "registros": 102,
+     "distribuicao": {
+      "positivo": 57,
+      "negativo": 3,
+      "neutro": 42,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2919,
+     "confianca_media": 0.5515
+    },
+    "design": {
+     "rotulo": "design",
+     "mencoes": 140,
+     "registros": 140,
+     "distribuicao": {
+      "positivo": 114,
+      "negativo": 0,
+      "neutro": 26,
+      "indeterminado": 0
+     },
+     "score_medio": 0.4343,
+     "confianca_media": 0.6531
+    },
+    "preco": {
+     "rotulo": "preço",
+     "mencoes": 35,
+     "registros": 35,
+     "distribuicao": {
+      "positivo": 26,
+      "negativo": 1,
+      "neutro": 8,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3597,
+     "confianca_media": 0.6463
+    },
+    "armazenamento": {
+     "rotulo": "armazenamento",
+     "mencoes": 9,
+     "registros": 9,
+     "distribuicao": {
+      "positivo": 6,
+      "negativo": 0,
+      "neutro": 3,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2753,
+     "confianca_media": 0.53
+    },
+    "sistema": {
+     "rotulo": "sistema operacional",
+     "mencoes": 22,
+     "registros": 22,
+     "distribuicao": {
+      "positivo": 11,
+      "negativo": 2,
+      "neutro": 9,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2189,
+     "confianca_media": 0.5473
+    },
+    "audio": {
+     "rotulo": "áudio",
+     "mencoes": 2,
+     "registros": 2,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 0,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2395,
+     "confianca_media": 0.565
+    },
+    "conectividade": {
+     "rotulo": "conectividade",
+     "mencoes": 3,
+     "registros": 3,
+     "distribuicao": {
+      "positivo": 1,
+      "negativo": 0,
+      "neutro": 2,
+      "indeterminado": 0
+     },
+     "score_medio": 0.104,
+     "confianca_media": 0.39
+    },
+    "aquecimento": {
+     "rotulo": "aquecimento",
+     "mencoes": 3,
+     "registros": 3,
+     "distribuicao": {
+      "positivo": 0,
+      "negativo": 2,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": -0.1877,
+     "confianca_media": 0.5133
+    },
+    "construcao": {
+     "rotulo": "construção",
+     "mencoes": 15,
+     "registros": 15,
+     "distribuicao": {
+      "positivo": 8,
+      "negativo": 1,
+      "neutro": 5,
+      "indeterminado": 1
+     },
+     "score_medio": 0.2506,
+     "confianca_media": 0.5333
+    }
+   }
+  },
+  "jbl-tune-730bt": {
+   "registros": 370,
+   "registros_com_aspectos": 267,
+   "cobertura": 0.7216,
+   "total_mencoes": 573,
+   "mencoes_explicitas": 930,
+   "mencoes_implicitas": 9,
+   "distribuicao": {
+    "positivo": 396,
+    "negativo": 33,
+    "neutro": 144,
+    "indeterminado": 0
+   },
+   "aspectos": {
+    "qualidade_som": {
+     "rotulo": "qualidade do som",
+     "mencoes": 173,
+     "registros": 173,
+     "distribuicao": {
+      "positivo": 122,
+      "negativo": 8,
+      "neutro": 43,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3471,
+     "confianca_media": 0.6219
+    },
+    "bateria": {
+     "rotulo": "bateria",
+     "mencoes": 47,
+     "registros": 47,
+     "distribuicao": {
+      "positivo": 35,
+      "negativo": 0,
+      "neutro": 12,
+      "indeterminado": 0
+     },
+     "score_medio": 0.3641,
+     "confianca_media": 0.5906
+    },
+    "conforto": {
+     "rotulo": "conforto",
+     "mencoes": 129,
+     "registros": 129,
+     "distribuicao": {
+      "positivo": 113,
+      "negativo": 3,
+      "neutro": 13,
+      "indeterminado": 0
+     },
+     "score_medio": 0.4919,
+     "confianca_media": 0.7467
+    },
+    "conectividade": {
+     "rotulo": "conectividade",
+     "mencoes": 13,
+     "registros": 13,
+     "distribuicao": {
+      "positivo": 3,
+      "negativo": 3,
+      "neutro": 7,
+      "indeterminado": 0
+     },
+     "score_medio": 0.0123,
+     "confianca_media": 0.4823
+    },
+    "design": {
+     "rotulo": "design",
+     "mencoes": 11,
+     "registros": 11,
+     "distribuicao": {
+      "positivo": 8,
+      "negativo": 2,
+      "neutro": 1,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2343,
+     "confianca_media": 0.6991
+    },
+    "preco": {
+     "rotulo": "preço",
+     "mencoes": 37,
+     "registros": 37,
+     "distribuicao": {
+      "positivo": 28,
+      "negativo": 2,
+      "neutro": 7,
+      "indeterminado": 0
+     },
+     "score_medio": 0.4171,
+     "confianca_media": 0.6743
+    },
+    "microfone": {
+     "rotulo": "microfone",
+     "mencoes": 10,
+     "registros": 10,
+     "distribuicao": {
+      "positivo": 6,
+      "negativo": 4,
+      "neutro": 0,
+      "indeterminado": 0
+     },
+     "score_medio": 0.0562,
+     "confianca_media": 0.688
+    },
+    "isolamento": {
+     "rotulo": "isolamento acústico",
+     "mencoes": 100,
+     "registros": 100,
+     "distribuicao": {
+      "positivo": 48,
+      "negativo": 9,
+      "neutro": 43,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2615,
+     "confianca_media": 0.5833
+    },
+    "construcao": {
+     "rotulo": "construção",
+     "mencoes": 53,
+     "registros": 53,
+     "distribuicao": {
+      "positivo": 33,
+      "negativo": 2,
+      "neutro": 18,
+      "indeterminado": 0
+     },
+     "score_medio": 0.2843,
+     "confianca_media": 0.5489
+    }
+   }
+  }
+ },
+ "por_aspecto": {
+  "aquecimento": {
+   "rotulo": "aquecimento",
+   "mencoes": 19,
+   "distribuicao": {
+    "positivo": 1,
+    "negativo": 8,
+    "neutro": 10,
+    "indeterminado": 0
+   }
+  },
+  "armazenamento": {
+   "rotulo": "armazenamento",
+   "mencoes": 20,
+   "distribuicao": {
+    "positivo": 11,
+    "negativo": 0,
+    "neutro": 9,
+    "indeterminado": 0
+   }
+  },
+  "audio": {
+   "rotulo": "áudio",
+   "mencoes": 7,
+   "distribuicao": {
+    "positivo": 4,
+    "negativo": 1,
+    "neutro": 2,
+    "indeterminado": 0
+   }
+  },
+  "bateria": {
+   "rotulo": "bateria",
+   "mencoes": 228,
+   "distribuicao": {
+    "positivo": 149,
+    "negativo": 11,
+    "neutro": 67,
+    "indeterminado": 1
+   }
+  },
+  "camera": {
+   "rotulo": "câmera",
+   "mencoes": 192,
+   "distribuicao": {
+    "positivo": 131,
+    "negativo": 2,
+    "neutro": 57,
+    "indeterminado": 2
+   }
+  },
+  "conectividade": {
+   "rotulo": "conectividade",
+   "mencoes": 24,
+   "distribuicao": {
+    "positivo": 5,
+    "negativo": 3,
+    "neutro": 16,
+    "indeterminado": 0
+   }
+  },
+  "conforto": {
+   "rotulo": "conforto",
+   "mencoes": 129,
+   "distribuicao": {
+    "positivo": 113,
+    "negativo": 3,
+    "neutro": 13,
+    "indeterminado": 0
+   }
+  },
+  "construcao": {
+   "rotulo": "construção",
+   "mencoes": 81,
+   "distribuicao": {
+    "positivo": 48,
+    "negativo": 3,
+    "neutro": 29,
+    "indeterminado": 1
+   }
+  },
+  "desempenho": {
+   "rotulo": "desempenho",
+   "mencoes": 64,
+   "distribuicao": {
+    "positivo": 42,
+    "negativo": 0,
+    "neutro": 22,
+    "indeterminado": 0
+   }
+  },
+  "design": {
+   "rotulo": "design",
+   "mencoes": 217,
+   "distribuicao": {
+    "positivo": 180,
+    "negativo": 3,
+    "neutro": 34,
+    "indeterminado": 0
+   }
+  },
+  "isolamento": {
+   "rotulo": "isolamento acústico",
+   "mencoes": 100,
+   "distribuicao": {
+    "positivo": 48,
+    "negativo": 9,
+    "neutro": 43,
+    "indeterminado": 0
+   }
+  },
+  "microfone": {
+   "rotulo": "microfone",
+   "mencoes": 10,
+   "distribuicao": {
+    "positivo": 6,
+    "negativo": 4,
+    "neutro": 0,
+    "indeterminado": 0
+   }
+  },
+  "preco": {
+   "rotulo": "preço",
+   "mencoes": 103,
+   "distribuicao": {
+    "positivo": 75,
+    "negativo": 5,
+    "neutro": 23,
+    "indeterminado": 0
+   }
+  },
+  "qualidade_som": {
+   "rotulo": "qualidade do som",
+   "mencoes": 173,
+   "distribuicao": {
+    "positivo": 122,
+    "negativo": 8,
+    "neutro": 43,
+    "indeterminado": 0
+   }
+  },
+  "sistema": {
+   "rotulo": "sistema operacional",
+   "mencoes": 36,
+   "distribuicao": {
+    "positivo": 20,
+    "negativo": 2,
+    "neutro": 13,
+    "indeterminado": 1
+   }
+  },
+  "teclado": {
+   "rotulo": "teclado",
+   "mencoes": 1,
+   "distribuicao": {
+    "positivo": 0,
+    "negativo": 1,
+    "neutro": 0,
+    "indeterminado": 0
+   }
+  },
+  "tela": {
+   "rotulo": "tela",
+   "mencoes": 145,
+   "distribuicao": {
+    "positivo": 76,
+    "negativo": 4,
+    "neutro": 64,
+    "indeterminado": 1
+   }
+  }
+ },
+ "comparacao_sentimento_geral": {
+  "registros_com_aspectos": 660,
+  "registros_comparaveis": 515,
+  "concordancia_dominante": 432,
+  "divergencia_dominante": 83,
+  "sem_sentimento_dominante": 145,
+  "taxa_concordancia": 0.8388,
+  "aviso": "Comparacao descritiva com o sentimento geral da Etapa 3; nao ha rotulos manuais por aspecto, portanto nao se calcula precisao, recall ou F1 do ABSA."
+ },
+ "exemplos": {
+  "multiplos_aspectos_com_sentimentos_distintos": [
+   {
+    "id_registro": "AV1-64c05b8eab0ce632",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Preço bom, mantendo a qualidade apesar de que senti que a bateria está durando menos.",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "preço",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "Preço bom"
+     },
+     {
+      "aspecto": "bateria",
+      "sentimento": "negativo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "bateria está durando menos"
+     }
+    ]
+   },
+   {
+    "id_registro": "AV1-f516d0e5bf48e492",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Comprei com muito receio por já ter visto relatos na internet de pessoas que receberam outros itens no lugar do produto comprado. Minha experiência foi ótima. Recebi 3 dias antes do prazo. O celular veio em uma caixa de papelão envolvida por um saco, ambos lacrados. Recebimento mediante código enviado pela Amazon. A cor é muito bonita e a qualidade, nem preciso mencionar.",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "conectividade",
+      "sentimento": "neutro",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "visto relatos na internet de pessoas que"
+     },
+     {
+      "aspecto": "design",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "bonita"
+     }
+    ]
+   }
+  ],
+  "negacao_no_aspecto": [
+   {
+    "id_registro": "AV1-8eb9d98896f00785",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Comprei o iPhone mesmo com medo de dar errado por causa das denúncias de fraudes. Quando chegou aqui em casa, fiz um vídeo mostrando tudo e o aparelho chegou sem nenhum problema. Bem embalado, lacrado, novo! Antes do prazo que a Amazon tinha informado. Estou feliz com minha compra. Aparelho maravilhoso!",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "câmera",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "vídeo mostrando tudo e o aparelho chegou sem nenhum problema"
+     }
+    ]
+   },
+   {
+    "id_registro": "AV1-735ab219fb528bf5",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Por ser da área de tecnologia posso garantir a vocês: vale o investimento. Para aqueles que estão na dúvida entre o 16 e o 17, recomendo o 17 (se o orçamento permitir), tela de 6,3' e bem leve. Menos robusto diferente da linha Pro/Pro Max e caso você esteja pensando em comprar um iPhone reformado/semi-novo da linha Pro Max por ter 3 câmeras, não vale a pena.Linha Pro Max só tem o diferencial do pe",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "tela",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "recomendo o 17 (se o orçamento permitir), tela de 6,3' e bem leve"
+     },
+     {
+      "aspecto": "câmera",
+      "sentimento": "neutro",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "Câmeras do 17 tanto frontal quanto traseiras são ótimas"
+     },
+     {
+      "aspecto": "construção",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "excelente acabamento"
+     },
+     {
+      "aspecto": "desempenho",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "Recomendo também comprar a fonte própria da apple para evitar dores de cabeça no futuro relacionadas a desempenho"
+     }
+    ]
+   }
+  ],
+  "mencao_implicita": [
+   {
+    "id_registro": "AV1-d6ec5e25dc86f2bc",
+    "produto_ref": "galaxy-s25-256",
+    "nota": 5.0,
+    "comentario_limpo": "Realizei a compra no dia 16/07 no Amazon prime day, por 3.977, um preço muito bom, levou 6 dias só para enviar o produto. Recebi dia 26/07 . O celular é incrível, meu primeiro top de linha. Baita celular, aprendendo ainda, é uma máquina, tem muitos recursos, tenho muito que aprender pra obter o melhor dos recursos.Ele dura 1 dia e meio pra mim, dura bem a bateria. Processador rápido, sem travar, c",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "preço",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "preço muito bom"
+     },
+     {
+      "aspecto": "bateria",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "melhor dos recursos.Ele dura"
+     },
+     {
+      "aspecto": "desempenho",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "rápido, sem travar"
+     },
+     {
+      "aspecto": "câmera",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "câmeras incríveis"
+     }
+    ]
+   },
+   {
+    "id_registro": "AV1-994d463d2a25672e",
+    "produto_ref": "galaxy-s25-256",
+    "nota": 4.0,
+    "comentario_limpo": "O produto é simplesmente incrível e o tamanho dele me surpreendeu positivamente. Apesar de ser pequeno, atende perfeitamente todas as minhas necessidades atuais. Achei o design muito leve e ele encaixa super bem na mão durante o uso. É extremamente compacto e fácil de levar para qualquer lugar. Com certeza valeu muito a pena ter feito essa compra!",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "design",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "atende perfeitamente todas as minhas necessidades atuais. Achei o design muito leve"
+     }
+    ]
+   }
+  ],
+  "aspecto_sem_opiniao": [
+   {
+    "id_registro": "AV1-6e75858bbbbef17c",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Gente tremi de medo de comprar na Amazon e não chegar. Chegou exatamente no dia que falou que iria chegar, foi 4 dias veio super bem embalado e com código para entregar. paguei R$5,390 no penúltimo dia de black e agora está 6 mil, valeu muito apena!!🤩",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "preço",
+      "sentimento": "neutro",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "para entregar. paguei R$5,390"
+     }
+    ]
+   },
+   {
+    "id_registro": "AV1-120c0e31d75dba34",
+    "produto_ref": "iphone17-256",
+    "nota": 1.0,
+    "comentario_limpo": "iPhone ótimo, sem reclamações quanto ao produto.A avaliação com apenas uma estrela é tão somente para tentar alertar a Amazon sobre o formato de entrega do celular.O produto foi entregue em uma caixa de papelão sem qualquer espuma/bolha/proteção que o impedisse de chacoalhar dentro da caixa. Um item tão caro requereria mais cuidado da empresa no transporte.Essa não é a primeira reclamação sobre is",
+    "sentimento_geral": "neutro",
+    "aspectos": [
+     {
+      "aspecto": "design",
+      "sentimento": "neutro",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "Amazon sobre o formato de entrega do"
+     },
+     {
+      "aspecto": "preço",
+      "sentimento": "neutro",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "caro"
+     }
+    ]
+   }
+  ],
+  "contexto_de_entrega_nao_atribuido": [
+   {
+    "id_registro": "AV1-6e75858bbbbef17c",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Gente tremi de medo de comprar na Amazon e não chegar. Chegou exatamente no dia que falou que iria chegar, foi 4 dias veio super bem embalado e com código para entregar. paguei R$5,390 no penúltimo dia de black e agora está 6 mil, valeu muito apena!!🤩",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "preço",
+      "sentimento": "neutro",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "para entregar. paguei R$5,390"
+     }
+    ]
+   },
+   {
+    "id_registro": "AV1-1deebd71b336a8f3",
+    "produto_ref": "iphone17-256",
+    "nota": 5.0,
+    "comentario_limpo": "Chegou antes do prazo e veio lacrado novo. iPhone muito bom no custo benefício é excelente. Recomendo",
+    "sentimento_geral": "positivo",
+    "aspectos": [
+     {
+      "aspecto": "preço",
+      "sentimento": "positivo",
+      "tipo_mencao": "explicita",
+      "trecho_evidencia": "bom no custo benefício é excelente. Recomendo"
+     }
+    ]
+   }
+  ]
+ },
+ "ambiente": {
+  "python": "3.14.7",
+  "plataforma": "win32",
+  "bibliotecas": {
+   "scikit-learn": "1.9.1",
+   "numpy": "2.5.4",
+   "pandas": "3.0.6",
+   "torch": "2.15.0",
+   "transformers": "5.27.0"
+  },
+  "observacao": "Somente scikit-learn/numpy sao usados para as metricas. torch/transformers estao instalados, mas nenhum modelo pre-treinado foi baixado ou utilizado.",
+  "modulo_absa": "1.0.0",
+  "metodo_base": "lexical_ptbr_v1"
+ },
+ "limitacoes": [
+  "Nao existem rotulos manuais por aspecto; as metricas do ABSA sao descritivas (cobertura e distribuicao), nao precisao/recall/F1.",
+  "A polaridade de aspecto herda o lexico lexical PT-BR da Etapa 3; ironia, sarcasmo e contexto longo continuam fora de alcance.",
+  "A atribuicao usa proximidade e oracoes; opinioes muito distantes ou com sujeito elidido podem nao ser associadas ao aspecto certo.",
+  "Mensoes de caracteristica sem juizo de valor (ex.: 'bateria de 5000 mAh') ficam neutras, nao positivas.",
+  "Aspectos fora da lista do produto nao sao extraidos.",
+  "Confianca e heuristica, nao probabilidade calibrada.",
+  "Comentarios vazios ou inaptos permanecem sem analise_aspectos."
+ ],
+ "observacoes": [
+  "Todos os campos da Etapa 2 e da Etapa 3 foram preservados.",
+  "Nenhum registro foi excluido.",
+  "Comentario e analise da Etapa 3 nao foram alterados.",
+  "Analise gravada na chave analise_aspectos de cada registro.",
+  "Opinioes sobre entrega, vendedor e atendimento nao foram atribuidas a aspectos do produto."
+ ],
+ "validacao": {
+  "checks": [
+   {
+    "nome": "total_preservado",
+    "ok": true,
+    "critico": true,
+    "detalhe": "entrada=1071 saida=1071 esperado=1071"
+   },
+   {
+    "nome": "ids_e_ordem_preservados",
+    "ok": true,
+    "critico": true,
+    "detalhe": "ids=1071 unicos=1071"
+   },
+   {
+    "nome": "campos_anteriores_preservados",
+    "ok": true,
+    "critico": true,
+    "detalhe": "todos os campos anteriores conferem"
+   },
+   {
+    "nome": "analise_aspectos_presente",
+    "ok": true,
+    "critico": true,
+    "detalhe": "registros=1071"
+   },
+   {
+    "nome": "aspectos_canonicos_validos",
+    "ok": true,
+    "critico": true,
+    "detalhe": "invalidos=0"
+   },
+   {
+    "nome": "sem_duplicatas_por_registro",
+    "ok": true,
+    "critico": true,
+    "detalhe": "duplicados=0"
+   },
+   {
+    "nome": "tipos_mencao_validos",
+    "ok": true,
+    "critico": true,
+    "detalhe": "invalidos=0"
+   },
+   {
+    "nome": "sentimentos_validos",
+    "ok": true,
+    "critico": true,
+    "detalhe": "invalidos=0"
+   },
+   {
+    "nome": "scores_na_faixa",
+    "ok": true,
+    "critico": true,
+    "detalhe": "fora_de [-1,1]=0"
+   },
+   {
+    "nome": "confiancas_na_faixa",
+    "ok": true,
+    "critico": true,
+    "detalhe": "fora_de [0,1]=0"
+   },
+   {
+    "nome": "trechos_sao_substrings",
+    "ok": true,
+    "critico": true,
+    "detalhe": "invalidos=0"
+   },
+   {
+    "nome": "vazios_sem_aspecto",
+    "ok": true,
+    "critico": true,
+    "detalhe": "vazios_com_aspecto=0"
+   },
+   {
+    "nome": "indeterminados_sem_sentimento_de_aspecto",
+    "ok": true,
+    "critico": true,
+    "detalhe": "registros_com_violacao=0"
+   },
+   {
+    "nome": "contagem_de_mencoes_coerente",
+    "ok": true,
+    "critico": true,
+    "detalhe": "soma=1549 total=1549"
+   },
+   {
+    "nome": "entrada_nao_alterada",
+    "ok": true,
+    "critico": true,
+    "detalhe": "sha256 da base_sentimentos.json antes e depois"
+   }
+  ],
+  "total_checks": 15,
+  "falhas_criticas": 0,
+  "aprovado": true,
+  "hash_entrada": "91bd4210b4b8c0b2736ea9bcf42bc006d93f2e67f9c0465a60a43d59a3cb47f7"
+ }
+}
