@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "gerado_em": "2026-12-15T04:04:29-03:00",
+  "observacoes": [
+    "Catalogo canonico da Etapa 1: agrupa anuncios das duas lojas por produto logico.",
+    "id_confiavel=false indica identificador provisorio: o ASIN nao estava disponivel nos dados coletados.",
+    "Identificadores provisorios comecam com PROV-AMZ e nunca devem ser tratados como ASIN real.",
+    "O mesmo produto_ref liga os anuncios da Amazon e do Mercado Livre na base unificada.",
+    "Cores diferentes entre anuncios ficam registradas como variantes do mesmo produto logico.",
+    "URLs marcadas como derivada_do_id foram montadas a partir do ID publico; nao foram observadas na coleta."
+  ],
+  "produtos": [
+    {
+      "produto_ref": "iphone17-256",
+      "nome_logico": "Apple iPhone 17 256GB",
+      "categoria": "smartphone",
+      "atributos": {
+        "armazenamento": "256GB"
+      },
+      "anuncios": [
+        {
+          "plataforma": "amazon",
+          "id_produto": "B0GQW2J4SK",
+          "id_confiavel": true,
+          "id_tipo": "asin",
+          "id_origem": "dados_coletados",
+          "titulo_anuncio": "Apple iPhone 17 de 256 GB — Preto",
+          "url_produto": "https://www.amazon.com.br/dp/B0GQW2J4SK",
+          "url_origem": "produtos.txt",
+          "arquivo_origem": "amazon_apple-iphone-17-de-256-gb-preto_B0GQW2J4SK.json",
+          "variante": {
+            "cor": "Preto"
+          }
+        },
+        {
+          "plataforma": "mercadolivre",
+          "id_produto": "MLB1055308917",
+          "id_confiavel": true,
+          "id_tipo": "mlb",
+          "id_origem": "dados_coletados",
+          "titulo_anuncio": "iPhone 17 256 GB 8 GB Preto - Distribuidor Autorizado",
+          "url_produto": "https://www.mercadolivre.com.br/p/MLB1055308917",
+          "url_origem": "produtos.txt",
+          "arquivo_origem": "mercadolivre_iphone-17-256-gb-8-gb-preto-distribuidor-autorizado_MLB1055308917.json",
+          "variante": {
+            "cor": "Preto"
+          }
+        }
+      ],
+      "variantes": [
+        {
+          "cor": "Preto",
+          "plataformas": [
+            "amazon",
+            "mercadolivre"
+          ]
+        }
+      ]
+    },
+    {
+      "produto_ref": "galaxy-s25-256",
+      "nome_logico": "Samsung Galaxy S25 5G 256GB",
+      "categoria": "smartphone",
+      "atributos": {
+        "armazenamento": "256GB",
+        "memoria_ram": "12GB"
+      },
+      "observacao": "Mesmo produto logico. Os anuncios diferem na cor: Azul Marinho na Amazon e Prata no Mercado Livre.",
+      "anuncios": [
+        {
+          "plataforma": "amazon",
+          "id_produto": "PROV-AMZ-S25-256",
+          "id_confiavel": false,
+          "id_tipo": "provisorio",
+          "id_origem": "derivado_do_nome_do_arquivo",
+          "titulo_anuncio": "Celular Samsung Galaxy S25 5G, 256GB, 12GB RAM, Câmera Tripla de 50+12+10, Tela Grande de 6.2\", Azul Marinho",
+          "url_produto": "",
+          "url_origem": "desconhecida",
+          "arquivo_origem": "amazon_celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-d.json",
+          "variante": {
+            "cor": "Azul Marinho"
+          },
+          "observacao": "ASIN nao disponivel nos dados coletados; identificador provisorio."
+        },
+        {
+          "plataforma": "mercadolivre",
+          "id_produto": "MLB45520367",
+          "id_confiavel": true,
+          "id_tipo": "mlb",
+          "id_origem": "dados_coletados",
+          "titulo_anuncio": "Samsung Galaxy S25 5G, 256GB, 12GB, Câmera Tripla - Prata",
+          "url_produto": "https://www.mercadolivre.com.br/p/MLB45520367",
+          "url_origem": "derivada_do_id",
+          "arquivo_origem": "mercadolivre_samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-prata_MLB45520367.json",
+          "variante": {
+            "cor": "Prata"
+          }
+        }
+      ],
+      "variantes": [
+        {
+          "cor": "Azul Marinho",
+          "plataformas": [
+            "amazon"
+          ]
+        },
+        {
+          "cor": "Prata",
+          "plataformas": [
+            "mercadolivre"
+          ]
+        }
+      ]
+    },
+    {
+      "produto_ref": "jbl-tune-730bt",
+      "nome_logico": "JBL Tune 730BT",
+      "categoria": "fone_de_ouvido",
+      "atributos": {
+        "tipo": "over-ear",
+        "conectividade": "bluetooth"
+      },
+      "anuncios": [
+        {
+          "plataforma": "amazon",
+          "id_produto": "PROV-AMZ-JBL-730BT",
+          "id_confiavel": false,
+          "id_tipo": "provisorio",
+          "id_origem": "derivado_do_nome_do_arquivo",
+          "titulo_anuncio": "JBL Tune 730BT Fone Bluetooth Over-Ear Sem Fio Preto | Até 76h de Bateria, Drivers de 40 mm, JBL Pure Bass, 2 Microfones, Carga Rápida",
+          "url_produto": "",
+          "url_origem": "desconhecida",
+          "arquivo_origem": "amazon_jbl-tune-730bt-fone-bluetooth-over-ear-sem-fio-preto-ate-76h.json",
+          "variante": {
+            "cor": "Preto"
+          },
+          "observacao": "ASIN nao disponivel nos dados coletados; identificador provisorio."
+        },
+        {
+          "plataforma": "mercadolivre",
+          "id_produto": "MLB65843888",
+          "id_confiavel": true,
+          "id_tipo": "mlb",
+          "id_origem": "dados_coletados",
+          "titulo_anuncio": "Fone de Ouvido Over-Ear - JBL Tune 730BT - JBL Pure Bass, Drivers de 40 mm, Bluetooth 6.0, Multiponto, 2 Microfones Beamforming, Carga Rápida, até 76h de Bateria e App JBL Headphones - Preto",
+          "url_produto": "https://www.mercadolivre.com.br/p/MLB65843888",
+          "url_origem": "derivada_do_id",
+          "arquivo_origem": "mercadolivre_fone-de-ouvido-over-ear-jbl-tune-730bt-jbl-pure-bass-drivers_MLB65843888.json",
+          "variante": {
+            "cor": "Preto"
+          }
+        }
+      ],
+      "variantes": [
+        {
+          "cor": "Preto",
+          "plataformas": [
+            "amazon",
+            "mercadolivre"
+          ]
+        }
+      ]
+    },
+    {
+      "produto_ref": "acer-aspire-go-15",
+      "nome_logico": "Notebook Acer Aspire Go 15 AG15-71P-777T",
+      "categoria": "notebook",
+      "atributos": {
+        "processador": "Intel Core i7-13620H",
+        "memoria_ram": "16GB",
+        "armazenamento": "512GB SSD"
+      },
+      "anuncios": [
+        {
+          "plataforma": "amazon",
+          "id_produto": "PROV-AMZ-ACER-GO15",
+          "id_confiavel": false,
+          "id_tipo": "provisorio",
+          "id_origem": "derivado_do_nome_do_arquivo",
+          "titulo_anuncio": "Notebook Acer Aspire GO 15 AG15-71P-777T Intel® Core™ i7-13620H de 13°G 16GB RAM 512GB SSD W11 FHD 15.6\"",
+          "url_produto": "",
+          "url_origem": "desconhecida",
+          "arquivo_origem": "amazon_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620.json",
+          "observacao": "ASIN nao disponivel nos dados coletados; identificador provisorio."
+        },
+        {
+          "plataforma": "mercadolivre",
+          "id_produto": "MLB80218755",
+          "id_confiavel": true,
+          "id_tipo": "mlb",
+          "id_origem": "dados_coletados",
+          "titulo_anuncio": "Notebook Acer Aspire Go 15 AG15-71P-777T Intel Core i7-13620H de 13°G 16GB RAM 512GB SSD W11 FHD 15.6\"",
+          "url_produto": "https://www.mercadolivre.com.br/p/MLB80218755",
+          "url_origem": "derivada_do_id",
+          "arquivo_origem": "mercadolivre_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620_MLB80218755.json"
+        }
+      ],
+      "variantes": []
+    }
+  ]
+}

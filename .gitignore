@@ -5,3 +5,9 @@ __pycache__/
 data/raw/*
 data/processed/*
 models/*
+
+# Perfil de navegacao, driver e artefatos temporarios da coleta de avaliacoes
+avaliacoes/perfil_chrome/
+avaliacoes/chromedriver.exe
+avaliacoes/debug/
+*.tmp
