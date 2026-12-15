@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
+
+
 """
+Recomendador 
+
 Etapa 5 do LIAA - Sistema de recomendacao inteligente.
 
 Compara produtos da MESMA categoria a partir das evidencias reais do ABSA
