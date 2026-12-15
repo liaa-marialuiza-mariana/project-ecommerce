@@ -1,0 +1,1410 @@
+{
+  "schema_version": "1.0",
+  "etapa": "5_recomendacao",
+  "metodo": "recomendacao_absa_v1",
+  "perfil_normalizado": {
+    "bateria": 0.4,
+    "camera": 0.6
+  },
+  "parametros": {
+    "k_encolhimento": 5.0,
+    "limiar_cobertura_prioridades": 0.5,
+    "niveis_evidencia": {
+      "insuficiente": [
+        0,
+        2
+      ],
+      "baixo": [
+        3,
+        9
+      ],
+      "medio": [
+        10,
+        29
+      ],
+      "alto": [
+        30,
+        null
+      ]
+    },
+    "max_evidencias_por_aspecto": 2,
+    "confiabilidade": "n_pos+n_neg / (n_pos+n_neg+k)",
+    "formula_score": "media ponderada (peso_perfil x confiabilidade) das polaridades ajustadas, aspectos com polaridade; denominador renormalizado",
+    "formula_polaridade_ajustada": "(n_pos-n_neg)/(n_pos+n_neg+k)",
+    "fonte_cosseno": "multidimensional-ecom-ai\\src\\recommender.py",
+    "nota_cosseno": "Similaridade sobre as dimensoes comuns (aspectos aplicaveis com polaridade em todos os produtos da categoria); dimensao < 2 => null (um unico aspecto degeneraria para 1.0). O cosseno ignora magnitude: vetores de polaridade todos positivos e quase proporcionais ao perfil dao ~1.0 mesmo com scores ABSA bem diferentes. Uso: complementar/desempate.",
+    "interpretacao_score": "O score e uma pontuacao RELATIVA do metodo em [-1, 1], para comparar produtos da mesma categoria sob o mesmo perfil; NAO e probabilidade de satisfacao nem percentual de clientes satisfeitos.",
+    "criterios_elegibilidade": {
+      "elegivel": "ao menos uma prioridade aplicavel, cobertura sobre as prioridades APLICAVEIS >= limiar, score nao nulo e evidencia minima (n_pos+n_neg das prioridades aplicaveis acima do nivel insuficiente)",
+      "dados_insuficientes": "ha prioridade aplicavel, mas a cobertura aplicavel < limiar ou nao ha polaridade (ausencia de evidencia nunca conta como negativa)",
+      "perfil_incompativel": "nenhuma prioridade e aplicavel ao produto/categoria (aspectos nao declarados para o produto no ABSA); sem penalidade e sem ranking",
+      "aspecto_nao_aplicavel": "fora dos aspectos declarados do produto; excluido de cobertura, score e cosseno",
+      "aspecto_aplicavel_sem_polaridade": "declarado, mas sem mencoes positivo/negativo suficientes; reduz a cobertura aplicavel"
+    },
+    "validacao_evidencias": "Justificativa usa apenas evidencias validadas: trecho >= 3 tokens, nao truncado, verificavel no comentario, termo compativel presente no trecho e trecho que menciona o aspecto. Rejeitadas sao listadas com motivo e nao usadas."
+  },
+  "por_categoria": {
+    "notebook": {
+      "produto_unico": true,
+      "ranking": [],
+      "recomendacao": null,
+      "produtos_insuficientes": [
+        "acer-aspire-go-15"
+      ],
+      "produtos_perfil_incompativel": [],
+      "produtos": [
+        {
+          "produto_ref": "acer-aspire-go-15",
+          "nome": "Notebook Acer Aspire Go 15 AG15-71P-777T",
+          "categoria": "notebook",
+          "score_principal": 0.166667,
+          "cobertura_prioridades": 0.4,
+          "cobertura_prioridades_aplicaveis": 1.0,
+          "peso_total_aplicavel": 0.4,
+          "aspectos_nao_aplicaveis": [
+            "camera"
+          ],
+          "aspectos_aplicaveis_sem_polaridade": [],
+          "aspectos_aplicaveis_com_polaridade": [
+            "bateria"
+          ],
+          "similaridade_cosseno": null,
+          "cosseno_detalhe": {
+            "dimensao": 1,
+            "aspectos": [
+              "bateria"
+            ],
+            "motivo": "dimensao_comum_insuficiente_menor_que_2"
+          },
+          "nivel_evidencia": "insuficiente",
+          "niveis_evidencia_por_aspecto": {
+            "bateria": "insuficiente",
+            "camera": "nao_aplicavel"
+          },
+          "qtd_avaliacoes_consideradas": 1,
+          "qtd_evidencias_prioridades": 1,
+          "total_registros": 36,
+          "registros_com_aspectos": 9,
+          "status": "dados_insuficientes",
+          "aspectos_mascarados": [
+            "camera"
+          ],
+          "detalhe_prioridades": {
+            "bateria": {
+              "peso": 0.4,
+              "aplicavel": true,
+              "situacao": "com_polaridade",
+              "n_pos": 1,
+              "n_neg": 0,
+              "n_neutro_com_evidencia": 0,
+              "n_sem_opiniao": 0,
+              "n_indeterminado": 0,
+              "polaridade_bruta": 1.0,
+              "polaridade_ajustada": 0.166667,
+              "cobertura_aspecto": 1.0,
+              "nivel_evidencia": "insuficiente",
+              "confiabilidade_evidencia": 0.166667
+            },
+            "camera": {
+              "peso": 0.6,
+              "aplicavel": false,
+              "situacao": "nao_aplicavel",
+              "n_pos": 0,
+              "n_neg": 0,
+              "n_neutro_com_evidencia": 0,
+              "n_sem_opiniao": 0,
+              "n_indeterminado": 0,
+              "polaridade_bruta": null,
+              "polaridade_ajustada": null,
+              "cobertura_aspecto": null,
+              "nivel_evidencia": "insuficiente",
+              "confiabilidade_evidencia": 0.0
+            }
+          },
+          "aspectos_favoraveis": [
+            {
+              "aspecto": "bateria",
+              "polaridade_ajustada": 0.166667,
+              "n_pos": 1,
+              "n_neg": 0,
+              "nivel_evidencia": "insuficiente",
+              "evidencias": [
+                {
+                  "id_registro": "AV1-b682f063725cc13f",
+                  "trecho": "funcionando perfeitamente. Primeiro carregamento foi rápido",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "rápido",
+                    "funcionando",
+                    "perfeitamente"
+                  ]
+                }
+              ],
+              "evidencia_validada": true,
+              "evidencias_rejeitadas": [],
+              "qtd_evidencias_rejeitadas": 0
+            }
+          ],
+          "aspectos_desfavoraveis": [],
+          "justificativa": "Cobertura das prioridades APLICAVEIS 1.00 abaixo do limiar 0.50 (ou sem polaridade): dados insuficientes para recomendar este produto neste perfil. Aspectos nao aplicaveis (excluidos, sem penalidade): camera; aplicaveis sem polaridade: nenhum.",
+          "rank_na_categoria": null
+        }
+      ],
+      "observacao": "Categoria com um unico produto: ficha de analise, sem ranking."
+    },
+    "smartphone": {
+      "produto_unico": false,
+      "ranking": [
+        "iphone17-256",
+        "galaxy-s25-256"
+      ],
+      "recomendacao": "iphone17-256",
+      "produtos_insuficientes": [],
+      "produtos_perfil_incompativel": [],
+      "produtos": [
+        {
+          "produto_ref": "galaxy-s25-256",
+          "nome": "Samsung Galaxy S25 5G 256GB",
+          "categoria": "smartphone",
+          "score_principal": 0.744838,
+          "cobertura_prioridades": 1.0,
+          "cobertura_prioridades_aplicaveis": 1.0,
+          "peso_total_aplicavel": 1.0,
+          "aspectos_nao_aplicaveis": [],
+          "aspectos_aplicaveis_sem_polaridade": [],
+          "aspectos_aplicaveis_com_polaridade": [
+            "bateria",
+            "camera"
+          ],
+          "similaridade_cosseno": 0.999941,
+          "cosseno_detalhe": {
+            "dimensao": 2,
+            "aspectos": [
+              "bateria",
+              "camera"
+            ],
+            "motivo": null,
+            "nota": "Cosseno mede apenas a direcao (proporcao entre aspectos), nao a magnitude das polaridades; valores ~1 em vetores todos positivos sao esperados e nao significam produtos equivalentes."
+          },
+          "nivel_evidencia": "alto",
+          "niveis_evidencia_por_aspecto": {
+            "bateria": "alto",
+            "camera": "alto"
+          },
+          "qtd_avaliacoes_consideradas": 79,
+          "qtd_evidencias_prioridades": 106,
+          "total_registros": 250,
+          "registros_com_aspectos": 149,
+          "status": "elegivel",
+          "aspectos_mascarados": [],
+          "detalhe_prioridades": {
+            "bateria": {
+              "peso": 0.4,
+              "aplicavel": true,
+              "situacao": "com_polaridade",
+              "n_pos": 41,
+              "n_neg": 9,
+              "n_neutro_com_evidencia": 7,
+              "n_sem_opiniao": 19,
+              "n_indeterminado": 1,
+              "polaridade_bruta": 0.64,
+              "polaridade_ajustada": 0.581818,
+              "cobertura_aspecto": 0.74026,
+              "nivel_evidencia": "alto",
+              "confiabilidade_evidencia": 0.909091
+            },
+            "camera": {
+              "peso": 0.6,
+              "aplicavel": true,
+              "situacao": "com_polaridade",
+              "n_pos": 54,
+              "n_neg": 2,
+              "n_neutro_com_evidencia": 3,
+              "n_sem_opiniao": 23,
+              "n_indeterminado": 1,
+              "polaridade_bruta": 0.928571,
+              "polaridade_ajustada": 0.852459,
+              "cobertura_aspecto": 0.710843,
+              "nivel_evidencia": "alto",
+              "confiabilidade_evidencia": 0.918033
+            }
+          },
+          "aspectos_favoraveis": [
+            {
+              "aspecto": "bateria",
+              "polaridade_ajustada": 0.581818,
+              "n_pos": 41,
+              "n_neg": 9,
+              "nivel_evidencia": "alto",
+              "evidencias": [
+                {
+                  "id_registro": "AV1-cb1e9bb4f1df8d19",
+                  "trecho": "rápido e com ótima autonomia",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "rápido",
+                    "ótima",
+                    "gosto",
+                    "melhor",
+                    "autonomia",
+                    "autonomia"
+                  ]
+                },
+                {
+                  "id_registro": "AV1-770926c3850a9828",
+                  "trecho": "esquentou bastante e a bateria acabava rápido",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "carrega rápido",
+                    "nada a reclamar",
+                    "rápido",
+                    "esquentou"
+                  ]
+                }
+              ],
+              "evidencia_validada": true,
+              "evidencias_rejeitadas": [
+                {
+                  "id_registro": "AV1-1b796a01b047ef21",
+                  "trecho": "duração satisfatória",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "satisfatória"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-01f842b1ec39a89c",
+                  "trecho": "bateria dura",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "bateria dura"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-6d868557cc5b60cc",
+                  "trecho": "bateria dura",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "bateria dura",
+                    "rápida",
+                    "gostei"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                }
+              ],
+              "qtd_evidencias_rejeitadas": 13
+            },
+            {
+              "aspecto": "camera",
+              "polaridade_ajustada": 0.852459,
+              "n_pos": 54,
+              "n_neg": 2,
+              "nivel_evidencia": "alto",
+              "evidencias": [
+                {
+                  "id_registro": "AV1-55118c358cf276d5",
+                  "trecho": "rápido e tem uma ótima câmera",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "rápido",
+                    "ótima",
+                    "surpreendeu",
+                    "bons",
+                    "boa"
+                  ]
+                },
+                {
+                  "id_registro": "AV1-78c7cbe8c6a095e4",
+                  "trecho": "leve, câmeras excelentes",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "ótima qualidade",
+                    "amo",
+                    "leve",
+                    "incrível",
+                    "excelentes"
+                  ]
+                }
+              ],
+              "evidencia_validada": true,
+              "evidencias_rejeitadas": [
+                {
+                  "id_registro": "AV1-d6ec5e25dc86f2bc",
+                  "trecho": "câmeras incríveis",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "apaixonada",
+                    "incríveis",
+                    "top"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-3e82cb928a613ab7",
+                  "trecho": "câmera maravilhosa",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "maravilhosa"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-8da2510f71384f1a",
+                  "trecho": "câmera SENSACIONAL",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "gostei",
+                    "SENSACIONAL",
+                    "nem se fala do zoom"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                }
+              ],
+              "qtd_evidencias_rejeitadas": 16
+            }
+          ],
+          "aspectos_desfavoraveis": [],
+          "justificativa": "Score 0.745 (pontuacao relativa do metodo: media ponderada das polaridades ajustadas das prioridades aplicaveis, k=5; NAO e probabilidade de satisfacao) com cobertura aplicavel 1.00; aspectos favoraveis: bateria, camera; desfavoraveis: nenhum aspecto prioritario negativo; nivel de evidencia das prioridades: alto (106 mencoes com polaridade).",
+          "rank_na_categoria": 2
+        },
+        {
+          "produto_ref": "iphone17-256",
+          "nome": "Apple iPhone 17 256GB",
+          "categoria": "smartphone",
+          "score_principal": 0.917876,
+          "cobertura_prioridades": 1.0,
+          "cobertura_prioridades_aplicaveis": 1.0,
+          "peso_total_aplicavel": 1.0,
+          "aspectos_nao_aplicaveis": [],
+          "aspectos_aplicaveis_sem_polaridade": [],
+          "aspectos_aplicaveis_com_polaridade": [
+            "bateria",
+            "camera"
+          ],
+          "similaridade_cosseno": 0.985855,
+          "cosseno_detalhe": {
+            "dimensao": 2,
+            "aspectos": [
+              "bateria",
+              "camera"
+            ],
+            "motivo": null,
+            "nota": "Cosseno mede apenas a direcao (proporcao entre aspectos), nao a magnitude das polaridades; valores ~1 em vetores todos positivos sao esperados e nao significam produtos equivalentes."
+          },
+          "nivel_evidencia": "alto",
+          "niveis_evidencia_por_aspecto": {
+            "bateria": "alto",
+            "camera": "alto"
+          },
+          "qtd_avaliacoes_consideradas": 125,
+          "qtd_evidencias_prioridades": 151,
+          "total_registros": 415,
+          "registros_com_aspectos": 235,
+          "status": "elegivel",
+          "aspectos_mascarados": [],
+          "detalhe_prioridades": {
+            "bateria": {
+              "peso": 0.4,
+              "aplicavel": true,
+              "situacao": "com_polaridade",
+              "n_pos": 72,
+              "n_neg": 2,
+              "n_neutro_com_evidencia": 2,
+              "n_sem_opiniao": 27,
+              "n_indeterminado": 0,
+              "polaridade_bruta": 0.945946,
+              "polaridade_ajustada": 0.886076,
+              "cobertura_aspecto": 0.737864,
+              "nivel_evidencia": "alto",
+              "confiabilidade_evidencia": 0.936709
+            },
+            "camera": {
+              "peso": 0.6,
+              "aplicavel": true,
+              "situacao": "com_polaridade",
+              "n_pos": 77,
+              "n_neg": 0,
+              "n_neutro_com_evidencia": 2,
+              "n_sem_opiniao": 29,
+              "n_indeterminado": 1,
+              "polaridade_bruta": 1.0,
+              "polaridade_ajustada": 0.939024,
+              "cobertura_aspecto": 0.724771,
+              "nivel_evidencia": "alto",
+              "confiabilidade_evidencia": 0.939024
+            }
+          },
+          "aspectos_favoraveis": [
+            {
+              "aspecto": "bateria",
+              "polaridade_ajustada": 0.886076,
+              "n_pos": 72,
+              "n_neg": 2,
+              "nivel_evidencia": "alto",
+              "evidencias": [
+                {
+                  "id_registro": "AV1-8c4ad8a0523c12bf",
+                  "trecho": "original é é a segunda vez que compro bom dura bastante amei",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "dura bastante",
+                    "amei",
+                    "bom",
+                    "original"
+                  ]
+                },
+                {
+                  "id_registro": "AV1-af18ee50a31c434e",
+                  "trecho": "dura bastante.\nEu amei demais kk perfeito",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "perfeito",
+                    "bateria dura",
+                    "amei",
+                    "boa"
+                  ]
+                }
+              ],
+              "evidencia_validada": true,
+              "evidencias_rejeitadas": [
+                {
+                  "id_registro": "AV1-98367138068f7053",
+                  "trecho": "dura.\nImpecável",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "qualidade absurda",
+                    "Impecável"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-9b0839e99cdd3b86",
+                  "trecho": "rápido comprei ontem à noite meio-dia já entregaram produto original super recomendo",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "recomendo",
+                    "rápido",
+                    "maravilhoso",
+                    "original"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_nao_menciona_o_aspecto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-9d2ae85070d510f6",
+                  "trecho": "bateria excelente",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "excelente"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                }
+              ],
+              "qtd_evidencias_rejeitadas": 31
+            },
+            {
+              "aspecto": "camera",
+              "polaridade_ajustada": 0.939024,
+              "n_pos": 77,
+              "n_neg": 0,
+              "nivel_evidencia": "alto",
+              "evidencias": [
+                {
+                  "id_registro": "AV1-27726f3a25a0b80f",
+                  "trecho": "Câmera boa, pegada boa",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "maravilhoso",
+                    "bom",
+                    "boa",
+                    "boa",
+                    "boas"
+                  ]
+                },
+                {
+                  "id_registro": "AV1-8cea3cd9fa2d2976",
+                  "trecho": "ótimas câmeras e de boa durabilidade. Recomendo",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "Recomendo",
+                    "ótimas",
+                    "boa",
+                    "durabilidade"
+                  ]
+                }
+              ],
+              "evidencia_validada": true,
+              "evidencias_rejeitadas": [
+                {
+                  "id_registro": "AV1-f8ffc31cc7f325f3",
+                  "trecho": "vídeos perfeitos",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "perfeitos"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-a54775f549b475fd",
+                  "trecho": "ótima câmera",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "ótima"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-e9e16c955cc3bb75",
+                  "trecho": "câmeras excelentes",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "excelentes"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                }
+              ],
+              "qtd_evidencias_rejeitadas": 27
+            }
+          ],
+          "aspectos_desfavoraveis": [],
+          "justificativa": "Score 0.918 (pontuacao relativa do metodo: media ponderada das polaridades ajustadas das prioridades aplicaveis, k=5; NAO e probabilidade de satisfacao) com cobertura aplicavel 1.00; aspectos favoraveis: bateria, camera; desfavoraveis: nenhum aspecto prioritario negativo; nivel de evidencia das prioridades: alto (151 mencoes com polaridade).",
+          "rank_na_categoria": 1
+        }
+      ],
+      "observacao": "Ranking somente entre elegiveis (cobertura aplicavel >= limiar e score nao nulo); insuficientes nao sao os piores produtos e perfis incompativeis nao sao penalizados."
+    },
+    "fone_de_ouvido": {
+      "produto_unico": true,
+      "ranking": [],
+      "recomendacao": null,
+      "produtos_insuficientes": [],
+      "produtos_perfil_incompativel": [],
+      "produtos": [
+        {
+          "produto_ref": "jbl-tune-730bt",
+          "nome": "JBL Tune 730BT",
+          "categoria": "fone_de_ouvido",
+          "score_principal": 0.875,
+          "cobertura_prioridades": 0.4,
+          "cobertura_prioridades_aplicaveis": 1.0,
+          "peso_total_aplicavel": 0.4,
+          "aspectos_nao_aplicaveis": [
+            "camera"
+          ],
+          "aspectos_aplicaveis_sem_polaridade": [],
+          "aspectos_aplicaveis_com_polaridade": [
+            "bateria"
+          ],
+          "similaridade_cosseno": null,
+          "cosseno_detalhe": {
+            "dimensao": 1,
+            "aspectos": [
+              "bateria"
+            ],
+            "motivo": "dimensao_comum_insuficiente_menor_que_2"
+          },
+          "nivel_evidencia": "alto",
+          "niveis_evidencia_por_aspecto": {
+            "bateria": "alto",
+            "camera": "nao_aplicavel"
+          },
+          "qtd_avaliacoes_consideradas": 35,
+          "qtd_evidencias_prioridades": 35,
+          "total_registros": 370,
+          "registros_com_aspectos": 267,
+          "status": "elegivel",
+          "aspectos_mascarados": [
+            "camera"
+          ],
+          "detalhe_prioridades": {
+            "bateria": {
+              "peso": 0.4,
+              "aplicavel": true,
+              "situacao": "com_polaridade",
+              "n_pos": 35,
+              "n_neg": 0,
+              "n_neutro_com_evidencia": 3,
+              "n_sem_opiniao": 9,
+              "n_indeterminado": 0,
+              "polaridade_bruta": 1.0,
+              "polaridade_ajustada": 0.875,
+              "cobertura_aspecto": 0.808511,
+              "nivel_evidencia": "alto",
+              "confiabilidade_evidencia": 0.875
+            },
+            "camera": {
+              "peso": 0.6,
+              "aplicavel": false,
+              "situacao": "nao_aplicavel",
+              "n_pos": 0,
+              "n_neg": 0,
+              "n_neutro_com_evidencia": 0,
+              "n_sem_opiniao": 0,
+              "n_indeterminado": 0,
+              "polaridade_bruta": null,
+              "polaridade_ajustada": null,
+              "cobertura_aspecto": null,
+              "nivel_evidencia": "insuficiente",
+              "confiabilidade_evidencia": 0.0
+            }
+          },
+          "aspectos_favoraveis": [
+            {
+              "aspecto": "bateria",
+              "polaridade_ajustada": 0.875,
+              "n_pos": 35,
+              "n_neg": 0,
+              "nivel_evidencia": "alto",
+              "evidencias": [
+                {
+                  "id_registro": "AV1-b6e737709f131903",
+                  "trecho": "Excelente fone alta qualidade e durabilidade da bateria top",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "alta qualidade",
+                    "durabilidade",
+                    "top",
+                    "Excelente"
+                  ]
+                },
+                {
+                  "id_registro": "AV1-858f831916fca555",
+                  "trecho": "dura bastante, satisfeito vale a pena",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "vale a pena",
+                    "bateria dura",
+                    "satisfeito",
+                    "delay"
+                  ]
+                }
+              ],
+              "evidencia_validada": true,
+              "evidencias_rejeitadas": [
+                {
+                  "id_registro": "AV1-5b991a0d6d769b20",
+                  "trecho": "bateria dura",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "bateria dura"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-d2115c1a4c99d1b4",
+                  "trecho": "bateria dura",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "bateria dura"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                },
+                {
+                  "id_registro": "AV1-a6a84b805bd3c111",
+                  "trecho": "bateria dura",
+                  "sentimento": "positivo",
+                  "termos_evidencia": [
+                    "bateria dura"
+                  ],
+                  "motivos_rejeicao": [
+                    "trecho_curto_sem_contexto"
+                  ],
+                  "utilizada_como_justificativa": false
+                }
+              ],
+              "qtd_evidencias_rejeitadas": 7
+            }
+          ],
+          "aspectos_desfavoraveis": [],
+          "justificativa": "Score 0.875 (pontuacao relativa do metodo: media ponderada das polaridades ajustadas das prioridades aplicaveis, k=5; NAO e probabilidade de satisfacao) com cobertura aplicavel 1.00; aspectos favoraveis: bateria; desfavoraveis: nenhum aspecto prioritario negativo; nivel de evidencia das prioridades: alto (35 mencoes com polaridade).",
+          "rank_na_categoria": null
+        }
+      ],
+      "observacao": "Categoria com um unico produto: ficha de analise, sem ranking."
+    }
+  },
+  "agregacao_por_produto": {
+    "acer-aspire-go-15": {
+      "armazenamento": {
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 1,
+        "n_evidencias_polaridade": 0,
+        "polaridade_bruta": null,
+        "polaridade_ajustada": null,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.0
+      },
+      "bateria": {
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 1,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.166667,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "conectividade": {
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 0,
+        "n_evidencias_polaridade": 0,
+        "polaridade_bruta": null,
+        "polaridade_ajustada": null,
+        "cobertura_aspecto": null,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.0
+      },
+      "construcao": {
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 1,
+        "n_indeterminado": 0,
+        "total_mencoes": 2,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.166667,
+        "cobertura_aspecto": 0.5,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "desempenho": {
+        "n_pos": 2,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 3,
+        "n_indeterminado": 0,
+        "total_mencoes": 5,
+        "n_evidencias_polaridade": 2,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.285714,
+        "cobertura_aspecto": 0.4,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.285714
+      },
+      "preco": {
+        "n_pos": 1,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 3,
+        "n_evidencias_polaridade": 2,
+        "polaridade_bruta": 0.0,
+        "polaridade_ajustada": 0.0,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.285714
+      },
+      "ram": {
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 0,
+        "n_evidencias_polaridade": 0,
+        "polaridade_bruta": null,
+        "polaridade_ajustada": null,
+        "cobertura_aspecto": null,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.0
+      },
+      "teclado": {
+        "n_pos": 0,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 1,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": -1.0,
+        "polaridade_ajustada": -0.166667,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "tela": {
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 1,
+        "n_indeterminado": 0,
+        "total_mencoes": 2,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.166667,
+        "cobertura_aspecto": 0.5,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "temperatura": {
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 0,
+        "n_evidencias_polaridade": 0,
+        "polaridade_bruta": null,
+        "polaridade_ajustada": null,
+        "cobertura_aspecto": null,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.0
+      },
+      "touchpad": {
+        "n_pos": 0,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 0,
+        "n_evidencias_polaridade": 0,
+        "polaridade_bruta": null,
+        "polaridade_ajustada": null,
+        "cobertura_aspecto": null,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.0
+      }
+    },
+    "galaxy-s25-256": {
+      "aquecimento": {
+        "n_pos": 1,
+        "n_neg": 6,
+        "n_neutro_com_evidencia": 4,
+        "n_sem_opiniao": 5,
+        "n_indeterminado": 0,
+        "total_mencoes": 16,
+        "n_evidencias_polaridade": 7,
+        "polaridade_bruta": -0.714286,
+        "polaridade_ajustada": -0.416667,
+        "cobertura_aspecto": 0.6875,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.583333
+      },
+      "armazenamento": {
+        "n_pos": 5,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 5,
+        "n_indeterminado": 0,
+        "total_mencoes": 10,
+        "n_evidencias_polaridade": 5,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.5,
+        "cobertura_aspecto": 0.5,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.5
+      },
+      "audio": {
+        "n_pos": 3,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 1,
+        "n_indeterminado": 0,
+        "total_mencoes": 5,
+        "n_evidencias_polaridade": 4,
+        "polaridade_bruta": 0.5,
+        "polaridade_ajustada": 0.222222,
+        "cobertura_aspecto": 0.8,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.444444
+      },
+      "bateria": {
+        "n_pos": 41,
+        "n_neg": 9,
+        "n_neutro_com_evidencia": 7,
+        "n_sem_opiniao": 19,
+        "n_indeterminado": 1,
+        "total_mencoes": 77,
+        "n_evidencias_polaridade": 50,
+        "polaridade_bruta": 0.64,
+        "polaridade_ajustada": 0.581818,
+        "cobertura_aspecto": 0.74026,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.909091
+      },
+      "camera": {
+        "n_pos": 54,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 3,
+        "n_sem_opiniao": 23,
+        "n_indeterminado": 1,
+        "total_mencoes": 83,
+        "n_evidencias_polaridade": 56,
+        "polaridade_bruta": 0.928571,
+        "polaridade_ajustada": 0.852459,
+        "cobertura_aspecto": 0.710843,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.918033
+      },
+      "conectividade": {
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 2,
+        "n_sem_opiniao": 5,
+        "n_indeterminado": 0,
+        "total_mencoes": 8,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.166667,
+        "cobertura_aspecto": 0.375,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "construcao": {
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 5,
+        "n_indeterminado": 0,
+        "total_mencoes": 11,
+        "n_evidencias_polaridade": 6,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.545455,
+        "cobertura_aspecto": 0.545455,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.545455
+      },
+      "desempenho": {
+        "n_pos": 27,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 12,
+        "n_indeterminado": 0,
+        "total_mencoes": 39,
+        "n_evidencias_polaridade": 27,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.84375,
+        "cobertura_aspecto": 0.692308,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.84375
+      },
+      "design": {
+        "n_pos": 58,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 6,
+        "n_indeterminado": 0,
+        "total_mencoes": 66,
+        "n_evidencias_polaridade": 59,
+        "polaridade_bruta": 0.966102,
+        "polaridade_ajustada": 0.890625,
+        "cobertura_aspecto": 0.909091,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.921875
+      },
+      "preco": {
+        "n_pos": 20,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 6,
+        "n_indeterminado": 0,
+        "total_mencoes": 28,
+        "n_evidencias_polaridade": 21,
+        "polaridade_bruta": 0.904762,
+        "polaridade_ajustada": 0.730769,
+        "cobertura_aspecto": 0.785714,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.807692
+      },
+      "sistema": {
+        "n_pos": 9,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 3,
+        "n_indeterminado": 1,
+        "total_mencoes": 14,
+        "n_evidencias_polaridade": 9,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.642857,
+        "cobertura_aspecto": 0.714286,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.642857
+      },
+      "tela": {
+        "n_pos": 18,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 5,
+        "n_sem_opiniao": 16,
+        "n_indeterminado": 1,
+        "total_mencoes": 41,
+        "n_evidencias_polaridade": 19,
+        "polaridade_bruta": 0.894737,
+        "polaridade_ajustada": 0.708333,
+        "cobertura_aspecto": 0.585366,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.791667
+      }
+    },
+    "iphone17-256": {
+      "aquecimento": {
+        "n_pos": 0,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 1,
+        "n_indeterminado": 0,
+        "total_mencoes": 3,
+        "n_evidencias_polaridade": 2,
+        "polaridade_bruta": -1.0,
+        "polaridade_ajustada": -0.285714,
+        "cobertura_aspecto": 0.666667,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.285714
+      },
+      "armazenamento": {
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 3,
+        "n_indeterminado": 0,
+        "total_mencoes": 9,
+        "n_evidencias_polaridade": 6,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.545455,
+        "cobertura_aspecto": 0.666667,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.545455
+      },
+      "audio": {
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 2,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.166667,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "bateria": {
+        "n_pos": 72,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 2,
+        "n_sem_opiniao": 27,
+        "n_indeterminado": 0,
+        "total_mencoes": 103,
+        "n_evidencias_polaridade": 74,
+        "polaridade_bruta": 0.945946,
+        "polaridade_ajustada": 0.886076,
+        "cobertura_aspecto": 0.737864,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.936709
+      },
+      "camera": {
+        "n_pos": 77,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 2,
+        "n_sem_opiniao": 29,
+        "n_indeterminado": 1,
+        "total_mencoes": 109,
+        "n_evidencias_polaridade": 77,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.939024,
+        "cobertura_aspecto": 0.724771,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.939024
+      },
+      "conectividade": {
+        "n_pos": 1,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 2,
+        "n_indeterminado": 0,
+        "total_mencoes": 3,
+        "n_evidencias_polaridade": 1,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.166667,
+        "cobertura_aspecto": 0.333333,
+        "nivel_evidencia": "insuficiente",
+        "confiabilidade_evidencia": 0.166667
+      },
+      "construcao": {
+        "n_pos": 8,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 3,
+        "n_sem_opiniao": 2,
+        "n_indeterminado": 1,
+        "total_mencoes": 15,
+        "n_evidencias_polaridade": 9,
+        "polaridade_bruta": 0.777778,
+        "polaridade_ajustada": 0.5,
+        "cobertura_aspecto": 0.8,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.642857
+      },
+      "desempenho": {
+        "n_pos": 13,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 6,
+        "n_indeterminado": 0,
+        "total_mencoes": 20,
+        "n_evidencias_polaridade": 13,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.722222,
+        "cobertura_aspecto": 0.7,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.722222
+      },
+      "design": {
+        "n_pos": 114,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 2,
+        "n_sem_opiniao": 24,
+        "n_indeterminado": 0,
+        "total_mencoes": 140,
+        "n_evidencias_polaridade": 114,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.957983,
+        "cobertura_aspecto": 0.828571,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.957983
+      },
+      "preco": {
+        "n_pos": 26,
+        "n_neg": 1,
+        "n_neutro_com_evidencia": 2,
+        "n_sem_opiniao": 6,
+        "n_indeterminado": 0,
+        "total_mencoes": 35,
+        "n_evidencias_polaridade": 27,
+        "polaridade_bruta": 0.925926,
+        "polaridade_ajustada": 0.78125,
+        "cobertura_aspecto": 0.828571,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.84375
+      },
+      "sistema": {
+        "n_pos": 11,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 8,
+        "n_indeterminado": 0,
+        "total_mencoes": 22,
+        "n_evidencias_polaridade": 13,
+        "polaridade_bruta": 0.692308,
+        "polaridade_ajustada": 0.5,
+        "cobertura_aspecto": 0.636364,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.722222
+      },
+      "tela": {
+        "n_pos": 57,
+        "n_neg": 3,
+        "n_neutro_com_evidencia": 5,
+        "n_sem_opiniao": 37,
+        "n_indeterminado": 0,
+        "total_mencoes": 102,
+        "n_evidencias_polaridade": 60,
+        "polaridade_bruta": 0.9,
+        "polaridade_ajustada": 0.830769,
+        "cobertura_aspecto": 0.637255,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.923077
+      }
+    },
+    "jbl-tune-730bt": {
+      "bateria": {
+        "n_pos": 35,
+        "n_neg": 0,
+        "n_neutro_com_evidencia": 3,
+        "n_sem_opiniao": 9,
+        "n_indeterminado": 0,
+        "total_mencoes": 47,
+        "n_evidencias_polaridade": 35,
+        "polaridade_bruta": 1.0,
+        "polaridade_ajustada": 0.875,
+        "cobertura_aspecto": 0.808511,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.875
+      },
+      "conectividade": {
+        "n_pos": 3,
+        "n_neg": 3,
+        "n_neutro_com_evidencia": 2,
+        "n_sem_opiniao": 5,
+        "n_indeterminado": 0,
+        "total_mencoes": 13,
+        "n_evidencias_polaridade": 6,
+        "polaridade_bruta": 0.0,
+        "polaridade_ajustada": 0.0,
+        "cobertura_aspecto": 0.615385,
+        "nivel_evidencia": "baixo",
+        "confiabilidade_evidencia": 0.545455
+      },
+      "conforto": {
+        "n_pos": 113,
+        "n_neg": 3,
+        "n_neutro_com_evidencia": 5,
+        "n_sem_opiniao": 8,
+        "n_indeterminado": 0,
+        "total_mencoes": 129,
+        "n_evidencias_polaridade": 116,
+        "polaridade_bruta": 0.948276,
+        "polaridade_ajustada": 0.909091,
+        "cobertura_aspecto": 0.937984,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.958678
+      },
+      "construcao": {
+        "n_pos": 33,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 3,
+        "n_sem_opiniao": 15,
+        "n_indeterminado": 0,
+        "total_mencoes": 53,
+        "n_evidencias_polaridade": 35,
+        "polaridade_bruta": 0.885714,
+        "polaridade_ajustada": 0.775,
+        "cobertura_aspecto": 0.716981,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.875
+      },
+      "design": {
+        "n_pos": 8,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 1,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 11,
+        "n_evidencias_polaridade": 10,
+        "polaridade_bruta": 0.6,
+        "polaridade_ajustada": 0.4,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.666667
+      },
+      "isolamento": {
+        "n_pos": 48,
+        "n_neg": 9,
+        "n_neutro_com_evidencia": 29,
+        "n_sem_opiniao": 14,
+        "n_indeterminado": 0,
+        "total_mencoes": 100,
+        "n_evidencias_polaridade": 57,
+        "polaridade_bruta": 0.684211,
+        "polaridade_ajustada": 0.629032,
+        "cobertura_aspecto": 0.86,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.919355
+      },
+      "microfone": {
+        "n_pos": 6,
+        "n_neg": 4,
+        "n_neutro_com_evidencia": 0,
+        "n_sem_opiniao": 0,
+        "n_indeterminado": 0,
+        "total_mencoes": 10,
+        "n_evidencias_polaridade": 10,
+        "polaridade_bruta": 0.2,
+        "polaridade_ajustada": 0.133333,
+        "cobertura_aspecto": 1.0,
+        "nivel_evidencia": "medio",
+        "confiabilidade_evidencia": 0.666667
+      },
+      "preco": {
+        "n_pos": 28,
+        "n_neg": 2,
+        "n_neutro_com_evidencia": 3,
+        "n_sem_opiniao": 4,
+        "n_indeterminado": 0,
+        "total_mencoes": 37,
+        "n_evidencias_polaridade": 30,
+        "polaridade_bruta": 0.866667,
+        "polaridade_ajustada": 0.742857,
+        "cobertura_aspecto": 0.891892,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.857143
+      },
+      "qualidade_som": {
+        "n_pos": 122,
+        "n_neg": 8,
+        "n_neutro_com_evidencia": 6,
+        "n_sem_opiniao": 37,
+        "n_indeterminado": 0,
+        "total_mencoes": 173,
+        "n_evidencias_polaridade": 130,
+        "polaridade_bruta": 0.876923,
+        "polaridade_ajustada": 0.844444,
+        "cobertura_aspecto": 0.786127,
+        "nivel_evidencia": "alto",
+        "confiabilidade_evidencia": 0.962963
+      }
+    }
+  },
+  "limitacoes": [
+    "Score depende do perfil declarado; sem perfil nao ha recomendacao.",
+    "O score e uma pontuacao relativa do metodo em [-1, 1], nao uma probabilidade de satisfacao.",
+    "Cosseno e complementar/desempate; NAO substitui o score principal e nao mede magnitude (vetores positivos proporcionais dao ~1.0).",
+    "Cosseno exige >= 2 dimensoes comuns na categoria; abaixo disso e null, nao 1.0.",
+    "Polaridade de aspecto com poucas mencoes e encolhida (k=5) e tem nivel de evidencia baixo/insuficiente.",
+    "Mencoes sem opiniao ou indeterminadas nao contam como negativas nem como neutras com evidencia; ausencia de evidencia resulta em polaridade null, nunca negativa.",
+    "Citacoes sao trechos do ABSA (Etapa 4); nao foram reescritas. Apenas evidencias validadas sustentam justificativas; as demais sao sinalizadas com o motivo da rejeicao.",
+    "Aspectos nao aplicaveis a um produto (nao declarados no ABSA) sao excluidos sem penalidade; aspectos aplicaveis sem polaridade reduzem a cobertura aplicavel.",
+    "Smartphones sao a unica categoria com mais de um produto na base atual."
+  ],
+  "gerado_em": "2026-12-15T13:09:22-03:00",
+  "versao_modulo": "1.1.0",
+  "base_origem": "dados/dados_tratados/base_absa.json",
+  "hash_base_origem": "4eb9a9084024deddc60e7aad3e162dd6333203f1710571778347efb9d93c78a3"
+}
