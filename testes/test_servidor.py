@@ -224,8 +224,8 @@ class TestServidorPlataforma(unittest.TestCase):
                       'value="texto_vazio"', 'value="nao_identificado"'):
             self.assertIn(opcao, html)
         js = (RAIZ / "assets" / "js" / "base-dados.js").read_text(encoding="utf-8")
-        self.assertIn("/api/avaliacoes", js)
-        self.assertIn("/api/produtos", js)
+        self.assertIn("DadosPublicos.getAvaliacoes", js)
+        self.assertIn("DadosPublicos.getProdutos", js)
         self.assertIn("AbortController", js)          # cancela resposta antiga
         self.assertIn("estado.token", js)             # ignora resposta fora de ordem
         self.assertIn("Nenhum resultado encontrado", js)
@@ -249,8 +249,8 @@ class TestServidorPlataforma(unittest.TestCase):
             with self.subTest(marcador=marcador):
                 self.assertIn(marcador, html)
         js = (RAIZ / "assets" / "js" / "integracao.js").read_text(encoding="utf-8")
-        self.assertIn("/api/relatorio/integracao", js)
-        self.assertIn("/api/produtos", js)
+        self.assertIn("DadosPublicos.getRelatorio", js)
+        self.assertIn("DadosPublicos.getProdutos", js)
         self.assertIn("textContent", js)
         self.assertNotIn("innerHTML", js)
         status, _tipo, _corpo = self._pedir("/assets/js/integracao.js")
@@ -277,9 +277,9 @@ class TestServidorPlataforma(unittest.TestCase):
             with self.subTest(marcador=marcador):
                 self.assertIn(marcador, html)
         js = (RAIZ / "assets" / "js" / "qualidade.js").read_text(encoding="utf-8")
-        self.assertIn("/api/relatorio/qualidade", js)
-        self.assertIn("/api/avaliacoes", js)
-        self.assertIn("/api/produtos", js)
+        self.assertIn("DadosPublicos.getRelatorio", js)
+        self.assertIn("DadosPublicos.getAvaliacoes", js)
+        self.assertIn("DadosPublicos.getProdutos", js)
         self.assertIn("AbortController", js)
         self.assertIn("textContent", js)
         self.assertNotIn("innerHTML", js)
@@ -323,8 +323,8 @@ class TestServidorPlataforma(unittest.TestCase):
             with self.subTest(marcador=marcador):
                 self.assertIn(marcador, html)
         js = (RAIZ / "assets" / "js" / "absa.js").read_text(encoding="utf-8")
-        for endpoint in ("/api/relatorio/absa", "/api/produtos",
-                         "/api/mencoes-absa"):
+        for endpoint in ("DadosPublicos.getRelatorio", "DadosPublicos.getProdutos",
+                         "DadosPublicos.getMencoesAbsa"):
             self.assertIn(endpoint, js)
         self.assertIn("AbortController", js)
         self.assertIn("textContent", js)
@@ -376,8 +376,8 @@ class TestServidorPlataforma(unittest.TestCase):
             with self.subTest(marcador=marcador):
                 self.assertIn(marcador, html)
         js = (RAIZ / "assets" / "js" / "sentimentos.js").read_text(encoding="utf-8")
-        for endpoint in ("/api/relatorio/sentimentos", "/api/avaliacoes",
-                         "/api/produtos"):
+        for endpoint in ("DadosPublicos.getRelatorio", "DadosPublicos.getAvaliacoes",
+                         "DadosPublicos.getProdutos"):
             self.assertIn(endpoint, js)
         self.assertIn("AbortController", js)
         self.assertIn("textContent", js)
@@ -430,8 +430,8 @@ class TestServidorPlataforma(unittest.TestCase):
             with self.subTest(marcador=marcador):
                 self.assertIn(marcador, html)
         js = (RAIZ / "assets" / "js" / "recomendacao.js").read_text(encoding="utf-8")
-        self.assertIn("/api/recomendador", js)
-        self.assertIn("/api/relatorio/absa", js)
+        self.assertIn("DadosPublicos.recomendar", js)
+        self.assertIn("DadosPublicos.getRelatorio", js)
         self.assertIn("AbortController", js)
         self.assertIn("textContent", js)
         self.assertNotIn("innerHTML", js)
@@ -539,7 +539,7 @@ class TestServidorPlataforma(unittest.TestCase):
         for fixo in ("1.071", "1071", "763", "308"):
             self.assertNotIn(fixo, texto_painel)
             self.assertNotIn(fixo, dashboard_js)
-        self.assertIn("/api/resumo", dashboard_js)
+        self.assertIn("DadosPublicos.getResumo", dashboard_js)
         self.assertNotIn("innerHTML", dashboard_js)
         graficos_js = (RAIZ / "assets" / "js" / "graficos.js").read_text(
             encoding="utf-8")

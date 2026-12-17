@@ -1,4 +1,4 @@
-/* LIAA — base-dados.js (R4): explorador de avaliações via GET /api/avaliacoes.
+/* LIAA — base-dados.js (R4): explorador de avaliações via DadosPublicos.getAvaliacoes.
    Renderização exclusivamente com textContent/createElement (os comentários
    são dados não confiáveis). Respostas antigas são ignoradas via token de
    requisição + AbortController ao trocar filtros/página rapidamente. */
@@ -160,11 +160,7 @@
     $('resultados-info').textContent = 'Carregando avaliações…';
     var opcoes = { headers: { Accept: 'application/json' } };
     if (estado.controlador) opcoes.signal = estado.controlador.signal;
-    fetch('/api/avaliacoes?' + parametrosAtuais().toString(), opcoes)
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getAvaliacoes(parametrosAtuais())
       .then(function (dados) {
         if (token !== estado.token) return;  // resposta antiga: ignorar
         renderizar(dados);
@@ -172,7 +168,7 @@
       .catch(function (erro) {
         if (token !== estado.token || (erro && erro.name === 'AbortError')) return;
         limparCorpoTabela('Erro ao carregar os resultados.');
-        mostrarErro('Não foi possível carregar as avaliações da API (/api/avaliacoes). Verifique se o servidor local está em execução (python -X utf8 servidor.py).');
+        mostrarErro('Não foi possível carregar as avaliações exportadas (assets/data/avaliacoes.json).');
       });
   }
 
@@ -183,11 +179,7 @@
   }
 
   function popularProdutos() {
-    fetch('/api/produtos', { headers: { Accept: 'application/json' } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getProdutos()
       .then(function (dados) {
         var seletor = $('filtro-produto');
         (dados.itens || []).forEach(function (produto) {

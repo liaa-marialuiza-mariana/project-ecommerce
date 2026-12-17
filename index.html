@@ -121,15 +121,17 @@
     </section>
 
 
-    <!-- PAINEL GERAL (R3): indicadores reais via /api/resumo -->
+    <!-- PAINEL GERAL (R3): indicadores reais dos dados públicos JSON (assets/data/resumo.json) -->
     <section class="sec" id="painel-geral" aria-labelledby="painel-titulo">
       <div class="wrap">
         <div class="sec-head">
           <span class="section-kicker">Resultados reais</span>
           <h2 id="painel-titulo">O projeto em números</h2>
-          <p>Indicadores calculados em tempo real a partir dos relatórios do processamento
-            (<code>/api/resumo</code>). Se o servidor local não estiver em execução, nenhum
-            valor é inventado — a área mostra apenas o aviso correspondente.</p>
+          <p>Indicadores reais exportados do processamento para os dados públicos JSON
+            (<code>assets/data/resumo.json</code>), carregados diretamente pelo navegador —
+            a página funciona no GitHub Pages, sem servidor Python local. Se os dados não
+            puderem ser carregados, nenhum valor é inventado — a área mostra apenas o
+            aviso correspondente.</p>
         </div>
 
         <div class="alerta" id="dashboard-erro" role="alert" hidden>
@@ -457,6 +459,7 @@
 
   <script src="assets/js/index.js"></script>
   <script src="assets/js/graficos.js"></script>
+  <script src="assets/js/dados-publicos.js"></script>
   <script src="assets/js/dashboard.js"></script>
   <script src="assets/js/plataforma.js"></script>
 </body>

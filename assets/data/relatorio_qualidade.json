@@ -1,0 +1,438 @@
+{
+ "_meta": {
+  "arquivo": "relatorio_qualidade.json",
+  "fonte": "processamento/exportar_dados_publicos.py (projeções de servidor.py / recomendador/recomendacao.py)",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1",
+  "total_registros": null
+ },
+ "dados": {
+  "schema_version": 1,
+  "etapa": "2_limpeza",
+  "gerado_em": "2026-12-15T04:18:43-03:00",
+  "limiares": {
+   "muito_curto": {
+    "palavras_menor_que": 3,
+    "letras_menor_que": 12
+   },
+   "potencialmente_util": {
+    "palavras_minimo": 8,
+    "letras_minimo": 40
+   },
+   "duplicata_texto_minimo": 5
+  },
+  "totais": {
+   "avaliacoes_processadas": 1071,
+   "com_texto": 993,
+   "sem_texto": 78,
+   "comentarios_vazios": 78,
+   "comentarios_curtos": 64,
+   "comentarios_com_artefatos": 0,
+   "comentarios_somente_emojis": 2,
+   "comentarios_validos": 204,
+   "comentarios_potencialmente_uteis": 723,
+   "aptos_para_analise": 927,
+   "avaliacoes_com_emoji": 44,
+   "avaliacoes_com_artefatos_removidos": 14,
+   "possiveis_duplicatas": 37,
+   "duplicatas_excedentes": 23
+  },
+  "por_plataforma": {
+   "amazon": 308,
+   "mercadolivre": 763
+  },
+  "por_produto": {
+   "iphone17-256": 415,
+   "galaxy-s25-256": 250,
+   "jbl-tune-730bt": 370,
+   "acer-aspire-go-15": 36
+  },
+  "validade": {
+   "texto_potencialmente_util": 723,
+   "texto_valido": 204,
+   "texto_muito_curto": 64,
+   "texto_vazio": 78,
+   "somente_emojis": 2
+  },
+  "idiomas": {
+   "pt": 917,
+   "nao_identificado": 152,
+   "es": 2
+  },
+  "idiomas_por_plataforma": {
+   "amazon": {
+    "pt": 277,
+    "nao_identificado": 31
+   },
+   "mercadolivre": {
+    "pt": 640,
+    "nao_identificado": 121,
+    "es": 2
+   }
+  },
+  "emojis": {
+   "avaliacoes_com_emoji": 44,
+   "ocorrencias": 130,
+   "top_emojis": [
+    {
+     "emoji": "★",
+     "ocorrencias": 40
+    },
+    {
+     "emoji": "😍",
+     "ocorrencias": 7
+    },
+    {
+     "emoji": "👍",
+     "ocorrencias": 7
+    },
+    {
+     "emoji": "👏",
+     "ocorrencias": 7
+    },
+    {
+     "emoji": "⭐",
+     "ocorrencias": 5
+    },
+    {
+     "emoji": "☆",
+     "ocorrencias": 5
+    },
+    {
+     "emoji": "😭",
+     "ocorrencias": 4
+    },
+    {
+     "emoji": "🥰",
+     "ocorrencias": 4
+    },
+    {
+     "emoji": "✅",
+     "ocorrencias": 4
+    },
+    {
+     "emoji": "🏼",
+     "ocorrencias": 4
+    }
+   ]
+  },
+  "duplicatas": {
+   "grupos": 14,
+   "registros_em_grupos": 37,
+   "registros_excedentes": 23,
+   "criterio": "mesmo produto_ref, mesma nota e mesmo texto normalizado (minusculo, sem acentos e sem pontuacao), com pelo menos 5 caracteres. A sinalizacao nao afirma que as avaliacoes vieram do mesmo usuario.",
+   "exemplos": [
+    {
+     "grupo": "DUP-8e1fa8055a",
+     "produto_ref": "galaxy-s25-256",
+     "nota": 5.0,
+     "quantidade": 4,
+     "texto": "Otimo",
+     "plataformas": [
+      "amazon"
+     ]
+    },
+    {
+     "grupo": "DUP-e51bac964e",
+     "produto_ref": "iphone17-256",
+     "nota": 5.0,
+     "quantidade": 4,
+     "texto": "Excelente",
+     "plataformas": [
+      "amazon",
+      "mercadolivre"
+     ]
+    },
+    {
+     "grupo": "DUP-1af48bbd9e",
+     "produto_ref": "jbl-tune-730bt",
+     "nota": 5.0,
+     "quantidade": 3,
+     "texto": "Muito bom.",
+     "plataformas": [
+      "amazon",
+      "mercadolivre"
+     ]
+    },
+    {
+     "grupo": "DUP-2cdc92f117",
+     "produto_ref": "iphone17-256",
+     "nota": 5.0,
+     "quantidade": 3,
+     "texto": "Perfeito!",
+     "plataformas": [
+      "amazon"
+     ]
+    },
+    {
+     "grupo": "DUP-5af9fac547",
+     "produto_ref": "acer-aspire-go-15",
+     "nota": 5.0,
+     "quantidade": 3,
+     "texto": "Muito bom",
+     "plataformas": [
+      "amazon",
+      "mercadolivre"
+     ]
+    }
+   ]
+  },
+  "artefatos": {
+   "registros_com_artefatos": 14,
+   "ocorrencias": 14,
+   "tipos": {
+    "bloco_player_video": 14
+   },
+   "observacao": "Somente linhas inteiras de interface ('Avaliacao X de 5', 'Denunciar', 'Ler mais/Ver mais') e o bloco gerado de player de video (descricao automatica + 'Video Player is loading... This is a modal window.') sao removidos. Palavras iguais dentro de comentarios reais sao mantidas."
+  },
+  "qualidade_por_produto": {
+   "acer-aspire-go-15": {
+    "total": 36,
+    "com_texto": 33,
+    "sem_texto": 3,
+    "comentarios_vazios": 3,
+    "comentarios_curtos": 7,
+    "comentarios_com_artefatos": 0,
+    "comentarios_somente_emojis": 0,
+    "comentarios_validos": 10,
+    "comentarios_potencialmente_uteis": 16,
+    "aptos_para_analise": 26,
+    "com_emoji": 0,
+    "duplicados_suspeitos": 3,
+    "idiomas": {
+     "pt": 29,
+     "nao_identificado": 7
+    },
+    "validade": {
+     "texto_potencialmente_util": 16,
+     "texto_valido": 10,
+     "texto_muito_curto": 7,
+     "texto_vazio": 3
+    },
+    "media_caracteres": 111.3,
+    "mediana_caracteres": 44,
+    "media_palavras": 18.0
+   },
+   "galaxy-s25-256": {
+    "total": 250,
+    "com_texto": 235,
+    "sem_texto": 15,
+    "comentarios_vazios": 15,
+    "comentarios_curtos": 14,
+    "comentarios_com_artefatos": 0,
+    "comentarios_somente_emojis": 0,
+    "comentarios_validos": 40,
+    "comentarios_potencialmente_uteis": 181,
+    "aptos_para_analise": 221,
+    "com_emoji": 8,
+    "duplicados_suspeitos": 6,
+    "idiomas": {
+     "pt": 219,
+     "nao_identificado": 29,
+     "es": 2
+    },
+    "validade": {
+     "texto_potencialmente_util": 181,
+     "texto_valido": 40,
+     "texto_muito_curto": 14,
+     "texto_vazio": 15
+    },
+    "media_caracteres": 219.8,
+    "mediana_caracteres": 117,
+    "media_palavras": 37.7
+   },
+   "iphone17-256": {
+    "total": 415,
+    "com_texto": 380,
+    "sem_texto": 35,
+    "comentarios_vazios": 35,
+    "comentarios_curtos": 27,
+    "comentarios_com_artefatos": 0,
+    "comentarios_somente_emojis": 2,
+    "comentarios_validos": 87,
+    "comentarios_potencialmente_uteis": 264,
+    "aptos_para_analise": 351,
+    "com_emoji": 26,
+    "duplicados_suspeitos": 16,
+    "idiomas": {
+     "pt": 345,
+     "nao_identificado": 70
+    },
+    "validade": {
+     "texto_potencialmente_util": 264,
+     "texto_valido": 87,
+     "texto_muito_curto": 27,
+     "texto_vazio": 35,
+     "somente_emojis": 2
+    },
+    "media_caracteres": 139.7,
+    "mediana_caracteres": 93.0,
+    "media_palavras": 23.1
+   },
+   "jbl-tune-730bt": {
+    "total": 370,
+    "com_texto": 345,
+    "sem_texto": 25,
+    "comentarios_vazios": 25,
+    "comentarios_curtos": 16,
+    "comentarios_com_artefatos": 0,
+    "comentarios_somente_emojis": 0,
+    "comentarios_validos": 67,
+    "comentarios_potencialmente_uteis": 262,
+    "aptos_para_analise": 329,
+    "com_emoji": 10,
+    "duplicados_suspeitos": 12,
+    "idiomas": {
+     "pt": 324,
+     "nao_identificado": 46
+    },
+    "validade": {
+     "texto_potencialmente_util": 262,
+     "texto_valido": 67,
+     "texto_muito_curto": 16,
+     "texto_vazio": 25
+    },
+    "media_caracteres": 134.1,
+    "mediana_caracteres": 102,
+    "media_palavras": 22.1
+   }
+  },
+  "qualidade_por_plataforma": {
+   "amazon": {
+    "total": 308,
+    "com_texto": 306,
+    "sem_texto": 2,
+    "comentarios_vazios": 2,
+    "comentarios_curtos": 32,
+    "comentarios_com_artefatos": 0,
+    "comentarios_somente_emojis": 0,
+    "comentarios_validos": 104,
+    "comentarios_potencialmente_uteis": 170,
+    "aptos_para_analise": 274,
+    "com_emoji": 7,
+    "duplicados_suspeitos": 17,
+    "idiomas": {
+     "pt": 277,
+     "nao_identificado": 31
+    },
+    "validade": {
+     "texto_potencialmente_util": 170,
+     "texto_valido": 104,
+     "texto_muito_curto": 32,
+     "texto_vazio": 2
+    },
+    "media_caracteres": 129.1,
+    "mediana_caracteres": 63.5,
+    "media_palavras": 22.1
+   },
+   "mercadolivre": {
+    "total": 763,
+    "com_texto": 687,
+    "sem_texto": 76,
+    "comentarios_vazios": 76,
+    "comentarios_curtos": 32,
+    "comentarios_com_artefatos": 0,
+    "comentarios_somente_emojis": 2,
+    "comentarios_validos": 100,
+    "comentarios_potencialmente_uteis": 553,
+    "aptos_para_analise": 653,
+    "com_emoji": 37,
+    "duplicados_suspeitos": 20,
+    "idiomas": {
+     "pt": 640,
+     "nao_identificado": 121,
+     "es": 2
+    },
+    "validade": {
+     "texto_potencialmente_util": 553,
+     "texto_muito_curto": 32,
+     "texto_vazio": 76,
+     "texto_valido": 100,
+     "somente_emojis": 2
+    },
+    "media_caracteres": 167.7,
+    "mediana_caracteres": 112,
+    "media_palavras": 27.8
+   }
+  },
+  "observacoes": [
+   "comentario_original nunca e substituido; comentario_limpo e derivado.",
+   "Capitalizacao original preservada em comentario_original e comentario_limpo; comentario_minusculo existe apenas para analise.",
+   "Emojis sao preservados no texto limpo e apenas sinalizados.",
+   "Nenhum registro foi excluido, inclusive os 78 sem texto.",
+   "Idioma usa heuristica de marcadores exclusivos; textos curtos ou genericos ficam como 'nao_identificado'."
+  ],
+  "validacao": {
+   "checks": [
+    {
+     "nome": "total_preservado",
+     "ok": true,
+     "critico": true,
+     "detalhe": "entrada=1071 saida=1071 esperado=1071"
+    },
+    {
+     "nome": "ids_preservados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "ids=1071 unicos=1071, ordem preservada"
+    },
+    {
+     "nome": "campos_originais_preservados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "nota, texto original, produto, plataforma, origem e campos_originais conferem"
+    },
+    {
+     "nome": "notas_na_faixa_0_5",
+     "ok": true,
+     "critico": false,
+     "detalhe": "notas fora da faixa=0"
+    },
+    {
+     "nome": "classificacoes_validas",
+     "ok": true,
+     "critico": true,
+     "detalhe": "invalidas=0"
+    },
+    {
+     "nome": "idiomas_validos",
+     "ok": true,
+     "critico": true,
+     "detalhe": "invalidos=0"
+    },
+    {
+     "nome": "classes_somam_total",
+     "ok": true,
+     "critico": true,
+     "detalhe": "classificados=1071 total=1071"
+    },
+    {
+     "nome": "duplicatas_consistentes",
+     "ok": true,
+     "critico": true,
+     "detalhe": "grupos coerentes"
+    },
+    {
+     "nome": "emojis_preservados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "registros com emoji removido=0"
+    },
+    {
+     "nome": "base_bruta_intacta",
+     "ok": true,
+     "critico": true,
+     "detalhe": "hash da base bruta estavel durante a execucao"
+    },
+    {
+     "nome": "originais_e_backup_intactos",
+     "ok": true,
+     "critico": true,
+     "detalhe": "8 originais e backups com hash conferido"
+    }
+   ],
+   "avisos": [],
+   "todos_ok": true
+  }
+ }
+}

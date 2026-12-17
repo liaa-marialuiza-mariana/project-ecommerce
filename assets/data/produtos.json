@@ -1,0 +1,167 @@
+{
+ "_meta": {
+  "arquivo": "produtos.json",
+  "fonte": "processamento/exportar_dados_publicos.py (projeções de servidor.py / recomendador/recomendacao.py)",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1",
+  "total_registros": 4
+ },
+ "dados": {
+  "total": 4,
+  "itens": [
+   {
+    "produto_ref": "iphone17-256",
+    "nome_logico": "Apple iPhone 17 256GB",
+    "categoria": "smartphone",
+    "atributos": {
+     "armazenamento": "256GB"
+    },
+    "anuncios": [
+     {
+      "plataforma": "amazon",
+      "id_produto": "B0GQW2J4SK",
+      "id_tipo": "asin",
+      "id_confiavel": true,
+      "titulo_anuncio": "Apple iPhone 17 de 256 GB — Preto",
+      "variante": {
+       "cor": "Preto"
+      }
+     },
+     {
+      "plataforma": "mercadolivre",
+      "id_produto": "MLB1055308917",
+      "id_tipo": "mlb",
+      "id_confiavel": true,
+      "titulo_anuncio": "iPhone 17 256 GB 8 GB Preto - Distribuidor Autorizado",
+      "variante": {
+       "cor": "Preto"
+      }
+     }
+    ],
+    "variantes": [
+     {
+      "cor": "Preto",
+      "plataformas": [
+       "amazon",
+       "mercadolivre"
+      ]
+     }
+    ]
+   },
+   {
+    "produto_ref": "galaxy-s25-256",
+    "nome_logico": "Samsung Galaxy S25 5G 256GB",
+    "categoria": "smartphone",
+    "atributos": {
+     "armazenamento": "256GB",
+     "memoria_ram": "12GB"
+    },
+    "anuncios": [
+     {
+      "plataforma": "amazon",
+      "id_produto": "PROV-AMZ-S25-256",
+      "id_tipo": "provisorio",
+      "id_confiavel": false,
+      "titulo_anuncio": "Celular Samsung Galaxy S25 5G, 256GB, 12GB RAM, Câmera Tripla de 50+12+10, Tela Grande de 6.2\", Azul Marinho",
+      "variante": {
+       "cor": "Azul Marinho"
+      }
+     },
+     {
+      "plataforma": "mercadolivre",
+      "id_produto": "MLB45520367",
+      "id_tipo": "mlb",
+      "id_confiavel": true,
+      "titulo_anuncio": "Samsung Galaxy S25 5G, 256GB, 12GB, Câmera Tripla - Prata",
+      "variante": {
+       "cor": "Prata"
+      }
+     }
+    ],
+    "variantes": [
+     {
+      "cor": "Azul Marinho",
+      "plataformas": [
+       "amazon"
+      ]
+     },
+     {
+      "cor": "Prata",
+      "plataformas": [
+       "mercadolivre"
+      ]
+     }
+    ]
+   },
+   {
+    "produto_ref": "jbl-tune-730bt",
+    "nome_logico": "JBL Tune 730BT",
+    "categoria": "fone_de_ouvido",
+    "atributos": {
+     "tipo": "over-ear",
+     "conectividade": "bluetooth"
+    },
+    "anuncios": [
+     {
+      "plataforma": "amazon",
+      "id_produto": "PROV-AMZ-JBL-730BT",
+      "id_tipo": "provisorio",
+      "id_confiavel": false,
+      "titulo_anuncio": "JBL Tune 730BT Fone Bluetooth Over-Ear Sem Fio Preto | Até 76h de Bateria, Drivers de 40 mm, JBL Pure Bass, 2 Microfones, Carga Rápida",
+      "variante": {
+       "cor": "Preto"
+      }
+     },
+     {
+      "plataforma": "mercadolivre",
+      "id_produto": "MLB65843888",
+      "id_tipo": "mlb",
+      "id_confiavel": true,
+      "titulo_anuncio": "Fone de Ouvido Over-Ear - JBL Tune 730BT - JBL Pure Bass, Drivers de 40 mm, Bluetooth 6.0, Multiponto, 2 Microfones Beamforming, Carga Rápida, até 76h de Bateria e App JBL Headphones - Preto",
+      "variante": {
+       "cor": "Preto"
+      }
+     }
+    ],
+    "variantes": [
+     {
+      "cor": "Preto",
+      "plataformas": [
+       "amazon",
+       "mercadolivre"
+      ]
+     }
+    ]
+   },
+   {
+    "produto_ref": "acer-aspire-go-15",
+    "nome_logico": "Notebook Acer Aspire Go 15 AG15-71P-777T",
+    "categoria": "notebook",
+    "atributos": {
+     "processador": "Intel Core i7-13620H",
+     "memoria_ram": "16GB",
+     "armazenamento": "512GB SSD"
+    },
+    "anuncios": [
+     {
+      "plataforma": "amazon",
+      "id_produto": "PROV-AMZ-ACER-GO15",
+      "id_tipo": "provisorio",
+      "id_confiavel": false,
+      "titulo_anuncio": "Notebook Acer Aspire GO 15 AG15-71P-777T Intel® Core™ i7-13620H de 13°G 16GB RAM 512GB SSD W11 FHD 15.6\"",
+      "variante": null
+     },
+     {
+      "plataforma": "mercadolivre",
+      "id_produto": "MLB80218755",
+      "id_tipo": "mlb",
+      "id_confiavel": true,
+      "titulo_anuncio": "Notebook Acer Aspire Go 15 AG15-71P-777T Intel Core i7-13620H de 13°G 16GB RAM 512GB SSD W11 FHD 15.6\"",
+      "variante": null
+     }
+    ],
+    "variantes": []
+   }
+  ]
+ }
+}

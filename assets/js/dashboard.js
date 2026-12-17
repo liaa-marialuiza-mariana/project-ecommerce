@@ -1,4 +1,4 @@
-/* LIAA — dashboard.js (R3): consome GET /api/resumo (R2) e preenche o painel
+/* LIAA — dashboard.js (R3): consome o resumo exportado (DadosPublicos.getResumo) e preenche o painel
    geral do index.html. Nenhum indicador é fixo no código: tudo vem da API.
    Em caso de falha, exibe mensagem honesta — sem dados fictícios de reserva. */
 (function () {
@@ -82,18 +82,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.fetch) {
-      falhar('Seu navegador não suporta a consulta aos dados. Sirva a plataforma com python -X utf8 servidor.py e recarregue a página.');
+    if (!window.fetch || !window.DadosPublicos) {
+      falhar('Seu navegador não suporta a consulta aos dados, ou a camada de dados estáticos (assets/js/dados-publicos.js) não carregou. Recarregue a página.');
       return;
     }
-    fetch('/api/resumo', { headers: { Accept: 'application/json' } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getResumo()
       .then(montar)
       .catch(function () {
-        falhar('Não foi possível carregar os indicadores reais da API (/api/resumo). Inicie o servidor local com python -X utf8 servidor.py — nenhum valor é exibido como alternativa.');
+        falhar('Não foi possível carregar os indicadores reais exportados (assets/data/resumo.json). Nenhum valor é exibido como alternativa.');
       });
   });
 })();

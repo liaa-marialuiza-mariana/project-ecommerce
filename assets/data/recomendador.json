@@ -1,0 +1,2228 @@
+{
+ "_meta": {
+  "arquivo": "recomendador.json",
+  "fonte": "processamento/exportar_dados_publicos.py (projeções de servidor.py / recomendador/recomendacao.py)",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1",
+  "total_registros": null
+ },
+ "dados": {
+  "catalogo": {
+   "iphone17-256": {
+    "nome_logico": "Apple iPhone 17 256GB",
+    "categoria": "smartphone"
+   },
+   "galaxy-s25-256": {
+    "nome_logico": "Samsung Galaxy S25 5G 256GB",
+    "categoria": "smartphone"
+   },
+   "jbl-tune-730bt": {
+    "nome_logico": "JBL Tune 730BT",
+    "categoria": "fone_de_ouvido"
+   },
+   "acer-aspire-go-15": {
+    "nome_logico": "Notebook Acer Aspire Go 15 AG15-71P-777T",
+    "categoria": "notebook"
+   }
+  },
+  "aspectos_por_produto": {
+   "iphone17-256": [
+    "camera",
+    "bateria",
+    "desempenho",
+    "tela",
+    "design",
+    "preco",
+    "armazenamento",
+    "sistema",
+    "audio",
+    "conectividade",
+    "aquecimento",
+    "construcao"
+   ],
+   "galaxy-s25-256": [
+    "camera",
+    "bateria",
+    "desempenho",
+    "tela",
+    "design",
+    "preco",
+    "armazenamento",
+    "sistema",
+    "audio",
+    "conectividade",
+    "aquecimento",
+    "construcao"
+   ],
+   "jbl-tune-730bt": [
+    "qualidade_som",
+    "bateria",
+    "conforto",
+    "conectividade",
+    "design",
+    "preco",
+    "microfone",
+    "isolamento",
+    "construcao"
+   ],
+   "acer-aspire-go-15": [
+    "desempenho",
+    "tela",
+    "bateria",
+    "teclado",
+    "touchpad",
+    "armazenamento",
+    "ram",
+    "construcao",
+    "temperatura",
+    "preco",
+    "conectividade"
+   ]
+  },
+  "aspectos_validos": [
+   "aquecimento",
+   "armazenamento",
+   "audio",
+   "bateria",
+   "camera",
+   "conectividade",
+   "conforto",
+   "construcao",
+   "desempenho",
+   "design",
+   "isolamento",
+   "microfone",
+   "preco",
+   "qualidade_som",
+   "ram",
+   "sistema",
+   "teclado",
+   "tela",
+   "temperatura",
+   "touchpad"
+  ],
+  "aliases_aspecto": {
+   "som": "qualidade_som",
+   "qualidade_do_som": "qualidade_som",
+   "qualidade_sonora": "qualidade_som",
+   "memoria_ram": "ram",
+   "bateria_duracao": "bateria"
+  },
+  "config": {
+   "k_encolhimento": 5.0,
+   "limiar_cobertura_prioridades": 0.5,
+   "evidencia_insuficiente_max": 2,
+   "evidencia_baixo_max": 9,
+   "evidencia_medio_max": 29,
+   "max_evidencias_por_aspecto": 2
+  },
+  "parametros": {
+   "k_encolhimento": 5.0,
+   "limiar_cobertura_prioridades": 0.5,
+   "niveis_evidencia": {
+    "insuficiente": [
+     0,
+     2
+    ],
+    "baixo": [
+     3,
+     9
+    ],
+    "medio": [
+     10,
+     29
+    ],
+    "alto": [
+     30,
+     null
+    ]
+   },
+   "max_evidencias_por_aspecto": 2,
+   "confiabilidade": "n_pos+n_neg / (n_pos+n_neg+k)",
+   "formula_score": "media ponderada (peso_perfil x confiabilidade) das polaridades ajustadas, aspectos com polaridade; denominador renormalizado",
+   "formula_polaridade_ajustada": "(n_pos-n_neg)/(n_pos+n_neg+k)",
+   "fonte_cosseno": "multidimensional-ecom-ai\\src\\recommender.py",
+   "nota_cosseno": "Similaridade sobre as dimensoes comuns (aspectos aplicaveis com polaridade em todos os produtos da categoria); dimensao < 2 => null (um unico aspecto degeneraria para 1.0). O cosseno ignora magnitude: vetores de polaridade todos positivos e quase proporcionais ao perfil dao ~1.0 mesmo com scores ABSA bem diferentes. Uso: complementar/desempate.",
+   "interpretacao_score": "O score e uma pontuacao RELATIVA do metodo em [-1, 1], para comparar produtos da mesma categoria sob o mesmo perfil; NAO e probabilidade de satisfacao nem percentual de clientes satisfeitos.",
+   "criterios_elegibilidade": {
+    "elegivel": "ao menos uma prioridade aplicavel, cobertura sobre as prioridades APLICAVEIS >= limiar, score nao nulo e evidencia minima (n_pos+n_neg das prioridades aplicaveis acima do nivel insuficiente)",
+    "dados_insuficientes": "ha prioridade aplicavel, mas a cobertura aplicavel < limiar ou nao ha polaridade (ausencia de evidencia nunca conta como negativa)",
+    "perfil_incompativel": "nenhuma prioridade e aplicavel ao produto/categoria (aspectos nao declarados para o produto no ABSA); sem penalidade e sem ranking",
+    "aspecto_nao_aplicavel": "fora dos aspectos declarados do produto; excluido de cobertura, score e cosseno",
+    "aspecto_aplicavel_sem_polaridade": "declarado, mas sem mencoes positivo/negativo suficientes; reduz a cobertura aplicavel"
+   },
+   "validacao_evidencias": "Justificativa usa apenas evidencias validadas: trecho >= 3 tokens, nao truncado, verificavel no comentario, termo compativel presente no trecho e trecho que menciona o aspecto. Rejeitadas sao listadas com motivo e nao usadas."
+  },
+  "agregacao_por_produto": {
+   "acer-aspire-go-15": {
+    "armazenamento": {
+     "n_pos": 0,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 1,
+     "n_evidencias_polaridade": 0,
+     "polaridade_bruta": null,
+     "polaridade_ajustada": null,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.0
+    },
+    "bateria": {
+     "n_pos": 1,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 1,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.166667,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "conectividade": {
+     "n_pos": 0,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 0,
+     "n_evidencias_polaridade": 0,
+     "polaridade_bruta": null,
+     "polaridade_ajustada": null,
+     "cobertura_aspecto": null,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.0
+    },
+    "construcao": {
+     "n_pos": 1,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 1,
+     "n_indeterminado": 0,
+     "total_mencoes": 2,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.166667,
+     "cobertura_aspecto": 0.5,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "desempenho": {
+     "n_pos": 2,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 3,
+     "n_indeterminado": 0,
+     "total_mencoes": 5,
+     "n_evidencias_polaridade": 2,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.285714,
+     "cobertura_aspecto": 0.4,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.285714
+    },
+    "preco": {
+     "n_pos": 1,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 3,
+     "n_evidencias_polaridade": 2,
+     "polaridade_bruta": 0.0,
+     "polaridade_ajustada": 0.0,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.285714
+    },
+    "ram": {
+     "n_pos": 0,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 0,
+     "n_evidencias_polaridade": 0,
+     "polaridade_bruta": null,
+     "polaridade_ajustada": null,
+     "cobertura_aspecto": null,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.0
+    },
+    "teclado": {
+     "n_pos": 0,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 1,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": -1.0,
+     "polaridade_ajustada": -0.166667,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "tela": {
+     "n_pos": 1,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 1,
+     "n_indeterminado": 0,
+     "total_mencoes": 2,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.166667,
+     "cobertura_aspecto": 0.5,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "temperatura": {
+     "n_pos": 0,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 0,
+     "n_evidencias_polaridade": 0,
+     "polaridade_bruta": null,
+     "polaridade_ajustada": null,
+     "cobertura_aspecto": null,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.0
+    },
+    "touchpad": {
+     "n_pos": 0,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 0,
+     "n_evidencias_polaridade": 0,
+     "polaridade_bruta": null,
+     "polaridade_ajustada": null,
+     "cobertura_aspecto": null,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.0
+    }
+   },
+   "galaxy-s25-256": {
+    "aquecimento": {
+     "n_pos": 1,
+     "n_neg": 6,
+     "n_neutro_com_evidencia": 4,
+     "n_sem_opiniao": 5,
+     "n_indeterminado": 0,
+     "total_mencoes": 16,
+     "n_evidencias_polaridade": 7,
+     "polaridade_bruta": -0.714286,
+     "polaridade_ajustada": -0.416667,
+     "cobertura_aspecto": 0.6875,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.583333
+    },
+    "armazenamento": {
+     "n_pos": 5,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 5,
+     "n_indeterminado": 0,
+     "total_mencoes": 10,
+     "n_evidencias_polaridade": 5,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.5,
+     "cobertura_aspecto": 0.5,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.5
+    },
+    "audio": {
+     "n_pos": 3,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 1,
+     "n_indeterminado": 0,
+     "total_mencoes": 5,
+     "n_evidencias_polaridade": 4,
+     "polaridade_bruta": 0.5,
+     "polaridade_ajustada": 0.222222,
+     "cobertura_aspecto": 0.8,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.444444
+    },
+    "bateria": {
+     "n_pos": 41,
+     "n_neg": 9,
+     "n_neutro_com_evidencia": 7,
+     "n_sem_opiniao": 19,
+     "n_indeterminado": 1,
+     "total_mencoes": 77,
+     "n_evidencias_polaridade": 50,
+     "polaridade_bruta": 0.64,
+     "polaridade_ajustada": 0.581818,
+     "cobertura_aspecto": 0.74026,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.909091
+    },
+    "camera": {
+     "n_pos": 54,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 3,
+     "n_sem_opiniao": 23,
+     "n_indeterminado": 1,
+     "total_mencoes": 83,
+     "n_evidencias_polaridade": 56,
+     "polaridade_bruta": 0.928571,
+     "polaridade_ajustada": 0.852459,
+     "cobertura_aspecto": 0.710843,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.918033
+    },
+    "conectividade": {
+     "n_pos": 1,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 2,
+     "n_sem_opiniao": 5,
+     "n_indeterminado": 0,
+     "total_mencoes": 8,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.166667,
+     "cobertura_aspecto": 0.375,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "construcao": {
+     "n_pos": 6,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 5,
+     "n_indeterminado": 0,
+     "total_mencoes": 11,
+     "n_evidencias_polaridade": 6,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.545455,
+     "cobertura_aspecto": 0.545455,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.545455
+    },
+    "desempenho": {
+     "n_pos": 27,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 12,
+     "n_indeterminado": 0,
+     "total_mencoes": 39,
+     "n_evidencias_polaridade": 27,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.84375,
+     "cobertura_aspecto": 0.692308,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.84375
+    },
+    "design": {
+     "n_pos": 58,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 6,
+     "n_indeterminado": 0,
+     "total_mencoes": 66,
+     "n_evidencias_polaridade": 59,
+     "polaridade_bruta": 0.966102,
+     "polaridade_ajustada": 0.890625,
+     "cobertura_aspecto": 0.909091,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.921875
+    },
+    "preco": {
+     "n_pos": 20,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 6,
+     "n_indeterminado": 0,
+     "total_mencoes": 28,
+     "n_evidencias_polaridade": 21,
+     "polaridade_bruta": 0.904762,
+     "polaridade_ajustada": 0.730769,
+     "cobertura_aspecto": 0.785714,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.807692
+    },
+    "sistema": {
+     "n_pos": 9,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 3,
+     "n_indeterminado": 1,
+     "total_mencoes": 14,
+     "n_evidencias_polaridade": 9,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.642857,
+     "cobertura_aspecto": 0.714286,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.642857
+    },
+    "tela": {
+     "n_pos": 18,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 5,
+     "n_sem_opiniao": 16,
+     "n_indeterminado": 1,
+     "total_mencoes": 41,
+     "n_evidencias_polaridade": 19,
+     "polaridade_bruta": 0.894737,
+     "polaridade_ajustada": 0.708333,
+     "cobertura_aspecto": 0.585366,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.791667
+    }
+   },
+   "iphone17-256": {
+    "aquecimento": {
+     "n_pos": 0,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 1,
+     "n_indeterminado": 0,
+     "total_mencoes": 3,
+     "n_evidencias_polaridade": 2,
+     "polaridade_bruta": -1.0,
+     "polaridade_ajustada": -0.285714,
+     "cobertura_aspecto": 0.666667,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.285714
+    },
+    "armazenamento": {
+     "n_pos": 6,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 3,
+     "n_indeterminado": 0,
+     "total_mencoes": 9,
+     "n_evidencias_polaridade": 6,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.545455,
+     "cobertura_aspecto": 0.666667,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.545455
+    },
+    "audio": {
+     "n_pos": 1,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 2,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.166667,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "bateria": {
+     "n_pos": 72,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 2,
+     "n_sem_opiniao": 27,
+     "n_indeterminado": 0,
+     "total_mencoes": 103,
+     "n_evidencias_polaridade": 74,
+     "polaridade_bruta": 0.945946,
+     "polaridade_ajustada": 0.886076,
+     "cobertura_aspecto": 0.737864,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.936709
+    },
+    "camera": {
+     "n_pos": 77,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 2,
+     "n_sem_opiniao": 29,
+     "n_indeterminado": 1,
+     "total_mencoes": 109,
+     "n_evidencias_polaridade": 77,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.939024,
+     "cobertura_aspecto": 0.724771,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.939024
+    },
+    "conectividade": {
+     "n_pos": 1,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 2,
+     "n_indeterminado": 0,
+     "total_mencoes": 3,
+     "n_evidencias_polaridade": 1,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.166667,
+     "cobertura_aspecto": 0.333333,
+     "nivel_evidencia": "insuficiente",
+     "confiabilidade_evidencia": 0.166667
+    },
+    "construcao": {
+     "n_pos": 8,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 3,
+     "n_sem_opiniao": 2,
+     "n_indeterminado": 1,
+     "total_mencoes": 15,
+     "n_evidencias_polaridade": 9,
+     "polaridade_bruta": 0.777778,
+     "polaridade_ajustada": 0.5,
+     "cobertura_aspecto": 0.8,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.642857
+    },
+    "desempenho": {
+     "n_pos": 13,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 6,
+     "n_indeterminado": 0,
+     "total_mencoes": 20,
+     "n_evidencias_polaridade": 13,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.722222,
+     "cobertura_aspecto": 0.7,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.722222
+    },
+    "design": {
+     "n_pos": 114,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 2,
+     "n_sem_opiniao": 24,
+     "n_indeterminado": 0,
+     "total_mencoes": 140,
+     "n_evidencias_polaridade": 114,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.957983,
+     "cobertura_aspecto": 0.828571,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.957983
+    },
+    "preco": {
+     "n_pos": 26,
+     "n_neg": 1,
+     "n_neutro_com_evidencia": 2,
+     "n_sem_opiniao": 6,
+     "n_indeterminado": 0,
+     "total_mencoes": 35,
+     "n_evidencias_polaridade": 27,
+     "polaridade_bruta": 0.925926,
+     "polaridade_ajustada": 0.78125,
+     "cobertura_aspecto": 0.828571,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.84375
+    },
+    "sistema": {
+     "n_pos": 11,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 8,
+     "n_indeterminado": 0,
+     "total_mencoes": 22,
+     "n_evidencias_polaridade": 13,
+     "polaridade_bruta": 0.692308,
+     "polaridade_ajustada": 0.5,
+     "cobertura_aspecto": 0.636364,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.722222
+    },
+    "tela": {
+     "n_pos": 57,
+     "n_neg": 3,
+     "n_neutro_com_evidencia": 5,
+     "n_sem_opiniao": 37,
+     "n_indeterminado": 0,
+     "total_mencoes": 102,
+     "n_evidencias_polaridade": 60,
+     "polaridade_bruta": 0.9,
+     "polaridade_ajustada": 0.830769,
+     "cobertura_aspecto": 0.637255,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.923077
+    }
+   },
+   "jbl-tune-730bt": {
+    "bateria": {
+     "n_pos": 35,
+     "n_neg": 0,
+     "n_neutro_com_evidencia": 3,
+     "n_sem_opiniao": 9,
+     "n_indeterminado": 0,
+     "total_mencoes": 47,
+     "n_evidencias_polaridade": 35,
+     "polaridade_bruta": 1.0,
+     "polaridade_ajustada": 0.875,
+     "cobertura_aspecto": 0.808511,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.875
+    },
+    "conectividade": {
+     "n_pos": 3,
+     "n_neg": 3,
+     "n_neutro_com_evidencia": 2,
+     "n_sem_opiniao": 5,
+     "n_indeterminado": 0,
+     "total_mencoes": 13,
+     "n_evidencias_polaridade": 6,
+     "polaridade_bruta": 0.0,
+     "polaridade_ajustada": 0.0,
+     "cobertura_aspecto": 0.615385,
+     "nivel_evidencia": "baixo",
+     "confiabilidade_evidencia": 0.545455
+    },
+    "conforto": {
+     "n_pos": 113,
+     "n_neg": 3,
+     "n_neutro_com_evidencia": 5,
+     "n_sem_opiniao": 8,
+     "n_indeterminado": 0,
+     "total_mencoes": 129,
+     "n_evidencias_polaridade": 116,
+     "polaridade_bruta": 0.948276,
+     "polaridade_ajustada": 0.909091,
+     "cobertura_aspecto": 0.937984,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.958678
+    },
+    "construcao": {
+     "n_pos": 33,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 3,
+     "n_sem_opiniao": 15,
+     "n_indeterminado": 0,
+     "total_mencoes": 53,
+     "n_evidencias_polaridade": 35,
+     "polaridade_bruta": 0.885714,
+     "polaridade_ajustada": 0.775,
+     "cobertura_aspecto": 0.716981,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.875
+    },
+    "design": {
+     "n_pos": 8,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 1,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 11,
+     "n_evidencias_polaridade": 10,
+     "polaridade_bruta": 0.6,
+     "polaridade_ajustada": 0.4,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.666667
+    },
+    "isolamento": {
+     "n_pos": 48,
+     "n_neg": 9,
+     "n_neutro_com_evidencia": 29,
+     "n_sem_opiniao": 14,
+     "n_indeterminado": 0,
+     "total_mencoes": 100,
+     "n_evidencias_polaridade": 57,
+     "polaridade_bruta": 0.684211,
+     "polaridade_ajustada": 0.629032,
+     "cobertura_aspecto": 0.86,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.919355
+    },
+    "microfone": {
+     "n_pos": 6,
+     "n_neg": 4,
+     "n_neutro_com_evidencia": 0,
+     "n_sem_opiniao": 0,
+     "n_indeterminado": 0,
+     "total_mencoes": 10,
+     "n_evidencias_polaridade": 10,
+     "polaridade_bruta": 0.2,
+     "polaridade_ajustada": 0.133333,
+     "cobertura_aspecto": 1.0,
+     "nivel_evidencia": "medio",
+     "confiabilidade_evidencia": 0.666667
+    },
+    "preco": {
+     "n_pos": 28,
+     "n_neg": 2,
+     "n_neutro_com_evidencia": 3,
+     "n_sem_opiniao": 4,
+     "n_indeterminado": 0,
+     "total_mencoes": 37,
+     "n_evidencias_polaridade": 30,
+     "polaridade_bruta": 0.866667,
+     "polaridade_ajustada": 0.742857,
+     "cobertura_aspecto": 0.891892,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.857143
+    },
+    "qualidade_som": {
+     "n_pos": 122,
+     "n_neg": 8,
+     "n_neutro_com_evidencia": 6,
+     "n_sem_opiniao": 37,
+     "n_indeterminado": 0,
+     "total_mencoes": 173,
+     "n_evidencias_polaridade": 130,
+     "polaridade_bruta": 0.876923,
+     "polaridade_ajustada": 0.844444,
+     "cobertura_aspecto": 0.786127,
+     "nivel_evidencia": "alto",
+     "confiabilidade_evidencia": 0.962963
+    }
+   }
+  },
+  "evidencias_validadas": {
+   "acer-aspire-go-15": {
+    "armazenamento": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "bateria": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-b682f063725cc13f",
+        "trecho": "funcionando perfeitamente. Primeiro carregamento foi rápido",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápido",
+         "funcionando",
+         "perfeitamente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "conectividade": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "construcao": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-cf9e2e54af66860c",
+        "trecho": "bonito, com acabamento brilhante e elegante",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "bonito",
+         "elegante"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "desempenho": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-5116453d3d5c57b0",
+        "trecho": "Excelente produto, ótimo desempenho chegou rápido e estava bem embalado, recomendo",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "recomendo",
+         "ótimo",
+         "Excelente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "preco": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 1
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-d8df9c9f7f243f85",
+        "trecho": "cobram mais caro",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "cobram mais caro"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "ram": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "teclado": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-bcfa54828931e465",
+        "trecho": "teclas pode ser bastante chato",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "chato"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "tela": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-b682f063725cc13f",
+        "trecho": "excelente resolução.\nExcelente",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Leve",
+         "excelente",
+         "Excelente",
+         "resolução"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "temperatura": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "touchpad": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    }
+   },
+   "galaxy-s25-256": {
+    "aquecimento": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-4596b8b2db49b377",
+        "trecho": "esquenta nada. Recomendo",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Recomendo",
+         "esquenta"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 6
+     }
+    },
+    "armazenamento": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-f72b41f36c7be46f",
+        "trecho": "rápido eu tinha o note20 ultra com 12 de ran e 256 espaço e esse s25 é mais rapido",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápido",
+         "rapido"
+        ]
+       },
+       {
+        "id_registro": "AV1-a4d805220bab08db",
+        "trecho": "valeu a pena comprar o s25. Tem bastante memória",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "valeu a pena"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "audio": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-4b59185384125d38",
+        "trecho": "Boa pegada. A qualidade de áudio nas chamadas é muito boa",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Boa",
+         "boa"
+        ]
+       },
+       {
+        "id_registro": "AV1-9854923e3395e3fc",
+        "trecho": "audio que ele captura são maravilhosos",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "maravilhosos"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-0dcf273898da5b93",
+        "trecho": "muita baixa e não tem como aumentar o volume",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "não tem como aumentar",
+         "muita baixa"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "bateria": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-cb1e9bb4f1df8d19",
+        "trecho": "rápido e com ótima autonomia",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápido",
+         "ótima",
+         "gosto",
+         "melhor",
+         "autonomia",
+         "autonomia"
+        ]
+       },
+       {
+        "id_registro": "AV1-770926c3850a9828",
+        "trecho": "esquentou bastante e a bateria acabava rápido",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "carrega rápido",
+         "nada a reclamar",
+         "rápido",
+         "esquentou"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 13
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-57509c5fc00ce825",
+        "trecho": "autonomia realmente não atende",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "não recomendo",
+         "não atende",
+         "autonomia"
+        ]
+       },
+       {
+        "id_registro": "AV1-a4d805220bab08db",
+        "trecho": "recomendado deixar a bateria",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "recomendado",
+         "recomendável"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 2
+     }
+    },
+    "camera": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-55118c358cf276d5",
+        "trecho": "rápido e tem uma ótima câmera",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápido",
+         "ótima",
+         "surpreendeu",
+         "bons",
+         "boa"
+        ]
+       },
+       {
+        "id_registro": "AV1-78c7cbe8c6a095e4",
+        "trecho": "leve, câmeras excelentes",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "ótima qualidade",
+         "amo",
+         "leve",
+         "incrível",
+         "excelentes"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 16
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-41e845d176577bd3",
+        "trecho": "falta do meu zoom",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "falta do meu zoom"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     }
+    },
+    "conectividade": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-89d72e9debf0dde2",
+        "trecho": "chip sem problemas",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "problemas"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "construcao": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-4c76e335302e3a8a",
+        "trecho": "confortável e excelente materiais e acabamento",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "confortável",
+         "excelente"
+        ]
+       },
+       {
+        "id_registro": "AV1-adb289630c0f94de",
+        "trecho": "material resistente e leve",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "leve",
+         "resistente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "desempenho": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-57509c5fc00ce825",
+        "trecho": "funcionando de forma rápida e sem travamentos",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápida",
+         "travamentos",
+         "bom",
+         "funcionando"
+        ]
+       },
+       {
+        "id_registro": "AV1-e2c9c57384bdb267",
+        "trecho": "funciona muito bem, é fluído e rápido",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápido",
+         "funciona",
+         "fluído"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 11
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "design": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-55118c358cf276d5",
+        "trecho": "linda e muito fluida",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "ótima qualidade",
+         "linda",
+         "bonita",
+         "bonitas",
+         "bonito",
+         "fluida",
+         "fluida"
+        ]
+       },
+       {
+        "id_registro": "AV1-994d463d2a25672e",
+        "trecho": "atende perfeitamente todas as minhas necessidades atuais. Achei o design muito leve",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "valeu muito a pena",
+         "leve",
+         "atende",
+         "perfeitamente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 32
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 1
+     }
+    },
+    "preco": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-acd5e0d66c849f7f",
+        "trecho": "bom demais 🙂 e na faixa de 4000 pode comprar que tá barato 👍",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "bom",
+         "🙂",
+         "👍"
+        ]
+       },
+       {
+        "id_registro": "AV1-cd303fbd7e9f645f",
+        "trecho": "Excelente produto, com um ótimo custo benefício",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "ótimo",
+         "custo benefício",
+         "Excelente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 5
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-917aa2dd517934ac",
+        "trecho": "valor, perde a qualidade",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "perde a qualidade"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "sistema": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-cb1e9bb4f1df8d19",
+        "trecho": "Android são excelentes e atendem",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "gosto",
+         "atendem",
+         "excelentes",
+         "premium"
+        ]
+       },
+       {
+        "id_registro": "AV1-e79a5e6324b6ba00",
+        "trecho": "perfeito. Sobre o sistema sem comentários simplesmente a melhor",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "melhor"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "tela": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-6d868557cc5b60cc",
+        "trecho": "tela e reconhecimento facial. O leitor funciona super rápido",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "rápido",
+         "ótima",
+         "funciona",
+         "funciona",
+         "incrível",
+         "conforme",
+         "brilho"
+        ]
+       },
+       {
+        "id_registro": "AV1-2c8cbdc18e675ebf",
+        "trecho": "gostei tanto do tamanho que não tenho vontade de voltar a ter celular com telas \"gigantescas\" (gosto",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "gostei",
+         "gosto",
+         "excelente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 6
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-302ee1fbfcf262e5",
+        "trecho": "quebrou a tela",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "quebrou"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    }
+   },
+   "iphone17-256": {
+    "aquecimento": {
+     "positivo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-6198760cb15a5970",
+        "trecho": "nítida a diferença. Ainda me incomoda que o celular esquenta",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "incomoda",
+         "esquenta",
+         "nítida"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     }
+    },
+    "armazenamento": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-2bd3eede6058efc4",
+        "trecho": "ótima e o antirreflexo é bom, mas pelo espaço",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "ótima",
+         "bom"
+        ]
+       },
+       {
+        "id_registro": "AV1-1be0e6f705cb6617",
+        "trecho": "armazenamento! é um show",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "show",
+         "melhor"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 2
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "audio": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-9be31eddb4cce245",
+        "trecho": "Ótimo. Só o sensor de áudio",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Ótimo"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "bateria": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-8c4ad8a0523c12bf",
+        "trecho": "original é é a segunda vez que compro bom dura bastante amei",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "dura bastante",
+         "amei",
+         "bom",
+         "original"
+        ]
+       },
+       {
+        "id_registro": "AV1-af18ee50a31c434e",
+        "trecho": "dura bastante.\nEu amei demais kk perfeito",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "bateria dura",
+         "amei",
+         "boa"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 31
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-5a007d736928e188",
+        "trecho": "esperava mais da bateria",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "dura menos",
+         "esperava mais"
+        ]
+       },
+       {
+        "id_registro": "AV1-64c05b8eab0ce632",
+        "trecho": "bateria está durando menos",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "durando menos"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "camera": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-27726f3a25a0b80f",
+        "trecho": "Câmera boa, pegada boa",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "maravilhoso",
+         "bom",
+         "boa",
+         "boa",
+         "boas"
+        ]
+       },
+       {
+        "id_registro": "AV1-8cea3cd9fa2d2976",
+        "trecho": "ótimas câmeras e de boa durabilidade. Recomendo",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Recomendo",
+         "ótimas",
+         "boa",
+         "durabilidade"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 27
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "conectividade": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-89a907ebb0697435",
+        "trecho": "fluída. O poder do chip",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "fluída"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "construcao": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-560be9203173df0b",
+        "trecho": "perfeito e excelentes condições a única ressalva é eles poderiam ter colocado plástico bolha dentro da caixa para a embalagem do celular não ficar batendo dentro da caixa de papelão de resto tudo perfeito",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "perfeito",
+         "excelentes"
+        ]
+       },
+       {
+        "id_registro": "AV1-8c63d63393f41496",
+        "trecho": "confortável na mão e com acabamento premium",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "confortável",
+         "premium"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 2
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-d3025df75aef9939",
+        "trecho": "material ok.\nVale super a pena",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "pena"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "desempenho": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-69b2476bc1749670",
+        "trecho": "fluido. Valeu o investimento e superou",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "fluido",
+         "superou"
+        ]
+       },
+       {
+        "id_registro": "AV1-8c63d63393f41496",
+        "trecho": "conforto e desempenho",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "fluido",
+         "conforto"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 4
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "design": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-a20cd65b2614b080",
+        "trecho": "leve, lindo e o tamanho ideal",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "lindo",
+         "linda",
+         "leve",
+         "incrível",
+         "tamanho ideal"
+        ]
+       },
+       {
+        "id_registro": "AV1-3e74762e89d3ea51",
+        "trecho": "linda.\n100% recomendado",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "recomendado",
+         "rápido",
+         "linda",
+         "lindas",
+         "bonito"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 65
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "preco": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-2b6439a967570985",
+        "trecho": "vale a pena. Agora se você quer um celular top e custo beneficio vai de s25 e seja feliz",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "vale a pena",
+         "custo-benefício",
+         "custo beneficio",
+         "caro",
+         "top",
+         "feliz"
+        ]
+       },
+       {
+        "id_registro": "AV1-7d8766fb87d2fb38",
+        "trecho": "bom custo x benefício",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "custo x benefício",
+         "bom",
+         "😅",
+         "💸",
+         "😊"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 5
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-598cea74e6612669",
+        "trecho": "Nada de especial para ser tão caro",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "Nada de especial",
+         "caro"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "sistema": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-3e16e9d347edd84f",
+        "trecho": "funciona perfeitamente, melhor sistema",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "funciona",
+         "perfeitamente",
+         "melhor"
+        ]
+       },
+       {
+        "id_registro": "AV1-a50848fa9c6db99d",
+        "trecho": "perfeito ainda estou me adaptando ao uso já que antes usava android o mas o celular é incrível",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "incrível"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 2
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-9be31eddb4cce245",
+        "trecho": "ruim ou se é atualização ruim",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "ruim",
+         "ruim"
+        ]
+       },
+       {
+        "id_registro": "AV1-429ff38b0153d3a4",
+        "trecho": "aplicativo tá com problema",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "problema"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "tela": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-737153339c6be295",
+        "trecho": "perfeito.\nTela: peguei o branco e é lindíssimo 🥰",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "lindíssimo",
+         "🥰"
+        ]
+       },
+       {
+        "id_registro": "AV1-f306c8fbbaab11f1",
+        "trecho": "resolução perfeita, nada a reclamar",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeita",
+         "nada a reclamar",
+         "resolução"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 27
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-598cea74e6612669",
+        "trecho": "Não recomendo essa versão pq o tamanho da tela",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "Não recomendo"
+        ]
+       },
+       {
+        "id_registro": "AV1-2078002f8992a890",
+        "trecho": "quebrou a tela",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "quebrou"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    }
+   },
+   "jbl-tune-730bt": {
+    "bateria": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-b6e737709f131903",
+        "trecho": "Excelente fone alta qualidade e durabilidade da bateria top",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "alta qualidade",
+         "durabilidade",
+         "top",
+         "Excelente"
+        ]
+       },
+       {
+        "id_registro": "AV1-858f831916fca555",
+        "trecho": "dura bastante, satisfeito vale a pena",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "vale a pena",
+         "bateria dura",
+         "satisfeito",
+         "delay"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 7
+     },
+     "negativo": {
+      "evidencias": [],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "conectividade": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-55b8a01d0d0cf148",
+        "trecho": "bluetooth e instalem. Fiz isso e ficou perfeito",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 2
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-45c7e581f2684b96",
+        "trecho": "Bluetooth desconecta do nada, decepcionado",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "desconecta",
+         "decepcionado"
+        ]
+       },
+       {
+        "id_registro": "AV1-6d7442ed6f22f370",
+        "trecho": "não conectado fácil o bluetooth",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "não conectado fácil o bluetooth"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     }
+    },
+    "conforto": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-74e56c9544bcd64a",
+        "trecho": "boa e confortável.\nE um ótimo fone e muito bom",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "ótimo",
+         "bom",
+         "boa",
+         "confortável",
+         "confortável",
+         "Conforto"
+        ]
+       },
+       {
+        "id_registro": "AV1-5fc0b26e36e948ff",
+        "trecho": "conforto melhor. Vale muito a pena",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Vale muito a pena",
+         "perfeitos",
+         "confortável",
+         "Conforto",
+         "conforto",
+         "melhor"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 59
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-68d41e972154939f",
+        "trecho": "Infelizmente uma experiência ruim.Folgado",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "Folgado",
+         "ruim",
+         "ruim",
+         "Infelizmente"
+        ]
+       },
+       {
+        "id_registro": "AV1-76efe2ba8b6a2ff1",
+        "trecho": "devolver, pois qualquer movimento de cabeça",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "devolver"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     }
+    },
+    "construcao": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-8a1f1b433bfa27ec",
+        "trecho": "ótima qualidade deixando bem claro que é original e o material é muito bom muito resistente",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "claro",
+         "ótima qualidade",
+         "bom",
+         "resistente",
+         "original"
+        ]
+       },
+       {
+        "id_registro": "AV1-f138ad2ffcb03fbd",
+        "trecho": "ótimo acabamento. Cancelamento de ruídos muito bom",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "ótimo",
+         "bom",
+         "Excelente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 13
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-0f51034b7c8a7e57",
+        "trecho": "placa solta que fica batendo na carcaça",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "placa solta"
+        ]
+       },
+       {
+        "id_registro": "AV1-c7898faa576f490a",
+        "trecho": "construção. Espero que dure mais",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "dure mais"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "design": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-ce5afe2d1f35aa53",
+        "trecho": "satisfeito com a compra! O produto apresenta um design moderno",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "satisfeito",
+         "elegante",
+         "moderno"
+        ]
+       },
+       {
+        "id_registro": "AV1-b7c70edeb6633bb5",
+        "trecho": "Perfeito. Lindo. Original",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Perfeito",
+         "Lindo",
+         "Original"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 5
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-7ae8f2cd07e01e54",
+        "trecho": "deixou a desejar porque comprei um produto na cor branca e veio um azul, fiquei muito chateada",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "deixou a desejar",
+         "chateada"
+        ]
+       },
+       {
+        "id_registro": "AV1-03d191f468d55b24",
+        "trecho": "cor errada. Estou decepcionada",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "cor errada",
+         "decepcionada"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "isolamento": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-e3b84e29d5999c1e",
+        "trecho": "Gostei bastante! isolamento ótimo",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "ótimo",
+         "Gostei",
+         "Isolamento",
+         "isolamento"
+        ]
+       },
+       {
+        "id_registro": "AV1-06df50f422d7e4d1",
+        "trecho": "bom nível de isolamento acústico.\nAdorei",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "Adorei",
+         "bom",
+         "Isolamento",
+         "isolamento"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 25
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-5b991a0d6d769b20",
+        "trecho": "Propaganda enganosa, não tem cancelamento de ruído",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "Propaganda enganosa",
+         "não tem cancelamento de ruído"
+        ]
+       },
+       {
+        "id_registro": "AV1-c0a9bc85eca6a1b9",
+        "trecho": "não chega a ter cancelamento de ruído",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "isolamento",
+         "não chega a ter cancelamento de ruído"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "microfone": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-a0172c24faff94be",
+        "trecho": "✅ boa qualidade para chamadas",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "boa",
+         "✅"
+        ]
+       },
+       {
+        "id_registro": "AV1-a57c62baf8796e01",
+        "trecho": "excelente pode comprar sem medo a minha estrela foi para a transportadora chamada",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "excelente"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-6aaf98ddfbf5fd1e",
+        "trecho": "uma pena pq fica muito ruim atender",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "uma pena",
+         "horrível",
+         "ruim"
+        ]
+       },
+       {
+        "id_registro": "AV1-07a1ef8802911371",
+        "trecho": "não gostei mt do microfone",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "não gostei",
+         "não gostei mt do microfone"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 0
+     }
+    },
+    "preco": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-f2e9cf1fbd783a5f",
+        "trecho": "Top demais tô satisfeito custo benefício ótimo recomendo",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "recomendo",
+         "ótimo",
+         "satisfeito",
+         "custo benefício",
+         "Top"
+        ]
+       },
+       {
+        "id_registro": "AV1-1618492300a646ab",
+        "trecho": "Ótimo custo benefício pela grande quantidade de horas possível utilizar, recomendo",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "recomendo",
+         "Ótimo",
+         "custo benefício"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 9
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-d3b13ee78fe89e44",
+        "trecho": "valor, na verdade fiquei decepcionada",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "decepcionada"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 1
+     }
+    },
+    "qualidade_som": {
+     "positivo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-1b1232b83703fc06",
+        "trecho": "volume é perfeito! é original eu amei",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "perfeito",
+         "amei",
+         "ótimo",
+         "macio",
+         "original",
+         "excelente"
+        ]
+       },
+       {
+        "id_registro": "AV1-1fb6e3887a2cc4c9",
+        "trecho": "Som: nítido e claro",
+        "sentimento": "positivo",
+        "termos_evidencia": [
+         "claro",
+         "claro",
+         "confortáveis",
+         "nítido",
+         "potentes"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 41
+     },
+     "negativo": {
+      "evidencias": [
+       {
+        "id_registro": "AV1-f79340cc61b9d62f",
+        "trecho": "pouco grave, não atendeu",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "Som muito baixo",
+         "pouco grave",
+         "Decepcionado",
+         "não atendeu",
+         "devolver",
+         "superiores"
+        ]
+       },
+       {
+        "id_registro": "AV1-096abe9a01cf40bf",
+        "trecho": "bom quanto pensei. Achei a qualidade do som bem ruim",
+        "sentimento": "negativo",
+        "termos_evidencia": [
+         "bom",
+         "ruim"
+        ]
+       }
+      ],
+      "qtd_evidencias_rejeitadas": 4
+     }
+    }
+   }
+  }
+ }
+}

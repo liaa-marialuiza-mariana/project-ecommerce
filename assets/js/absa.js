@@ -1,5 +1,5 @@
-/* LIAA — absa.js (R6): consome /api/relatorio/absa, /api/produtos e
-   /api/mencoes-absa. Nenhum número fixo: tudo vem da API. Contadores de
+/* LIAA — absa.js (R6): consome os JSONs exportados (relatorio_absa, produtos e
+   mencoes_absa) via dados-publicos.js. Nenhum número fixo. Contadores de
    mistos/sem-opinião são derivados varrendo as menções reais paginadas.
    Renderização somente com textContent. */
 (function () {
@@ -95,16 +95,11 @@
 
   /* ===================== derivação mistos/sem-opinião =====================
      O relatório não agrega essas duas contagens; elas são derivadas das
-     menções reais servidas por /api/mencoes-absa (paginação de 50). */
+     menções reais exportadas em mencoes_absa.json (paginação de 50). */
   function derivarContagensMencoes() {
     var mistos = 0, semOpiniao = 0, vistos = 0, buscados = 0;
     function pagina(p) {
-      return fetch('/api/mencoes-absa?pagina=' + p + '&por_pagina=50', {
-        headers: { Accept: 'application/json' },
-      }).then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      });
+      return window.DadosPublicos.getMencoesAbsa({ pagina: String(p), por_pagina: '50' });
     }
     function proxima(dados) {
       (dados.itens || []).forEach(function (item) {
@@ -292,11 +287,7 @@
     $('evidencias-info').textContent = '';
     var opcoes = { headers: { Accept: 'application/json' } };
     if (estadoEv.controlador) opcoes.signal = estadoEv.controlador.signal;
-    fetch('/api/mencoes-absa?' + params.toString(), opcoes)
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getMencoesAbsa(params)
       .then(function (dados) {
         if (token !== estadoEv.token) return;
         lista.textContent = '';
@@ -316,7 +307,7 @@
       .catch(function (erro) {
         if (token !== estadoEv.token || (erro && erro.name === 'AbortError')) return;
         lista.textContent =
-          'Não foi possível carregar as evidências (/api/mencoes-absa).';
+          'Não foi possível carregar as evidências (assets/data/mencoes_absa.json).';
       });
   }
 
@@ -337,18 +328,9 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var relPromise = fetch('/api/relatorio/absa', {
-      headers: { Accept: 'application/json' },
-    }).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    });
-    var prodPromise = fetch('/api/produtos', {
-      headers: { Accept: 'application/json' },
-    }).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    }).then(function (dados) { return dados.itens || []; })
+    var relPromise = window.DadosPublicos.getRelatorio('absa');
+    var prodPromise = window.DadosPublicos.getProdutos()
+      .then(function (dados) { return dados.itens || []; })
       .catch(function () { return []; });
 
     prodPromise.then(function (produtos) {
@@ -364,7 +346,7 @@
         montarRelatorio(rel);
       });
     }).catch(function () {
-      falhar('Não foi possível carregar o relatório ABSA (/api/relatorio/absa). Verifique se o servidor local está em execução (python -X utf8 servidor.py). Nenhum valor é exibido como alternativa.');
+      falhar('Não foi possível carregar o relatório ABSA exportado (assets/data/relatorio_absa.json). Nenhum valor é exibido como alternativa.');
     });
 
     ['ev-produto', 'ev-plataforma', 'ev-aspecto', 'ev-sentimento', 'ev-tipo']

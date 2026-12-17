@@ -1,0 +1,494 @@
+{
+ "_meta": {
+  "arquivo": "relatorio_sentimentos.json",
+  "fonte": "processamento/exportar_dados_publicos.py (projeções de servidor.py / recomendador/recomendacao.py)",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1",
+  "total_registros": null
+ },
+ "dados": {
+  "schema_version": 1,
+  "etapa": "3_sentimentos",
+  "gerado_em": "2026-12-15T04:47:40-03:00",
+  "metodo": "lexical_ptbr_v1",
+  "base_origem": "dados/dados_tratados/base_avaliacoes.json",
+  "total_registros": 1071,
+  "parametros": {
+   "limiar_polaridade": 0.18,
+   "min_evidencia": 0.6,
+   "encolhimento_score": 1.5,
+   "janela_negacao_palavras": 4,
+   "janela_ausencia_palavras": 4,
+   "fator_negacao": -0.7,
+   "peso_clausula_anterior": 0.75,
+   "peso_clausula_final": 1.35,
+   "peso_ausencia_recurso": -1.1,
+   "misto_minimo_por_lado": 1.0,
+   "ambiguidade_saldo_liquido": 0.5,
+   "total_termos_lexico": 218,
+   "total_emojis_mapeados": 43
+  },
+  "distribuicao": {
+   "positivo": 896,
+   "negativo": 41,
+   "neutro": 45,
+   "indeterminado": 89
+  },
+  "por_plataforma": {
+   "amazon": {
+    "total": 308,
+    "distribuicao": {
+     "positivo": 248,
+     "negativo": 32,
+     "neutro": 24,
+     "indeterminado": 4
+    },
+    "avaliados": 304,
+    "indeterminados": 4,
+    "media_score": 0.407,
+    "mistos": 36,
+    "concordancia_estrelas": {
+     "comparaveis": 304,
+     "acertos": 268,
+     "concordancia": 0.8816
+    }
+   },
+   "mercadolivre": {
+    "total": 763,
+    "distribuicao": {
+     "positivo": 648,
+     "negativo": 9,
+     "neutro": 21,
+     "indeterminado": 85
+    },
+    "avaliados": 678,
+    "indeterminados": 85,
+    "media_score": 0.563,
+    "mistos": 44,
+    "concordancia_estrelas": {
+     "comparaveis": 678,
+     "acertos": 650,
+     "concordancia": 0.9587
+    }
+   }
+  },
+  "por_produto": {
+   "acer-aspire-go-15": {
+    "total": 36,
+    "distribuicao": {
+     "positivo": 28,
+     "negativo": 2,
+     "neutro": 2,
+     "indeterminado": 4
+    },
+    "avaliados": 32,
+    "indeterminados": 4,
+    "media_score": 0.443,
+    "mistos": 2,
+    "concordancia_estrelas": {
+     "comparaveis": 32,
+     "acertos": 30,
+     "concordancia": 0.9375
+    }
+   },
+   "galaxy-s25-256": {
+    "total": 250,
+    "distribuicao": {
+     "positivo": 214,
+     "negativo": 3,
+     "neutro": 14,
+     "indeterminado": 19
+    },
+    "avaliados": 231,
+    "indeterminados": 19,
+    "media_score": 0.523,
+    "mistos": 23,
+    "concordancia_estrelas": {
+     "comparaveis": 231,
+     "acertos": 215,
+     "concordancia": 0.9307
+    }
+   },
+   "iphone17-256": {
+    "total": 415,
+    "distribuicao": {
+     "positivo": 360,
+     "negativo": 5,
+     "neutro": 10,
+     "indeterminado": 40
+    },
+    "avaliados": 375,
+    "indeterminados": 40,
+    "media_score": 0.562,
+    "mistos": 21,
+    "concordancia_estrelas": {
+     "comparaveis": 375,
+     "acertos": 361,
+     "concordancia": 0.9627
+    }
+   },
+   "jbl-tune-730bt": {
+    "total": 370,
+    "distribuicao": {
+     "positivo": 294,
+     "negativo": 31,
+     "neutro": 19,
+     "indeterminado": 26
+    },
+    "avaliados": 344,
+    "indeterminados": 26,
+    "media_score": 0.473,
+    "mistos": 34,
+    "concordancia_estrelas": {
+     "comparaveis": 344,
+     "acertos": 312,
+     "concordancia": 0.907
+    }
+   }
+  },
+  "por_validade": {
+   "somente_emojis": {
+    "total": 2,
+    "distribuicao": {
+     "positivo": 0,
+     "negativo": 0,
+     "neutro": 0,
+     "indeterminado": 2
+    }
+   },
+   "texto_muito_curto": {
+    "total": 64,
+    "distribuicao": {
+     "positivo": 58,
+     "negativo": 2,
+     "neutro": 3,
+     "indeterminado": 1
+    }
+   },
+   "texto_potencialmente_util": {
+    "total": 723,
+    "distribuicao": {
+     "positivo": 644,
+     "negativo": 33,
+     "neutro": 40,
+     "indeterminado": 6
+    }
+   },
+   "texto_valido": {
+    "total": 204,
+    "distribuicao": {
+     "positivo": 194,
+     "negativo": 6,
+     "neutro": 2,
+     "indeterminado": 2
+    }
+   },
+   "texto_vazio": {
+    "total": 78,
+    "distribuicao": {
+     "positivo": 0,
+     "negativo": 0,
+     "neutro": 0,
+     "indeterminado": 78
+    }
+   }
+  },
+  "por_nota": {
+   "1": 12,
+   "2": 11,
+   "3": 19,
+   "4": 61,
+   "5": 968
+  },
+  "motivos_indeterminado": {
+   "apenas_simbolos": 1,
+   "texto_vazio": 78,
+   "sem_evidencia_suficiente": 6,
+   "somente_emojis": 2,
+   "idioma_nao_suportado": 2
+  },
+  "indicadores": {
+   "com_negacao": 121,
+   "com_intensificador": 410,
+   "com_atenuador": 14,
+   "com_emoji_considerado": 37,
+   "mistos": 80,
+   "ambiguos": 25,
+   "analisaveis": 982
+  },
+  "comparacao_estrelas": {
+   "disponivel": true,
+   "n_pares": 982,
+   "acuracia_referencia_estrelas": 0.9348,
+   "matriz_confusao": {
+    "linhas": "tendencia_das_estrelas",
+    "colunas": "sentimento_previsto",
+    "labels": [
+     "negativo",
+     "neutro",
+     "positivo"
+    ],
+    "valores": [
+     [
+      20,
+      2,
+      1
+     ],
+     [
+      6,
+      8,
+      5
+     ],
+     [
+      15,
+      35,
+      890
+     ]
+    ]
+   },
+   "por_classe": [
+    {
+     "classe": "negativo",
+     "precision": 0.4878,
+     "recall": 0.8696,
+     "f1": 0.625,
+     "suporte": 23
+    },
+    {
+     "classe": "neutro",
+     "precision": 0.1778,
+     "recall": 0.4211,
+     "f1": 0.25,
+     "suporte": 19
+    },
+    {
+     "classe": "positivo",
+     "precision": 0.9933,
+     "recall": 0.9468,
+     "f1": 0.9695,
+     "suporte": 940
+    }
+   ],
+   "macro_f1": 0.6148,
+   "balanced_accuracy": 0.7458,
+   "cohen_kappa": 0.4775,
+   "observacao": "Estrelas nao sao rotulos verdadeiros do sentimento textual; estas metricas medem apenas concordancia com uma referencia fraca. Casos 'indeterminado' ficam fora da matriz."
+  },
+  "exemplos": {
+   "positivo": [
+    {
+     "id_registro": "AV1-37c5c7de1158007d",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 5.0,
+     "score": 0.524,
+     "confianca": 0.75,
+     "texto": "Lindo! Pesquisei bastante pois queria investir em um aparelho bom porém pequeno, e ele foi exatamente como imaginei."
+    },
+    {
+     "id_registro": "AV1-185f2233f08268ce",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 5.0,
+     "score": 0.516,
+     "confianca": 0.68,
+     "texto": "Excelente como um iPhone deve ser."
+    },
+    {
+     "id_registro": "AV1-cc886c08b1670215",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 5.0,
+     "score": 0.7,
+     "confianca": 0.88,
+     "texto": "Ótimo gostei muito entrega super segura e rápida"
+    }
+   ],
+   "negativo": [
+    {
+     "id_registro": "AV1-f56d29cbc07c4ab9",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 1.0,
+     "score": -0.423,
+     "confianca": 0.63,
+     "texto": "Se vem sem carregador, toma nota 0."
+    },
+    {
+     "id_registro": "AV1-c0a9bc85eca6a1b9",
+     "produto_ref": "jbl-tune-730bt",
+     "plataforma": "amazon",
+     "nota": 4.0,
+     "score": -0.251,
+     "confianca": 0.63,
+     "texto": "Ele é muito bommm, som e graves, a bateria também dura muito, leve e veda mais do que as versões que não pegam a orelha por completo.A única coisa ruim, é que as vezes o microfone "
+    },
+    {
+     "id_registro": "AV1-68d41e972154939f",
+     "produto_ref": "jbl-tune-730bt",
+     "plataforma": "amazon",
+     "nota": 3.0,
+     "score": -0.732,
+     "confianca": 0.95,
+     "texto": "Infelizmente uma experiência ruim.Folgado, encaixe ruim.Pra ser justo, talvez seja pela anatomia do meu corpo.Aconselho experimentar pessoalmente antes com alguém/loja física."
+    }
+   ],
+   "neutro": [
+    {
+     "id_registro": "AV1-120c0e31d75dba34",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 1.0,
+     "score": -0.091,
+     "confianca": 0.49,
+     "texto": "iPhone ótimo, sem reclamações quanto ao produto.A avaliação com apenas uma estrela é tão somente para tentar alertar a Amazon sobre o formato de entrega do celular.O produto foi en"
+    },
+    {
+     "id_registro": "AV1-2b3c5aa6c80c5d53",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 5.0,
+     "score": 0.141,
+     "confianca": 0.54,
+     "texto": "Produto fantástico.Mas Não comprem. Amazon não cumpre o prazo.Cancelei dois pedidos"
+    },
+    {
+     "id_registro": "AV1-1778ba19b134a760",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 5.0,
+     "score": 0.103,
+     "confianca": 0.44,
+     "texto": "A entrega foi muito problemática, acredito que por falhas das transportadora. O celular é ótimo."
+    }
+   ],
+   "indeterminado": [
+    {
+     "id_registro": "AV1-7265abcded456e55",
+     "produto_ref": "iphone17-256",
+     "plataforma": "amazon",
+     "nota": 4.0,
+     "score": 0.0,
+     "confianca": 0.0,
+     "texto": "-"
+    },
+    {
+     "id_registro": "AV1-dd0d796a8b759e11",
+     "produto_ref": "jbl-tune-730bt",
+     "plataforma": "amazon",
+     "nota": 5.0,
+     "score": 0.206,
+     "confianca": 0.25,
+     "texto": "Muito superior aos que eu tenho"
+    },
+    {
+     "id_registro": "AV1-ccfde16448fd6629",
+     "produto_ref": "iphone17-256",
+     "plataforma": "mercadolivre",
+     "nota": 5.0,
+     "score": 0.0,
+     "confianca": 0.0,
+     "texto": "🫠😁."
+    }
+   ]
+  },
+  "ambiente": {
+   "python": "3.14.7",
+   "plataforma": "win32",
+   "bibliotecas": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "torch": "2.15.0",
+    "transformers": "5.27.0"
+   },
+   "observacao": "Somente scikit-learn/numpy sao usados para as metricas. torch/transformers estao instalados, mas nenhum modelo pre-treinado foi baixado ou utilizado."
+  },
+  "limitacoes": [
+   "Baseline lexical deterministico: nao compreende ironia, sarcasmo nem contextos que exigem conhecimento de mundo.",
+   "A confianca e heuristica (forca da evidencia e quantidade de termos), nao e probabilidade calibrada.",
+   "Emojis ambiguos (por exemplo choro) recebem peso zero.",
+   "Comentarios em espanhol (2 registros) ficam indeterminados: o lexico desta versao cobre portugues brasileiro.",
+   "A comparacao com estrelas mede apenas concordancia com uma referencia fraca; nao prova qualidade do classificador.",
+   "Avaliacoes sobre entrega/atendimento podem divergir das estrelas do produto, o que e esperado.",
+   "O lexico foi desenhado a partir de leitura das avaliacoes; nao foi otimizado para maximizar concordancia com as estrelas.",
+   "Nenhum modelo pre-treinado foi baixado ou executado nesta etapa."
+  ],
+  "observacoes": [
+   "Todos os campos da Etapa 2 foram preservados; a classificacao foi adicionada em analise_sentimento.",
+   "Nenhuma avaliacao foi excluida."
+  ],
+  "validacao": {
+   "checks": [
+    {
+     "nome": "total_preservado",
+     "ok": true,
+     "critico": true,
+     "detalhe": "entrada=1071 saida=1071 esperado=1071"
+    },
+    {
+     "nome": "ids_e_ordem_preservados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "ids=1071 unicos=1071"
+    },
+    {
+     "nome": "campos_da_etapa_2_preservados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "todos os campos anteriores conferem"
+    },
+    {
+     "nome": "analise_presente",
+     "ok": true,
+     "critico": true,
+     "detalhe": "todos os registros possuem analise_sentimento"
+    },
+    {
+     "nome": "classificacoes_validas",
+     "ok": true,
+     "critico": true,
+     "detalhe": "invalidas=0"
+    },
+    {
+     "nome": "scores_na_faixa",
+     "ok": true,
+     "critico": true,
+     "detalhe": "fora_de [-1,1]=0"
+    },
+    {
+     "nome": "confiancas_na_faixa",
+     "ok": true,
+     "critico": true,
+     "detalhe": "fora_de [0,1]=0"
+    },
+    {
+     "nome": "distribuicao_soma_total",
+     "ok": true,
+     "critico": true,
+     "detalhe": "soma=1071 total=1071"
+    },
+    {
+     "nome": "vazios_indeterminados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "vazios=78"
+    },
+    {
+     "nome": "base_tratada_estavel",
+     "ok": true,
+     "critico": true,
+     "detalhe": "hash da base de entrada estavel durante a execucao"
+    },
+    {
+     "nome": "originais_e_backup_intactos",
+     "ok": true,
+     "critico": true,
+     "detalhe": "8 originais e backups com hash conferido"
+    }
+   ],
+   "avisos": [],
+   "todos_ok": true
+  }
+ }
+}

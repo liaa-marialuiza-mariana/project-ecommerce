@@ -50,9 +50,10 @@ PAGINAS = (
     "metodologia.html",
     "documentacao.html",
 )
-PREFIXOS_ASSETS_PERMITIDOS = ("/assets/css/", "/assets/js/", "/assets/video/")
+PREFIXOS_ASSETS_PERMITIDOS = ("/assets/css/", "/assets/js/", "/assets/video/",
+                              "/assets/data/")
 EXTENSOES_ASSETS_PERMITIDAS = {".css", ".js", ".mp4", ".svg", ".png", ".jpg",
-                               ".jpeg", ".gif", ".webp", ".ico"}
+                               ".jpeg", ".gif", ".webp", ".ico", ".json"}
 
 
 def _caminho_url(caminho_bruto: str) -> str:
@@ -78,6 +79,10 @@ def resolver_arquivo(caminho_bruto: str) -> Path | None:
         return alvo if alvo.is_file() else None
     if url.startswith(PREFIXOS_ASSETS_PERMITIDOS):
         if Path(nome).suffix.lower() not in EXTENSOES_ASSETS_PERMITIDAS:
+            return None
+        # JSONs de dados exportados (GitHub Pages) só sob assets/data/.
+        if Path(nome).suffix.lower() == ".json" \
+                and not url.startswith("/assets/data/"):
             return None
         base_assets = (RAIZ / "assets").resolve()
         alvo = (RAIZ / nome).resolve()

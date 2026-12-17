@@ -1,0 +1,44 @@
+{
+ "_meta": {
+  "arquivo": "manifesto.json",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1"
+ },
+ "dados": {
+  "contagens": {
+   "avaliacoes": 1071,
+   "mencoes_absa": 1549,
+   "produtos": 4
+  },
+  "arquivos": [
+   "avaliacoes.json",
+   "mencoes_absa.json",
+   "produtos.json",
+   "recomendador.json",
+   "relatorio_absa.json",
+   "relatorio_integracao.json",
+   "relatorio_qualidade.json",
+   "relatorio_sentimentos.json",
+   "resumo.json"
+  ],
+  "sha256_fontes": {
+   "base_absa.json": "4eb9a9084024deddc60e7aad3e162dd6333203f1710571778347efb9d93c78a3",
+   "produtos.json": "061f5e8c33f9edcb0d2ce89671e8d58eb6d21f83c7b5efbfa04aea0ddaad78e1",
+   "relatorio_integracao.json": "8122b924a4cc0e2667d776f9dc4a7c7bcf6cf7c4955af3bc8afebeeb6d64a81e",
+   "relatorio_qualidade.json": "e5a1ba55669b813a2fea1139498c2aed8bb32113c5115129008330de41b57bf3",
+   "relatorio_sentimentos.json": "1d87a84ad9b896abbd0cd4d8f7c2805fdb232a635bcf4d4dc30c3780956a7fd5",
+   "relatorio_absa.json": "398671c99c461716abccf25215e4a970bb9cac6e49857d1c986a670e8d1047ff"
+  },
+  "sha256_saidas": {
+   "resumo.json": "f569797c3ea4d1b036edc5478243aa3abcc698d470d1be41b94fa90e24ac4f13",
+   "produtos.json": "24d50eb6e26ea3f2d648495dfbb383fa075a899da222d9807a7b4ea451c43c5e",
+   "relatorio_integracao.json": "510732b91d0a49ecf8e709e4d6441fc52dba24113ee4a40be87416ead7f702d2",
+   "relatorio_qualidade.json": "3658944a30607ff19eb00a8cffbb34de0c8c0ddcffb551dfbb11f069f77ebfbe",
+   "relatorio_sentimentos.json": "fbeca86a7aace98128e08473a6f5a1a6691af5633ca1b1ead57e1c07de20dba6",
+   "relatorio_absa.json": "6263b9e1d1c17caec718ae49a57aa440eb6d31bbf07df1a7917d63643062b9d6",
+   "avaliacoes.json": "3305a4f0af71255e4b11c0a3f3052380c0e73945f6f60aa128376d392e9bee46",
+   "mencoes_absa.json": "8f9448028e8f25d31053e5206cd5f16f5ac2ff27f0999f490b6b3715c8d32e06",
+   "recomendador.json": "47cfa3bee7d12dd9d018abb36f977a36104f442affd7c5768c5dfbb8ef757e24"
+  }
+ }
+}

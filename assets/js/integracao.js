@@ -1,5 +1,5 @@
-/* LIAA — integracao.js (R4): consome GET /api/relatorio/integracao e
-   GET /api/produtos. Textos inseridos somente via textContent. */
+/* LIAA — integracao.js (R4): consome o relatório de integração e
+   os produtos exportados (DadosPublicos). Textos somente via textContent. */
 (function () {
   'use strict';
 
@@ -132,27 +132,18 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var relatorioPromise = fetch('/api/relatorio/integracao', {
-      headers: { Accept: 'application/json' },
-    }).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    });
-    var produtosPromise = fetch('/api/produtos', {
-      headers: { Accept: 'application/json' },
-    }).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    }).then(function (dados) {
-      return dados.itens || [];
-    }).catch(function () { return null; });
+    var relatorioPromise = window.DadosPublicos.getRelatorio('integracao');
+    var produtosPromise = window.DadosPublicos.getProdutos()
+      .then(function (dados) {
+        return dados.itens || [];
+      }).catch(function () { return null; });
 
     relatorioPromise.then(function (relatorio) {
       return produtosPromise.then(function (produtos) {
         montar(relatorio, produtos);
       });
     }).catch(function () {
-      falhar('Não foi possível carregar o relatório de integração (/api/relatorio/integracao). Verifique se o servidor local está em execução (python -X utf8 servidor.py). Nenhum valor é exibido como alternativa.');
+      falhar('Não foi possível carregar o relatório de integração exportado (assets/data/relatorio_integracao.json). Nenhum valor é exibido como alternativa.');
     });
   });
 })();

@@ -1,0 +1,75 @@
+{
+ "_meta": {
+  "arquivo": "resumo.json",
+  "fonte": "processamento/exportar_dados_publicos.py (projeções de servidor.py / recomendador/recomendacao.py)",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1",
+  "total_registros": null
+ },
+ "dados": {
+  "total_avaliacoes": 1071,
+  "total_produtos": 4,
+  "total_anuncios": 8,
+  "categorias": {
+   "fone_de_ouvido": 1,
+   "notebook": 1,
+   "smartphone": 2
+  },
+  "por_plataforma": {
+   "amazon": 308,
+   "mercadolivre": 763
+  },
+  "por_produto": {
+   "acer-aspire-go-15": 36,
+   "galaxy-s25-256": 250,
+   "iphone17-256": 415,
+   "jbl-tune-730bt": 370
+  },
+  "distribuicao_notas": {
+   "1": 12,
+   "2": 11,
+   "3": 19,
+   "4": 61,
+   "5": 968
+  },
+  "sentimentos": {
+   "positivo": 896,
+   "negativo": 41,
+   "neutro": 45,
+   "indeterminado": 89
+  },
+  "qualidade": {
+   "aptos_para_analise": 927,
+   "validade": {
+    "texto_potencialmente_util": 723,
+    "texto_valido": 204,
+    "texto_muito_curto": 64,
+    "texto_vazio": 78,
+    "somente_emojis": 2
+   }
+  },
+  "absa": {
+   "cobertura": {
+    "registros": 1071,
+    "registros_com_algum_aspecto": 660,
+    "registros_sem_aspecto": 411,
+    "taxa_cobertura": 0.6162,
+    "total_mencoes": 1549,
+    "aspectos_distintos": 17
+   },
+   "distribuicao": {
+    "positivo": 1031,
+    "negativo": 67,
+    "neutro": 445,
+    "indeterminado": 6
+   }
+  },
+  "integracao": {
+   "por_plataforma": {
+    "amazon": 308,
+    "mercadolivre": 763
+   },
+   "sem_correspondencia_total": 0
+  }
+ }
+}

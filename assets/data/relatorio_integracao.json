@@ -1,0 +1,331 @@
+{
+ "_meta": {
+  "arquivo": "relatorio_integracao.json",
+  "fonte": "processamento/exportar_dados_publicos.py (projeções de servidor.py / recomendador/recomendacao.py)",
+  "gerado_em_utc": "2026-12-17T23:33:14+00:00",
+  "versao_esquema": "github_pages_v1",
+  "total_registros": null
+ },
+ "dados": {
+  "schema_version": 1,
+  "etapa": "1_integracao",
+  "gerado_em": "2026-12-15T04:06:11-03:00",
+  "entrada": {
+   "arquivos_json": 8,
+   "arquivos_csv": 0,
+   "registros_json": 1071,
+   "registros_csv": 0,
+   "registros_total": 1071
+  },
+  "saida": {
+   "registros": 1071,
+   "produtos_catalogo": 4,
+   "anuncios_catalogo": 8
+  },
+  "fontes": [
+   {
+    "arquivo": "amazon_apple-iphone-17-de-256-gb-preto_B0GQW2J4SK.json",
+    "formato": "json",
+    "registros": 100
+   },
+   {
+    "arquivo": "amazon_celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-d.json",
+    "formato": "json",
+    "registros": 100
+   },
+   {
+    "arquivo": "amazon_jbl-tune-730bt-fone-bluetooth-over-ear-sem-fio-preto-ate-76h.json",
+    "formato": "json",
+    "registros": 100
+   },
+   {
+    "arquivo": "amazon_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620.json",
+    "formato": "json",
+    "registros": 8
+   },
+   {
+    "arquivo": "mercadolivre_fone-de-ouvido-over-ear-jbl-tune-730bt-jbl-pure-bass-drivers_MLB65843888.json",
+    "formato": "json",
+    "registros": 270
+   },
+   {
+    "arquivo": "mercadolivre_iphone-17-256-gb-8-gb-preto-distribuidor-autorizado_MLB1055308917.json",
+    "formato": "json",
+    "registros": 315
+   },
+   {
+    "arquivo": "mercadolivre_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620_MLB80218755.json",
+    "formato": "json",
+    "registros": 28
+   },
+   {
+    "arquivo": "mercadolivre_samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-prata_MLB45520367.json",
+    "formato": "json",
+    "registros": 150
+   }
+  ],
+  "csv_ignorados": [],
+  "por_arquivo": [
+   {
+    "arquivo": "amazon_apple-iphone-17-de-256-gb-preto_B0GQW2J4SK.json",
+    "formato": "json",
+    "registros_lidos": 100,
+    "registros_na_base": 100,
+    "por_plataforma": {
+     "amazon": 100
+    },
+    "por_produto": {
+     "iphone17-256": 100
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "amazon_celular-samsung-galaxy-s25-5g-256gb-12gb-ram-camera-tripla-d.json",
+    "formato": "json",
+    "registros_lidos": 100,
+    "registros_na_base": 100,
+    "por_plataforma": {
+     "amazon": 100
+    },
+    "por_produto": {
+     "galaxy-s25-256": 100
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "amazon_jbl-tune-730bt-fone-bluetooth-over-ear-sem-fio-preto-ate-76h.json",
+    "formato": "json",
+    "registros_lidos": 100,
+    "registros_na_base": 100,
+    "por_plataforma": {
+     "amazon": 100
+    },
+    "por_produto": {
+     "jbl-tune-730bt": 100
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "amazon_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620.json",
+    "formato": "json",
+    "registros_lidos": 8,
+    "registros_na_base": 8,
+    "por_plataforma": {
+     "amazon": 8
+    },
+    "por_produto": {
+     "acer-aspire-go-15": 8
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "mercadolivre_fone-de-ouvido-over-ear-jbl-tune-730bt-jbl-pure-bass-drivers_MLB65843888.json",
+    "formato": "json",
+    "registros_lidos": 270,
+    "registros_na_base": 270,
+    "por_plataforma": {
+     "mercadolivre": 270
+    },
+    "por_produto": {
+     "jbl-tune-730bt": 270
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "mercadolivre_iphone-17-256-gb-8-gb-preto-distribuidor-autorizado_MLB1055308917.json",
+    "formato": "json",
+    "registros_lidos": 315,
+    "registros_na_base": 315,
+    "por_plataforma": {
+     "mercadolivre": 315
+    },
+    "por_produto": {
+     "iphone17-256": 315
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "mercadolivre_notebook-acer-aspire-go-15-ag15-71p-777t-intel-core-i7-13620_MLB80218755.json",
+    "formato": "json",
+    "registros_lidos": 28,
+    "registros_na_base": 28,
+    "por_plataforma": {
+     "mercadolivre": 28
+    },
+    "por_produto": {
+     "acer-aspire-go-15": 28
+    },
+    "sem_correspondencia": 0
+   },
+   {
+    "arquivo": "mercadolivre_samsung-galaxy-s25-5g-256gb-12gb-camera-tripla-prata_MLB45520367.json",
+    "formato": "json",
+    "registros_lidos": 150,
+    "registros_na_base": 150,
+    "por_plataforma": {
+     "mercadolivre": 150
+    },
+    "por_produto": {
+     "galaxy-s25-256": 150
+    },
+    "sem_correspondencia": 0
+   }
+  ],
+  "por_plataforma": {
+   "amazon": 308,
+   "mercadolivre": 763
+  },
+  "por_produto": {
+   "iphone17-256": 415,
+   "galaxy-s25-256": 250,
+   "jbl-tune-730bt": 370,
+   "acer-aspire-go-15": 36
+  },
+  "por_produto_plataforma": {
+   "iphone17-256": {
+    "amazon": 100,
+    "mercadolivre": 315
+   },
+   "galaxy-s25-256": {
+    "amazon": 100,
+    "mercadolivre": 150
+   },
+   "jbl-tune-730bt": {
+    "amazon": 100,
+    "mercadolivre": 270
+   },
+   "acer-aspire-go-15": {
+    "amazon": 8,
+    "mercadolivre": 28
+   }
+  },
+  "sem_correspondencia": {
+   "total": 0,
+   "registros": []
+  },
+  "campos_ausentes": {
+   "data": 1071,
+   "pais": 1071,
+   "url_produto": 208,
+   "id_produto_original": 208,
+   "id_avaliacao_original": 1071,
+   "comentario_vazio": 78,
+   "nota_ausente": 0
+  },
+  "notas_fora_faixa": 0,
+  "validacao": {
+   "checks": [
+    {
+     "nome": "manifesto_existe",
+     "ok": true,
+     "critico": true,
+     "detalhe": "dados/manifesto_originais.json"
+    },
+    {
+     "nome": "manifesto_total_1071",
+     "ok": true,
+     "critico": true,
+     "detalhe": "manifesto=1071 esperado=1071"
+    },
+    {
+     "nome": "manifesto_oito_arquivos",
+     "ok": true,
+     "critico": true,
+     "detalhe": "manifesto=8 esperado=8"
+    },
+    {
+     "nome": "originais_intactos",
+     "ok": true,
+     "critico": true,
+     "detalhe": "todos os hashes conferem"
+    },
+    {
+     "nome": "backup_intacto",
+     "ok": true,
+     "critico": true,
+     "detalhe": "todas as copias conferem"
+    },
+    {
+     "nome": "originais_estaveis_na_execucao",
+     "ok": true,
+     "critico": true,
+     "detalhe": "nenhuma alteracao durante a execucao"
+    },
+    {
+     "nome": "arquivos_json_processados",
+     "ok": true,
+     "critico": true,
+     "detalhe": "processados=8 esperado=8"
+    },
+    {
+     "nome": "registros_json_1071",
+     "ok": true,
+     "critico": true,
+     "detalhe": "lidos=1071 esperado=1071"
+    },
+    {
+     "nome": "sem_perda_de_registros",
+     "ok": true,
+     "critico": true,
+     "detalhe": "entrada=1071 saida=1071"
+    },
+    {
+     "nome": "produtos_catalogo",
+     "ok": true,
+     "critico": true,
+     "detalhe": "catalogo=4 esperado=4"
+    },
+    {
+     "nome": "anuncios_catalogo",
+     "ok": true,
+     "critico": true,
+     "detalhe": "catalogo=8 esperado=8"
+    },
+    {
+     "nome": "sem_correspondencia",
+     "ok": true,
+     "critico": false,
+     "detalhe": "registros sem par=0"
+    },
+    {
+     "nome": "ids_registro_unicos",
+     "ok": true,
+     "critico": true,
+     "detalhe": "ids=1071 unicos=1071"
+    },
+    {
+     "nome": "plataformas_reconhecidas",
+     "ok": true,
+     "critico": false,
+     "detalhe": "registros com plataforma desconhecida=0"
+    },
+    {
+     "nome": "notas_na_faixa_0_5",
+     "ok": true,
+     "critico": false,
+     "detalhe": "notas fora da faixa=0"
+    },
+    {
+     "nome": "campos_obrigatorios",
+     "ok": true,
+     "critico": true,
+     "detalhe": "todos presentes"
+    },
+    {
+     "nome": "contagem_por_arquivo",
+     "ok": true,
+     "critico": true,
+     "detalhe": "cada JSON teve todos os registros preservados"
+    },
+    {
+     "nome": "arquivos_do_catalogo_existem",
+     "ok": true,
+     "critico": false,
+     "detalhe": "todos os arquivos_origem existem"
+    }
+   ],
+   "avisos": [],
+   "todos_ok": true
+  }
+ }
+}

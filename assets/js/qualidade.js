@@ -1,5 +1,5 @@
-/* LIAA — qualidade.js (R5): consome GET /api/relatorio/qualidade e
-   GET /api/avaliacoes (exemplos). Somente textContent; respostas antigas
+/* LIAA — qualidade.js (R5): consome o relatório de qualidade exportado e
+   as avaliações exportadas (exemplos). Somente textContent; respostas antigas
    ignoradas via token + AbortController. Nenhum cálculo da Etapa 2 é
    refeito aqui — apenas exibição dos resultados já produzidos. */
 (function () {
@@ -147,7 +147,7 @@
     }
   }
 
-  /* ===================== exemplos via /api/avaliacoes ===================== */
+  /* ===================== exemplos via DadosPublicos.getAvaliacoes ===================== */
   var estadoEx = { pagina: 1, token: 0, controlador: null };
 
   function montarExemplo(item) {
@@ -194,11 +194,7 @@
     $('exemplos-info').textContent = '';
     var opcoes = { headers: { Accept: 'application/json' } };
     if (estadoEx.controlador) opcoes.signal = estadoEx.controlador.signal;
-    fetch('/api/avaliacoes?' + params.toString(), opcoes)
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getAvaliacoes(params)
       .then(function (dados) {
         if (token !== estadoEx.token) return;
         lista.textContent = '';
@@ -218,16 +214,12 @@
       .catch(function (erro) {
         if (token !== estadoEx.token || (erro && erro.name === 'AbortError')) return;
         lista.textContent =
-          'Não foi possível carregar os exemplos (/api/avaliacoes).';
+          'Não foi possível carregar os exemplos (assets/data/avaliacoes.json).';
       });
   }
 
   function popularProdutosExemplos() {
-    fetch('/api/produtos', { headers: { Accept: 'application/json' } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getProdutos()
       .then(function (dados) {
         var seletor = $('ex-produto');
         (dados.itens || []).forEach(function (produto) {
@@ -241,14 +233,10 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    fetch('/api/relatorio/qualidade', { headers: { Accept: 'application/json' } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getRelatorio('qualidade')
       .then(montarRelatorio)
       .catch(function () {
-        falhar('Não foi possível carregar o relatório de qualidade (/api/relatorio/qualidade). Verifique se o servidor local está em execução (python -X utf8 servidor.py). Nenhum valor é exibido como alternativa.');
+        falhar('Não foi possível carregar o relatório de qualidade exportado (assets/data/relatorio_qualidade.json). Nenhum valor é exibido como alternativa.');
       });
 
     popularProdutosExemplos();

@@ -1,6 +1,6 @@
 /* LIAA — recomendacao.js (R8): configura o perfil na interface e chama
-   GET /api/recomendador, que executa o módulo Python existente sem que
-   nenhuma lógica de recomendação seja duplicada em JavaScript.
+   DadosPublicos.recomendar, porte JavaScript fiel do módulo Python
+   existente sobre os agregados exportados (equivalência testada).
    A normalização exibida é apenas pré-visualização; o servidor recalcula
    e valida tudo com `validar_perfil`/`recomendar` reais. */
 (function () {
@@ -71,7 +71,7 @@
     });
     var aviso = $('perfil-aviso');
     aviso.textContent = soma > 0
-      ? 'Pesos relativos serão normalizados pelo servidor (soma 1).'
+      ? 'Pesos relativos serão normalizados (soma 1), como no algoritmo original.'
       : 'Ative ao menos um aspecto com peso maior que zero.';
   }
 
@@ -365,20 +365,9 @@
     var botao = $('btn-executar');
     botao.disabled = true;
     botao.textContent = 'Calculando…';
-    $('resultados-recomendacao').textContent = 'Calculando com o módulo Python existente…';
+    $('resultados-recomendacao').textContent = 'Calculando a recomendação a partir dos agregados exportados…';
     $('perfil-aplicado').textContent = '';
-    var opcoes = { headers: { Accept: 'application/json' } };
-    if (estado.controlador) opcoes.signal = estado.controlador.signal;
-    fetch('/api/recomendador?perfil=' + encodeURIComponent(perfil), opcoes)
-      .then(function (resp) {
-        return resp.json().then(function (dados) {
-          if (!resp.ok) {
-            var msg = (dados && dados.erro) || ('HTTP ' + resp.status);
-            throw new Error(msg);
-          }
-          return dados;
-        });
-      })
+    window.DadosPublicos.recomendar(perfil)
       .then(function (dados) {
         if (token !== estado.token) return;
         renderizar(dados);
@@ -413,11 +402,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     popularCategorias();
-    fetch('/api/relatorio/absa', { headers: { Accept: 'application/json' } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getRelatorio('absa')
       .then(function (rel) {
         var parametros = rel.parametros || {};
         var declarados = {};
@@ -433,7 +418,7 @@
       })
       .catch(function () {
         $('perfil-aspectos').textContent =
-          'Não foi possível carregar a lista de aspectos (/api/relatorio/absa). Verifique se o servidor local está em execução.';
+          'Não foi possível carregar a lista de aspectos (assets/data/relatorio_absa.json).';
       });
     $('btn-executar').addEventListener('click', executar);
     $('btn-restaurar').addEventListener('click', restaurarPadrao);

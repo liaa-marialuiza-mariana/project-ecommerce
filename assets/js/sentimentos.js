@@ -1,5 +1,5 @@
-/* LIAA — sentimentos.js (R7): consome /api/relatorio/sentimentos e
-   /api/avaliacoes. Nenhum número fixo: tudo vem da API. Somente textContent.
+/* LIAA — sentimentos.js (R7): consome o relatório de sentimentos e
+   as avaliações exportadas via DadosPublicos. Nenhum número fixo. Somente textContent.
    As métricas exibidas são concordância com as notas (rótulos fracos),
    explicitamente não acurácia contra sentimentos humanos validados. */
 (function () {
@@ -272,11 +272,7 @@
     $('exemplos-sent-info').textContent = '';
     var opcoes = { headers: { Accept: 'application/json' } };
     if (estadoEx.controlador) opcoes.signal = estadoEx.controlador.signal;
-    fetch('/api/avaliacoes?' + params.toString(), opcoes)
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    window.DadosPublicos.getAvaliacoes(params)
       .then(function (dados) {
         if (token !== estadoEx.token) return;
         lista.textContent = '';
@@ -296,7 +292,7 @@
       .catch(function (erro) {
         if (token !== estadoEx.token || (erro && erro.name === 'AbortError')) return;
         lista.textContent =
-          'Não foi possível carregar as classificações (/api/avaliacoes).';
+          'Não foi possível carregar as classificações (assets/data/avaliacoes.json).';
       });
   }
 
@@ -308,11 +304,7 @@
   }
 
   function popularProdutos() {
-    return fetch('/api/produtos', { headers: { Accept: 'application/json' } })
-      .then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        return resp.json();
-      })
+    return window.DadosPublicos.getProdutos()
       .then(function (dados) {
         window.__nomesProdutos = {};
         var seletor = $('exs-produto');
@@ -329,16 +321,11 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var relPromise = fetch('/api/relatorio/sentimentos', {
-      headers: { Accept: 'application/json' },
-    }).then(function (resp) {
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return resp.json();
-    });
+    var relPromise = window.DadosPublicos.getRelatorio('sentimentos');
     popularProdutos().then(function () {
       return relPromise;
     }).then(montarRelatorio).catch(function () {
-      falhar('Não foi possível carregar o relatório de sentimentos (/api/relatorio/sentimentos). Verifique se o servidor local está em execução (python -X utf8 servidor.py). Nenhum valor é exibido como alternativa.');
+      falhar('Não foi possível carregar o relatório de sentimentos exportado (assets/data/relatorio_sentimentos.json). Nenhum valor é exibido como alternativa.');
     });
 
     var debounce = null;
