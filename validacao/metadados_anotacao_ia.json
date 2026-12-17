@@ -1,0 +1,40 @@
+{
+  "protocolo": "R11.2",
+  "status": "nao_executado",
+  "data_execucao": "2026-12-17T08:09:42+00:00",
+  "provedor": "",
+  "modelo": "",
+  "versao_modelo": "",
+  "versao_prompt": "anotacao_ia_r112_v1",
+  "hash_prompt_e_catalogo": "236d280c1b3a47e9ebb0fb1d534f3a21c5c8b3f40174368b6383ca4a8d78e97d",
+  "parametros": {
+    "temperatura": 0.0,
+    "timeout_s": 60,
+    "idioma_resposta": "pt-BR"
+  },
+  "arquivos_entrada_do_prompt": [
+    "amostra_sentimento.csv"
+  ],
+  "arquivos_nao_consultados": [
+    "previsoes_sentimento_sistema.csv",
+    "previsoes_absa_sistema.csv"
+  ],
+  "sha256_amostra_sentimento": "d4dbd4689ea14dff871e874184504626838573650d4fd75ae72166a09d4def1b",
+  "quantidade_amostra": {
+    "total": 342,
+    "representativa": 300,
+    "complementar": 42
+  },
+  "observacao": "Sugestões da IA não são gabarito: a referência final depende da anotação independente de duas avaliadoras e da adjudicação documentada. Concordância IA×humano nunca é reportada como Kappa entre avaliadores humanos.",
+  "motivo": "nenhuma execução solicitada",
+  "variaveis_faltantes": [
+    "PERSPECTA_IA_PROVEDOR",
+    "PERSPECTA_IA_MODELO",
+    "PERSPECTA_IA_API_URL",
+    "PERSPECTA_IA_API_KEY"
+  ],
+  "resultados": {
+    "sentimento": 0,
+    "mencoes_absa": 0
+  }
+}

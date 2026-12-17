@@ -64,3 +64,53 @@ aqui altera bases, relatórios, API ou frontend.
 3. Abra `amostra_absa.csv` e preencha `gabarito_absa_template.csv`
    (uma linha por menção; copie a linha do `id_humano` para menções extras).
 4. Não abra os arquivos `previsoes_*_sistema.csv` durante a rotulagem.
+
+---
+
+# Protocolo R11.2 — Anotação humana assistida por IA
+
+Etapa preparada sobre a mesma amostra R11.1 (300 representativas + 42
+complementares, nunca misturadas nas métricas principais). A IA produz
+apenas **sugestões** para revisão; a referência final depende da anotação
+independente de **duas avaliadoras** e da adjudicação documentada.
+**Estado atual: estrutura pronta, IA NÃO executada** (sem credenciais de
+API/modelo disponível neste ambiente — nenhuma chamada externa feita,
+nenhum resultado simulado) **e avaliadoras ainda não anotaram**; por
+isso nenhum Kappa foi calculado e nada está validado por duas pessoas.
+Detalhes completos em `protocolo_anotacao_ia.md`.
+
+| Arquivo | Conteúdo / acesso restrito |
+|---|---|
+| `protocolo_anotacao_ia.md` | Protocolo completo: sugestão da IA, cegamento, adjudicação, concordância, limitações |
+| `anotacao_ia.py` | Mecanismo de sugestão (provedor configurável por `PERSPECTA_IA_*` ou `--from-json`); nunca lê `previsoes_*_sistema.csv` |
+| `anotacao_ia_sentimento.csv` / `anotacao_ia_absa.csv` | Sugestões da IA — somente cabeçalho até uma execução real |
+| `metadados_anotacao_ia.json` | Status, provedor/modelo/versão, data, parâmetros e versão/hash do prompt |
+| `anotacao_avaliadora_1_sentimento.csv` / `_absa.csv` | Cópia em branco só da avaliadora 1 (sem IA, sem previsões, sem nota/`id_registro`); ABSA tem `revisao_absa_concluida` por avaliação (`sim` = revisada, inclusive sem menções) |
+| `anotacao_avaliadora_2_sentimento.csv` / `_absa.csv` | Cópia em branco só da avaliadora 2 (idem) |
+| `gabarito_consolidado_sentimento.csv` / `_absa.csv` | Consolidação posterior à anotação independente (vazio até lá) |
+| `preparar_planilhas_r112.py` | Regera as cópias em branco; aborta se já houver respostas |
+| `verificar_r112.py` | QC automatizado (IDs, trechos literais, catálogo, polaridades, hashes dos originais R11.1) |
+| `metricas_r112.py` | Concordância (Kappa de sentimento; ABSA por presença/polaridade agregada/misto, por aspecto e estrato) e macro-F1 sistema×gabarito adjudicado; gate de completude C3 bloqueia qualquer número parcial como definitivo |
+
+Como preparar/executar (coordenador):
+
+1. `python -X utf8 validacao/preparar_planilhas_r112.py` — cópias das
+   avaliadoras em branco (já executado uma vez; idempotente e seguro).
+2. `python -X utf8 validacao/anotacao_ia.py` — sem credenciais, só
+   registra `nao_executado`. Para gerar sugestões reais, configure
+   `PERSPECTA_IA_PROVEDOR`, `PERSPECTA_IA_MODELO`, `PERSPECTA_IA_API_URL`
+   e `PERSPECTA_IA_API_KEY` e rode com `--executar` (ou `--from-json`).
+3. Distribua cada par `anotacao_avaliadora_N_*.csv` somente à sua
+   avaliadora, com o `manual_rotulagem.md`; nunca envie as sugestões da
+   IA, as previsões do sistema ou a planilha da outra avaliadora.
+4. `python -X utf8 validacao/verificar_r112.py` — QC a qualquer momento.
+5. Após as duas concluírem (sentimento + ABSA com
+   `revisao_absa_concluida = sim` em cada avaliação, inclusive nas sem
+   menções): `python -X utf8 validacao/metricas_r112.py` calcula a
+   concordância **antes** da adjudicação (Kappa de sentimento e ABSA
+   presença/polaridade por aspecto), liberando **cada estrato
+   independentemente** quando seus 300 (principais) ou 42
+   (complementares) estiverem completos nas duas avaliadoras; depois
+   adjudique em `gabarito_consolidado_*.csv` e rode novamente para o
+   macro-F1 do sistema contra o gabarito adjudicado, conforme
+   `protocolo_anotacao_ia.md` §5.
